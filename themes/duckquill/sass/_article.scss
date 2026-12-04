@@ -21,11 +21,9 @@
 
 	& + #heading {
 		margin-block-start: calc(50vw - 7rem);
-	}
 
-	@media only screen and (max-width: 480px) {
-		body:has(&) #site-nav:not(#handle + #site-nav) {
-			margin-block-start: calc(50vw + 1rem);
+		@media only screen and (max-width: 680px) {
+			margin-block-start: calc(50vw - 4.5rem);
 		}
 	}
 
@@ -34,6 +32,10 @@
 #heading {
 	margin: 2rem 0 1rem;
 	text-align: center;
+
+	@media only screen and (max-width: 680px) {
+		margin: 1rem 0 0.75rem;
+	}
 
 	h1 {
 		-webkit-background-clip: text;
@@ -56,6 +58,10 @@
 		display: inline-flex;
 		justify-content: center;
 		margin-block-start: 1rem;
+
+		@media only screen and (max-width: 680px) {
+			margin-block-start: 0.65rem;
+		}
 	}
 }
 

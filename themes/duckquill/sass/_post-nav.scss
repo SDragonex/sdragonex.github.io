@@ -66,4 +66,21 @@
 			white-space: nowrap;
 		}
 	}
+
+	@media only screen and (max-width: 680px) {
+		.post-nav-item {
+			padding: 0.75rem;
+			font-size: 0.9rem;
+
+			.nav-arrow {
+				margin-block-end: 0.4rem;
+				font-size: 0.84rem;
+			}
+
+			.post-title {
+				white-space: normal;
+				line-height: 1.35;
+			}
+		}
+	}
 }

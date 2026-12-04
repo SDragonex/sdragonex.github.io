@@ -21,7 +21,7 @@
 			<li class="divider"></li>
 			{%- for link in config.extra.nav.links %}
 				{%- if link.menu and link.menu | length > 0 -%}
-					<li>
+					<li class="nav-link-item">
 						<details class="closable">
 							<summary>{{- macros_translate::translate(key=link.name, default=link.name, language_strings=language_strings) -}}</summary>
 							<ul>
@@ -47,13 +47,13 @@
 						</details>
 			 		 </li>
 				{%- elif link.url is matching('^https?://') %}
-					<li>
+					<li class="nav-link-item">
 						<a href="{{ link.url }}" rel="{{ rel_attributes }}" class="external">
 							{{- macros_translate::translate(key=link.name, default=link.name, language_strings=language_strings) -}}
 						</a>
 					</li>
 				{%- else %}
-					<li>
+					<li class="nav-link-item">
 						<a href="{{ get_url(path=link.url, lang=lang)}}"
 							{%- if current_url | default(value='/') | trim_end_matches(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end_matches(pat='/') | safe -%}
 								class="active"
@@ -135,6 +135,11 @@
 					</a>
 				</li>
 			{%- endif %}
+			<li id="nav-menu-toggle-item">
+				<button id="nav-menu-toggle" class="circle" type="button" aria-expanded="false" aria-label="{{ macros_translate::translate(key='menu', default='Menu', language_strings=language_strings) }}" title="{{ macros_translate::translate(key='menu', default='Menu', language_strings=language_strings) }}">
+					<i class="icon"></i>
+				</button>
+			</li>
 		</ul>
 	</nav>
 	{%- if config.build_search_index %}

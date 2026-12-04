@@ -84,6 +84,11 @@ main {
 	margin: 4.25rem auto 4rem;
 	width: calc(100% - 2rem);
 	max-width: var(--container-width);
+
+	@media only screen and (max-width: 680px) {
+		margin: 1.5rem auto 2.5rem;
+		width: calc(100% - 1.25rem);
+	}
 }
 
 #sidebar {
@@ -108,6 +113,11 @@ main {
 		height: auto;
 	}
 
+	@media only screen and (max-width: 680px) {
+		margin-block-start: 1.25rem;
+		margin-block-end: -1rem;
+	}
+
 	& > div {
 		--mask: linear-gradient(to bottom,
 				transparent,
@@ -126,6 +136,11 @@ main {
 		margin-block-start: 4.25rem;
 		margin-block-end: 4rem;
 		width: auto;
+
+		@media only screen and (max-width: 680px) {
+			margin-block-start: 1.5rem;
+			margin-block-end: 2.5rem;
+		}
 	}
 }
 

@@ -160,6 +160,18 @@ pre::-webkit-scrollbar-thumb:hover {
   text-align: left;
 }
 
+@media (max-width: 680px) {
+  .crt {
+    margin: 1.1rem 0 !important;
+  }
+
+  .crt pre {
+    padding: 0.65rem 0.5rem !important;
+    font-size: clamp(0.35rem, 1.65vw, 0.84rem) !important;
+    line-height: 1.25 !important;
+  }
+}
+
 /* --- SVG Icons --- */
 .svg-icon {
   display: inline-block;
@@ -340,11 +352,62 @@ pre::-webkit-scrollbar-thumb:hover {
 @media (max-width: 680px) {
   .projects-grid {
     grid-template-columns: 1fr;
+    gap: 0.9rem;
+    margin: 0.9rem 0 1.35rem 0;
   }
-  
+
+  .project-card {
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  .project-card .project-title {
+    font-size: 1.08rem;
+  }
+
+  .project-card .project-tagline {
+    font-size: 0.82rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-card .project-desc {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-card .project-footer {
+    gap: 0.45rem;
+    padding-top: 0.65rem;
+  }
+
+  .btn-action {
+    font-size: 0.78rem;
+    padding: 0.38rem 0.72rem;
+    gap: 0.35rem;
+  }
+
   .project-meta-box {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.95rem 1rem;
+    margin: 1rem 0 1.4rem 0;
+  }
+
+  .project-meta-specs {
+    gap: 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  .table-wrapper {
+    margin: 1.1rem 0;
+  }
+
+  table:not(pre table) th,
+  table:not(pre table) td {
+    padding: 0.55rem 0.75rem !important;
+    font-size: 0.84rem;
   }
 }
 
@@ -646,19 +709,131 @@ pre::-webkit-scrollbar-thumb:hover {
 
 @media (max-width: 680px) {
   .about-hero {
-    padding: 1.35rem;
+    padding: 1rem;
+    gap: 0.85rem;
+    margin: 1rem 0 1.5rem 0;
+    border-radius: 12px;
   }
-  
+
+  .about-hero-title h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .about-hero-role {
+    font-size: 0.9rem;
+  }
+
+  .about-hero-meta {
+    gap: 0.5rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .about-hero-actions {
+    gap: 0.45rem;
+    padding-top: 0.75rem;
+  }
+
+  .tech-category {
+    margin-bottom: 1.35rem;
+  }
+
+  .tech-category h3 {
+    font-size: 1rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .tech-card {
+    padding: 0.58rem 0.72rem;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    border-radius: 8px;
+  }
+
+  .tech-card svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .timeline {
+    margin: 1.25rem 0;
+    padding-left: 1.35rem;
+  }
+
+  .timeline-item {
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-item::before {
+    left: -1.35rem;
+    width: 10px;
+    height: 10px;
+  }
+
+  .timeline-period {
+    font-size: 0.76rem;
+    padding: 0.18rem 0.5rem;
+  }
+
+  .timeline-title {
+    font-size: 1.02rem;
+  }
+
+  .timeline-subtitle,
+  .timeline-desc {
+    font-size: 0.86rem;
+  }
+
   .certs-grid {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem 0;
+  }
+
+  .cert-card {
+    gap: 0.85rem;
+    padding: 0.85rem;
+  }
+
+  .cert-badge-img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .cert-title {
+    font-size: 0.95rem;
+  }
+
+  .cert-issuer {
+    font-size: 0.8rem;
+  }
+
+  .cert-date,
+  .cert-link {
+    font-size: 0.78rem;
   }
 
   .services-grid {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem 0;
   }
-  
-  .tech-grid {
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+
+  .service-card {
+    padding: 1rem;
+  }
+
+  .service-card h3 {
+    font-size: 1rem;
+  }
+
+  .service-card p {
+    font-size: 0.85rem;
   }
 }
 
@@ -685,4 +860,15 @@ pre::-webkit-scrollbar-thumb:hover {
 
 .home-latest-all:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 680px) {
+  .home-latest-header {
+    margin: 1.35rem 0 0.75rem 0;
+    gap: 0.5rem;
+  }
+
+  .home-latest-all {
+    font-size: 0.84rem;
+  }
 }

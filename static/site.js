@@ -35,5 +35,59 @@ document.addEventListener('DOMContentLoaded', function() {
       if (searchToggle) searchToggle.click();
     }
   });
-});
 
+  // 3. Mobile navigation hamburger menu toggle
+  var siteNav = document.getElementById('site-nav');
+  var menuToggle = document.getElementById('nav-menu-toggle');
+  if (siteNav && menuToggle) {
+    var closeMenu = function() {
+      siteNav.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      siteNav.querySelectorAll('.nav-link-item details[open]').forEach(function(detail) {
+        detail.open = false;
+      });
+    };
+
+    menuToggle.addEventListener('click', function() {
+      var isOpen = siteNav.classList.toggle('menu-open');
+      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (!isOpen) {
+        siteNav.querySelectorAll('.nav-link-item details[open]').forEach(function(detail) {
+          detail.open = false;
+        });
+      }
+    });
+
+    // Close menu when opening search
+    var searchBtn = document.getElementById('search-toggle');
+    if (searchBtn) {
+      searchBtn.addEventListener('click', function() {
+        if (siteNav.classList.contains('menu-open')) {
+          closeMenu();
+        }
+      });
+    }
+
+    // Close menu when selecting any nav link
+    siteNav.querySelectorAll('.nav-link-item a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        closeMenu();
+      });
+    });
+
+    // Close menu on outside click
+    document.addEventListener('click', function(e) {
+      if (siteNav.classList.contains('menu-open') && !siteNav.contains(e.target)) {
+        closeMenu();
+      }
+    }, { passive: true });
+
+    // Close menu on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && siteNav.classList.contains('menu-open')) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+  }
+});

@@ -25,6 +25,11 @@ pre {
 	overflow: auto;
 	line-height: normal;
 
+	@media only screen and (max-width: 680px) {
+		padding: 0.75rem;
+		font-size: 0.84rem;
+	}
+
 	table {
 		box-shadow: none;
 		border-radius: 0;

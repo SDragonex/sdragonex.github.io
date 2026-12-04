@@ -27,10 +27,6 @@
 			margin: 0;
 			padding: 0;
 			list-style: none;
-
-			@media only screen and (max-width: 480px) {
-				flex: 0 0 100%;
-			}
 		}
 
 		a {
@@ -41,6 +37,7 @@
 			color: var(--fg-muted-4);
 			text-align: center;
 			text-decoration: none;
+			white-space: nowrap;
 
 			&.active {
 				box-shadow: var(--edge-highlight);
@@ -132,6 +129,39 @@
 
 		&:active {
 			transform: var(--active);
+		}
+	}
+
+	@media only screen and (max-width: 680px) {
+		margin-block-end: 1.5rem;
+		font-size: 0.88rem;
+
+		nav {
+			margin: 0 auto 0.75rem;
+			padding: 0.2rem;
+
+			a {
+				padding: 0.35rem 0.75rem;
+				font-size: 0.88rem;
+			}
+		}
+
+		#socials {
+			gap: 0.25rem;
+			margin-block-start: 0.75rem;
+
+			a {
+				padding: 0.42rem;
+
+				.icon {
+					width: 1.25rem;
+					height: 1.25rem;
+				}
+			}
+		}
+
+		p {
+			margin: 0.65rem auto;
 		}
 	}
 }

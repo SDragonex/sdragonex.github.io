@@ -276,14 +276,14 @@ function buildNavHtml({ config, lang, currentPath, strings, allI18n }) {
         const active = (href.replace(/\/$/, '') || '/') === normCurrent ? ' class="active"' : '';
         return `<li><a href="${escapeHtml(href)}"${active}>${subLabel}</a></li>`;
       }).join('');
-      return `<li><details class="closable"><summary>${label}</summary><ul>${items}</ul></details></li>`;
+      return `<li class="nav-link-item"><details class="closable"><summary>${label}</summary><ul>${items}</ul></details></li>`;
     }
     if (/^https?:\/\//.test(link.url)) {
-      return `<li><a href="${escapeHtml(link.url)}" rel="noopener noreferrer" class="external">${label}</a></li>`;
+      return `<li class="nav-link-item"><a href="${escapeHtml(link.url)}" rel="noopener noreferrer" class="external">${label}</a></li>`;
     }
     const href = getUrl(link.url, lang, defaultLang);
     const active = (href.replace(/\/$/, '') || '/') === normCurrent ? ' class="active"' : '';
-    return `<li><a href="${escapeHtml(href)}"${active}>${label}</a></li>`;
+    return `<li class="nav-link-item"><a href="${escapeHtml(href)}"${active}>${label}</a></li>`;
   };
 
   const homeUrl = getUrl('/', lang, defaultLang);
@@ -374,6 +374,8 @@ function buildNavHtml({ config, lang, currentPath, strings, allI18n }) {
     }
   }
 
+  const menuTitle = escapeHtml(translate('menu', lang, strings, { def: 'Menu' }));
+
   return `
 <header id="site-nav">
   <nav>
@@ -391,6 +393,11 @@ function buildNavHtml({ config, lang, currentPath, strings, allI18n }) {
       ${languageSwitcher}
       ${themeSwitcher}
       ${feedControl}
+      <li id="nav-menu-toggle-item">
+        <button id="nav-menu-toggle" class="circle" type="button" aria-expanded="false" aria-label="${menuTitle}" title="${menuTitle}">
+          <i class="icon"></i>
+        </button>
+      </li>
     </ul>
   </nav>
   ${searchContainer}
