@@ -662,3 +662,27 @@ pre::-webkit-scrollbar-thumb:hover {
   }
 }
 
+/* --- Homepage Latest Notes Section --- */
+.home-latest-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 2rem 0 1rem 0;
+}
+
+.home-latest-header h2 {
+  margin: 0;
+}
+
+.home-latest-all {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.home-latest-all:hover {
+  text-decoration: underline;
+}

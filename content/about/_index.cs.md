@@ -148,7 +148,7 @@ Všechny technologie a nástroje, se kterými aktivně pracuji, navrhuji archite
 
 <div class="timeline">
   <div class="timeline-item">
-    <span class="timeline-period">06/2026 – současnost &bull; 5 měsíců</span>
+    <span class="timeline-period">06/2026 – současnost</span>
     <h3 class="timeline-title">Asistent specialisty IT</h3>
     <div class="timeline-subtitle"><strong>HBH Projekt spol. s r.o.</strong> &bull; Brno, Česko (Hybridně)</div>
     <p class="timeline-desc">
@@ -157,7 +157,7 @@ Všechny technologie a nástroje, se kterými aktivně pracuji, navrhuji archite
   </div>
 
   <div class="timeline-item">
-    <span class="timeline-period">07/2023 – současnost &bull; 3 roky 4 měsíce</span>
+    <span class="timeline-period">07/2023 – současnost</span>
     <h3 class="timeline-title">Zahradník / Realizátor terénních úprav</h3>
     <div class="timeline-subtitle"><strong>VAPO zahrady s.r.o.</strong> &bull; Sezónní práce</div>
     <p class="timeline-desc">

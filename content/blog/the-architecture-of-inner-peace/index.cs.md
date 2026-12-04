@@ -4,7 +4,7 @@ authors = ["Dany Chaker"]
 date = 2026-03-25
 draft = true
 insert_anchor_links = "heading"
-description = "Esej o duševním zdraví, kognitivní hygieně v hyperpropojeném světě, návratu k soběstačnosti a aktivní naději (hope-core)."
+description = "Pár poznámek o tom, proč mě unavuje neustálý hluk feedů, co mi dává práce rukama oproti obrazovce a proč mi dává smysl obyčejná, tvrdohlavá naděje."
 +++
 
 {% crt() %}
@@ -19,65 +19,46 @@ description = "Esej o duševním zdraví, kognitivní hygieně v hyperpropojené
 ```
 {% end %}
 
-Žijeme v době nebývalého informačního hluku. Každá vteřina na internetu soupeří o naši pozornost, generuje srovnávání, probouzí pochybnosti a krmí algoritmy navržené tak, aby v nás vyvolávaly pocit, že nám neustále něco uniká (*FOMO*).
+Poslední dobou mám čím dál častěji pocit, že většina internetu je postavená tak, aby v člověku udržovala lehký neklid. Stačí otevřít telefon na pár minut a hlava okamžitě přepne do režimu srovnávání – kdo co zrovna vydal, jaký nový framework bych měl znát, co se kde ve světě děje a co všechno mi zrovna utíká.
 
-V tomto prostředí se cynismus a apatie staly snadnou obranou. Být skeptický a rezignovaný působí „dospěle“, zatímco věřit v lepší zítřek bývá zlehčováno jako naivita.
-
-Jenže skutečná naděje – to, co internetová kultura v posledních letech trefně nazývá **hope-core** – není naivní. Je to radikální vnitřní rozhodnutí. Je to disciplína.
+V takovém prostředí je strašně snadné sklouznout k cynismu. Působí to chytře a dospěle – nad vším mávnout rukou, ze všeho si udělat srandu a tvářit se, že na ničem vlastně nezáleží. Ale čím víc nad tím přemýšlím, tím víc mi přijde, že držet si opravdovou naději (to, čemu se dnes na internetu občas říká **hope-core**) chce mnohem víc odvahy než být věčně otrávený kritik.
 
 {% alert(important=true) %}
-Naděje není pasivní čekání, že věci dobře dopadnou. Naděje je přesvědčení, že to, co děláme, má smysl, bez ohledu na to, jak to dopadne.
+Naděje pro mě není naivní čekání, že všechno dopadne samo od sebe dobře. Je to spíš tiché přesvědčení, že má smysl dělat věci poctivě, i když předem nevíš, jak to dopadne.
 {% end %}
 
 ---
 
-## 1. Soběstačnost: Návrat k vlastním rukám a mysli
+## Co mi připomíná práce mimo obrazovku
 
-Když Ralph Waldo Emerson psal svůj slavný esej *Self-Reliance* (Soběstačnost), netušil, že o téměř dvě století později budeme delegovat nejen fyzickou práci, ale i vlastní myšlení, vkus a rozhodování na algoritmy doporučovacích systémů a cloudové korporace.
+Hodně nad tím přemýšlím hlavně v létě nebo o víkendech, když místo sezení u kódu dělám venku terénní úpravy a kamenické věci. U počítače se dá spousta chyb schovat, přepsat, obejít dalším balíčkem nebo opravit rychlým commitem. Na zahradě nebo u zídky to nejde – když odflákneš podklad nebo spád, voda ti to při prvním dešti okamžitě vrátí.
 
-Soběstačnost v 21. století neznamená odstěhovat se do lesa a štípat dříví (i když to má své kouzlo). Znamená:
+Možná i proto mě pořád víc baví myšlenka **soběstačnosti** – trochu v tom duchu, jak o ní psal Ralph Waldo Emerson, jen přenesená do dnešní doby plné algoritmů:
 
-- **Schopnost být sám se sebou**: Sedět v tiché místnosti bez nutnosti okamžitě sáhnout po telefonu a konzumovat cizí myšlenky.
-- **Vlastnictví svých nástrojů**: Vědět, jak věci fungují. V programování to znamená rozumět základům a nebýt závislý na black-box řešeních; v životě to znamená umět si opravit kolo, uvařit z čerstvých surovin nebo napsat vlastní názor bez schválení sociální bubliny.
-- **Vnitřní validace**: Schopnost měřit svůj úspěch vlastním měřítkem, nikoliv lajky, shlédnutími nebo tabulkovými představami společnosti.
+- **Vydržet chvíli v tichu bez telefonu:** Zjistil jsem, jak těžké někdy je jen tak sedět v pokoji a nesáhnout reflexivně po kapse pokaždé, když je deset vteřin nuda.
+- **Rozumět vlastním nástrojům:** V programování nechci jen lepit cizí černé skříňky, kterým nerozumím. Proto mě baví psát věci co nejjednodušeji – bez zbytečných závislostí, ať už jde o čistý JavaScript u SuppleZ nebo statický web, nad kterým mám kontrolu.
+- **Vlastní měřítko:** Nesledovat pořád lajky a čísla. Když něco dává smysl mně nebo lidem kolem mě (třeba maturitní zápisky pro spolužáky), stačí to.
 
 {% alert(note=true) %}
-Věřit sám v sebe neznamená věřit, že nikdy neuděláte chybu. Znamená to vědět, že i když selžete, máte vnitřní sílu se zvednout a situaci vyřešit.
+Věřit si neznamená myslet si, že se ti nikdy nic nepovede pokazit. Znamená to vědět, že když něco spadne, nerozsypeš se z toho a nějak to opravíš.
 {% end %}
 
 ---
 
-## 2. Kognitivní hygiena a digitální ticho
+## Digitální ticho a návrat k malému webu
 
-Mozek se nevyvinul k tomu, aby zpracovával zprávy o globálních krizích z celého světa v reálném čase, prokládané dokonalými životy influencerů a technickými novinkami. Výsledkem je chronický kognitivní přetlak.
+Mozek se zkrátka nevyvinul na to, aby během deseti minut vstřebal zprávy o válkách, útržky cizích dovolených a tři technické hádky v komentářích. Pak se člověk diví, že je večer vyřízený, i když se celý den fyzicky nepohnul.
 
-Jak v sobě obnovit prostor pro myšlení?
+Nemám na to žádný zázračný návod, ale pár obyčejných věcí mi reálně pomáhá čistit si hlavu:
 
-### Praktické zásady digitálního ticha
-
-1. **Monotasking jako luxus**: Hluboká práce (*deep work*) na jednom projektu, bez 30 otevřených panelů a notifikací.
-2. **Asynchronní život**: Nemusíte odpovídat okamžitě. Většina věcí, které se tváří jako urgentní, jsou jen hlučné.
-3. **Malý, tichý web**: Návrat k osobním blogům, RSS čtečkám a textům psaným lidmi pro lidi. Místo nekonečného feedu si vybírat to, co má trvalou hodnotu.
+1. **Dělat jednu věc najednou:** Zavřít třicet záložek, vypnout notifikace a hodinu řešit jen jeden problém v kódu nebo jeden text.
+2. **Neodpovídat na všechno hned:** Většina věcí, které pípají jako urgentní, ve skutečnosti klidně počká do večera nebo do druhého dne.
+3. **Číst „malý web“:** Osobní blogy, RSS čtečky a texty, které někdo napsal, protože mu na tématu záleželo – ne proto, aby nakrmil algoritmus. Právě proto jsem se ostatně dokopal i k tomuhle webu.
 
 ---
 
-## 3. Hope-Core: Proč je svět lepší, než nám tvrdí obrazovky
+## Malé věci, které drží svět pohromadě
 
-Snadno zapomínáme, kolik dobra, tvořivosti a lidské laskavosti se odehrává mimo dosah novinových titulků:
+Když člověk na chvíli zavře zprávy a sociální sítě, zjistí, že mimo hlavní titulky se pořád děje spousta dobrých, tichých věcí. Lidé po večerech píšou open-source nástroje zadarmo pro ostatní. Kamarádi si udělají čas na normální rozhovor bez koukání do mobilu. Někdo se učí hrát na nástroj nebo skládá logickou hádanku čistě pro radost z toho, že na to přijde.
 
-- Lidé, kteří se po večerech učí programovat nebo skládat hudbu jen pro radost z tvorby.
-- Otevřený software (open-source), kde tisíce neznámých inženýrů bezplatně budují základy světového internetu pro ostatní.
-- Obyčejná gesta: ranní káva v tichu, rozhovor s přítelem, který vás skutečně poslouchá, nebo pocit, když vyřešíte těžký technický problém, na kterém jste strávili dny.
-
-Svět není perfektní a život přináší tvrdé zkoušky. Ale rezignace nikomu nepomohla.
-
----
-
-## 4. Manifest pro každý den
-
-* **Tvoř víc, než konzumuješ.** I malý odstavec, řádek kódu nebo náčrt má větší hodnotu než hodina pasivního scrollování.
-* **Měj trpělivost s procesem.** Žádný mistr nezačal dokonalým dílem. Důvěřuj času a vytrvalosti.
-* **Chraň svou pozornost jako nejcennější majetek.** To, čemu věnuješ pozornost, se stává tvým životem.
-* **Neztrácej víru v lidi ani v sebe.** Cynismus je levný, naděje vyžaduje odvahu.
-
-Buďte k sobě laskaví, pracujte na tom, co má smysl, a pěstujte svůj vnitřní klid. Stojí to za to.
+Svět není dokonalý a každý si občas projde obdobím, kdy má chuť všechno zabalit. Ale cynismus ještě nikdy nic nepostavil. Radši budu tvořit věci, které mají hlavu a patu – i kdyby to měl být jen jeden řádek kódu, povedený obrázek nebo krátká poznámka sem na blog.

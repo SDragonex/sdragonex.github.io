@@ -142,13 +142,6 @@
 			}
 		}, { passive: true });*/
 
-		document.addEventListener("keydown", function(event) {
-			if (event.key === "/") {
-				event.preventDefault();
-				toggleSearch();
-			}
-		});
-
 		document.getElementById("search-toggle").addEventListener("click", toggleSearch);
 	}
 

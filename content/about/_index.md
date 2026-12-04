@@ -148,7 +148,7 @@ Technologies, languages, and tools I actively use to architect and build product
 
 <div class="timeline">
   <div class="timeline-item">
-    <span class="timeline-period">06/2026 – Present &bull; 5 mos</span>
+    <span class="timeline-period">06/2026 – Present</span>
     <h3 class="timeline-title">IT Specialist Assistant</h3>
     <div class="timeline-subtitle"><strong>HBH Projekt spol. s r.o.</strong> &bull; Brno, Czechia (Hybrid)</div>
     <p class="timeline-desc">
@@ -157,7 +157,7 @@ Technologies, languages, and tools I actively use to architect and build product
   </div>
 
   <div class="timeline-item">
-    <span class="timeline-period">07/2023 – Present &bull; 3 yrs 4 mos</span>
+    <span class="timeline-period">07/2023 – Present</span>
     <h3 class="timeline-title">Landscaper / Groundwork Realization</h3>
     <div class="timeline-subtitle"><strong>VAPO zahrady s.r.o.</strong> &bull; Seasonal Work</div>
     <p class="timeline-desc">

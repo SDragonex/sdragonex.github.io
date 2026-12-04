@@ -1,9 +1,9 @@
 +++
-title = "Revolut pod kapotou: Proč tradiční banky prohrávají a jak postavit finanční superpočítač"
+title = "Jak vlastně funguje Revolut pod kapotou (a kdy to skřípe)"
 authors = ["Dany Chaker"]
 date = 2026-03-24
 insert_anchor_links = "heading"
-description = "Hloubková inženýrská analýza Revolutu: architektura distribuovaných ledgerů, Event Sourcing, 80ms autorizační smyčka, boj s podvody a paradox automatizace fintechu."
+description = "Když přiložíte kartu k terminálu a telefon zavibruje dřív, než vyjede účtenka – co se vlastně stalo na pozadí, proč jsem si dohledával Finagle a Vitess a kde má slepá automatizace problém."
 +++
 
 {% crt() %}
@@ -16,204 +16,115 @@ description = "Hloubková inženýrská analýza Revolutu: architektura distribu
 ```
 {% end %}
 
-Většina běžných uživatelů se domnívá, že úspěch Revolutu spočívá v líbivé mobilní aplikaci, svítivě duhových platebních kartách a okamžitých push notifikacích.
+Nedávno jsem nad tím přemýšlel u obyčejného placení kartou. Člověk pípne telefonem nebo kartou v cizí měně a ještě než stihne schovat ruku do kapsy, přijde push notifikace s přesnou částkou přepočtenou aktuálním kurzem. U klasické banky přitom tatáž platba visí dva dny jako „nezaúčtovaná blokace“ a kurz se člověk dozví, až když si systém v noci udělá pořádek.
 
-Tradiční bankovní domy si to myslely také. Během uplynulé dekády utratily desítky miliard dolarů za redesigny svých internetových bankovnictví, najaly drahé UX agentury a do svých mobilních aplikací přidaly tmavý režim. Přesto zůstávají pomalé, drahé a vnitřně paralyzované.
-
-Důvod jejich neúspěchu neleží na displeji telefonu. Leží v architektonické propasti: **Tradiční banka je účetní instituce z minulého století, která na sálový počítač z roku 1982 v nočních hodinách roubuje webové API. Revolut je vysokorychlostní distribuovaný výpočetní systém s bankovní licencí.**
-
-V tomto článku rozebereme, jak je Revolut postaven jako inženýrský systém, co se stane během 80 milisekund při platbě kartou na druhém konci světa a jaká je odvrácená tvář světa, kde lidskou empatii nahradil nekompromisní algoritmus.
+Nejsem bankovní architekt a v Revolutu jsem nikdy nepracoval, ale přesně tenhle kontrast mi nedal spát. Začal jsem si proto dohledávat inženýrské přednášky, články od bývalých lidí z Revolutu a rozbory jejich stacku (hodně mě k tomu nakoplo i sledování videí od *CMU Database Group* o tom, jak se dnes navrhují databáze). Postupně mi z toho vylezlo pár věcí, které dávají překvapivě jasný smysl.
 
 ---
 
-## Dvě protichůdná paradigmata: Dávky vs. Události
+## Noční uzávěrky vs. proud událostí
 
-Abyste pochopili, proč běžná banka potřebuje na mezinárodní převod tři pracovní dny, zatímco Revolut provede směnu a převod během zlomku vteřiny, musíte nahlédnout do databázového modelu.
-
-{% alert(note=true) %}
-V bankovním inženýrství existují dva nesmiřitelné světy: **End-of-Day Batch Processing** (noční dávkové uzávěrky) a **Event Sourcing & Stream Processing** (průběžné zpracování toku událostí).
-{% end %}
-
-### Svět starých bank: Relační stav a noční ticho
-
-V jádru tradiční banky sedí obvykle mainframe (IBM z/OS v jazyce COBOL nebo staré relační jádro). Zůstatek na vašem účtu je reprezentován jedním konkrétním číslem v tabulce:
+Když člověk řeší účty v SQL poprvé, napadne ho tabulka `accounts`, sloupec `balance` a jednoduchý `UPDATE`:
 
 ```sql
 UPDATE accounts SET balance = balance - 1500.00 WHERE account_id = 'CZ123456';
 ```
 
-Když během dne provedete deset plateb, banka je často pouze „předautorizuje“ (drží v rezervaci). Skutečné zaúčtování, párování mezibankovních plateb a výpočty clearingu se neprovádějí hned. Spouští se až v noci – obvykle mezi 01:00 a 04:00 ráno v rámci masivní dávkové operace (**End-of-Day Batch Job**). Pokud pošlete platbu v pátek v 17:01, zůstane stát ve frontě až do pondělní noční dávky.
+Jenže u klasické banky je jádro často starší než my všichni dohromady – někde v pozadí běží mainframe nebo relační monolit, který přes den platby jen „pozastaví“ a skutečné účtování, clearing a mezibankovní párování spustí až v noci v dávce (**End-of-Day Batch**). Proto převod poslaný v pátek po páté odpoledne často stojí až do pondělí.
 
-### Svět Revolutu: Neměnný log a Event Sourcing
+U moderních fintechů typu Revolutu mě nejvíc zaujalo to, že oni tenhle „aktuální zůstatek“ jako jediný primární stav vůbec neberou. Místo přepisování jednoho čísla v tabulce staví na **Event Sourcingu** a **CQRS** (oddělení zápisu a čtení). Každá akce – autorizace, směna měny, vrácení peněz, poplatek – se jen připíše jako neměnná událost na konec logu. Číslo, které pak vidím v mobilu, je v podstatě jen průběžně počítaný pohled přes všechny události od založení účtu.
 
-V architektuře Revolutu **žádná hodnota „konečného zůstatku“ jako primární stav neexistuje**. Revolut využívá pattern **Event Sourcing** v kombinaci s architekturou **CQRS** (Command Query Responsibility Segregation).
-
-* Každá akce (autorizace, směna měny, refundace, poplatek) je **neměnnou událostí (Event)** zapsanou do append-only logu.
-* Zůstatek na účtu je pouze materializovaným pohledem (**read projection**) – je to matematický součet všech historických událostí od založení účtu.
-* Pokud potřebujete zjistit stav účtu před třemi dny ve 14:22:01, systém netápe v zálohách. Jednoduše přehraje stream událostí do tohoto konkrétního časového razítka.
-
-| Parametr | Tradiční bankovní architektura | Architektura Revolutu |
+| Co se porovnává | Klasická banka | Přístup Revolutu |
 | :--- | :--- | :--- |
-| **Základní model** | Stavová tabulka + Mutace (`UPDATE`) | Append-only Event Store (`Kafka + Vitess`) |
-| **Zpracování dat** | Noční dávky (EOD Batch Processing) | Reálný čas (Event-driven Streaming) |
-| **Škálování databáze** | Vertikální (drahé sálové servery) | Horizontální sharding (distribuovaný Vitess) |
-| **Mezinárodní FX** | Manuální treasury oddělení, fixní denní kurz | Algoritmický likviditní router, spotový kurz |
-| **Auditovatelnost** | Externí revizní logy a rekonstrukce | Deterministická reprodukovatelnost každého stavu |
+| **Uložení stavu** | Přepisovaný řádek (`UPDATE`) | Append-only log událostí (`Kafka + Vitess`) |
+| **Kdy se počítá** | Většinou noční dávky (EOD Batch) | Průběžně v reálném čase (streaming) |
+| **Škálování DB** | Větší server (vertikálně) | Rozdělení po shardech (horizontálně přes Vitess) |
+| **Směna měn** | Denní kurzovní lístek s přirážkou | Vlastní FX router napojený na spotovou likviditu |
+| **Audit historie** | Složitá rekonstrukce z logů a záloh | Přehrání událostí ke konkrétnímu času |
+
+{% alert(note=true) %}
+Díky append-only logu se při auditu nemusí nikdo hrabat v týden starých zálohách – stav účtu ke konkrétní vteřině v minulosti je prostě výsledek přehrání událostí až po daný timestamp.
+{% end %}
 
 ---
 
-## Anatomie 80 milisekund: Pípnutí kartou v Tokiu
+## Co se stihne za zhruba 80 milisekund
 
-Představte si konkrétní situaci: Jste v Tokiu a kupujete si kávu za 650 jenů. Na účtu máte pouze české koruny a eura. Přiložíte kartu Revolut k platebnímu terminálu. Co se stane v infrastruktuře během následujících 80 milisekund?
+Zkusil jsem si poskládat, co všechno musí proběhnout ve chvíli, kdy jsem někde v zahraničí, mám na účtu jen koruny a eura a pípnu kartou třeba v jiném státě a jiné měně. Rozpočet na celou autorizaci je zhruba kolem 80 ms, než terminál zapípá `OK`:
 
 {% crt() %}
 ```
-[ POS Terminal ] 
-       | (ISO 8583 Authorization Request)
+[ Platební terminál ]
+       | (ISO 8583 požadavek)
        v
-[ Mastercard / Visa Edge ]
-       | (< 20 ms)
-       v
-[ Revolut Finagle Edge Gateway ] 
-       |
-       +---> [ FX Liquidity Engine ]   (Spotový kurz JPY/CZK: < 4 ms)
-       |
-       +---> [ Real-Time ML Fraud ]    (50+ modelů, geolokace: < 12 ms)
-       |
-       +---> [ Sharded Vitess Core ]   (Atomická multi-měnová konverze: < 18 ms)
+[ Mastercard / Visa síť ]  (< 20 ms)
        |
        v
-[ ISO 8583: Approved (00) ] --------> [ POS Terminál pípne: OK ]
+[ Finagle Edge Gateway ]
        |
-       v (Asynchronní publikace do Apache Kafka)
-       +---> [ Push Gateway ] -------> Telefon pípne v kapse (< 200 ms)
-       +---> [ ClickHouse Data ] ----> Finanční analytika a rozpočty
+       +---> [ FX modul ]        (spotový kurz: pár ms)
+       +---> [ Fraud / ML ]      (kontrola anomálií a polohy)
+       +---> [ Vitess shardy ]   (atomický zápis a stržení)
+       |
+       v
+[ 00 Approved ] --------> Terminál pípne
+       |
+       +---> [ Kafka ] -> Push notifikace do mobilu + analytika v ClickHouse
 ```
 {% end %}
 
-Tento řetězec operací probíhá v extrémně těsném rozpočtu latence:
+Nejvíc mě na tom baví, jak to není jeden velký sériový řetěz, ale spousta věcí běžících paralelně:
+1. Z terminálu jde šifrovaná zpráva standardu **ISO 8583** přes Mastercard nebo Visu na nejbližší gateway.
+2. Vstupní brána (postavená nad Twitterovým frameworkem **Finagle** v jazyce **Scala**) ověří kryptografii a rozpošle požadavek dál.
+3. Když nemám na účtu danou cizí měnu, interní FX engine si během pár milisekund vytáhne kurz ze svých order booků a spočítá, z jaké měny se to vyplatí strhnout.
+4. Souběžně s tím běží kontrola podvodů – jestli poloha terminálu aspoň zhruba sedí s posledním pohybem telefonu a jestli celá transakce nevypadá divně.
+5. Pak teprve nastoupí databázová vrstva (**Vitess** nad MySQL), která musí atomicky odepsat peníze z jednoho účtu a zapsat clearingový záznam, aniž by se cokoli ztratilo nebo zdvojilo.
+6. Nakonec se vrátí kód `00 (Approved)` a teprve asynchronně přes **Apache Kafka** letí push notifikace do telefonu a záznam do analytiky.
 
-1. **Vstup požadavku (0–20 ms):**  
-   Terminál v Japonsku vytvoří šifrovanou zprávu standardu ISO 8583 a pošle ji přes síť Mastercard/Visa. Ta identifikuje bankovní identifikační číslo (BIN) karty a nasměruje paket na globální edge brány Revolutu.
+### Proč zrovna Scala, Vitess a ClickHouse
 
-2. **Decentralizovaný Gateway & Netty/Finagle (20–30 ms):**  
-   Požadavek dorazí na proxy postavenou na frameworku Finagle. Systém ověří integritu kryptografického podpisu a vygeneruje unikátní distribuovaný trasovací identifikátor (Trace ID).
+Původně jsem čekal, že taková firma pojede buď na něčem super „hyped“, nebo naopak na nějakém bankovním korporátním balíku od Oracle. Místo toho si Revolut poskládal docela pragmatickou kombinaci open-source nástrojů:
 
-3. **Spotový FX engine (30–35 ms):**  
-   Systém zjistí, že na jenském sub-účtu máte nula jenů. Okamžitě se dotáže interního FX motoru, který udržuje agregovanou knihu objednávek z desítek mezibankovních likviditních platforem. Během 3 milisekund spočítá nejvýhodnější křížový kurz a určí, zda směnu provést z CZK nebo EUR.
-
-4. **Vyhodnocení podvodů a anomálií (35–50 ms):**  
-   Paralelně s FX enginem se spouští systém strojového učení Sherlock. Během 15 milisekund zanalyzuje desítky faktorů:
-   * Odpovídá poloha terminálu v Tokiu poslední známé GPS poloze vašeho mobilního telefonu?
-   * Je časový interval mezi poslední platbou v Praze a touto platbou fyzicky možný běžným letadlem?
-   * Odpovídá Merchant Category Code (MCC) nákupu kávy vašemu obvyklému spotřebitelskému profilu?
-
-5. **Atomický zápis do distribuovaného ledgeru (50–70 ms):**  
-   Klíčový moment. Na databázovém shardovacím uzlu řízeném systémem Vitess se atomicky provede transakce: z CZK účtu se odepíše přesná protihodnota, v jenech se vytvoří virtuální clearingový zápis a transakce se potvrdí.
-
-6. **Autorizace a asynchronní fan-out (70–80 ms):**  
-   Do sítě Mastercard putuje odpověď `00 (Approved)`. Terminál v kavárně pípne. Současně je událost publikována do clusteru Apache Kafka, odkud si ji okamžitě přebírá push notifikační služba. Váš telefon v kapse zavibruje často dříve, než obsluha v Tokiu stihne odtrhnout papírovou účtenku.
-
----
-
-## Technologický stack: Proč právě tyto nástroje?
-
-Zatímco tradiční instituce spoléhají na vendor-lock od mamutích dodavatelů typu Oracle nebo SAP, Revolut si postavil technologický stack inspirovaný architekturou moderních sociálních sítí a high-frequency trading platforem.
-
-### 1. Scala & Finagle: Twitter stack pro finance
-
-Jádro backendu Revolutu je z velké části napsáno v jazyce **Scala** s využitím frameworku **Finagle**, který původně vyvinul Twitter pro zvládání stovek tisíc asynchronních požadavků za sekundu:
-
-{% crt() %}
 ```scala
-// Typický vzor asynchronního neblokujícího volání ve Finagle
-class PaymentAuthorizationService(
-  fraudEngine: FraudDetectionService,
-  ledger: LedgerService,
-  fx: CurrencyExchangeService
-) extends Service[PaymentRequest, PaymentResponse] {
+// Zjednodušená ukázka toho, jak ve Finagle běží paralelní kontrola rizika a kurzu
+def apply(req: PaymentRequest): Future[PaymentResponse] = {
+  val riskAssessment = fraudEngine.evaluateRisk(req)
+  val exchangeRate   = fx.getSpotRate(req.baseCurrency, req.targetCurrency)
 
-  def apply(req: PaymentRequest): Future[PaymentResponse] = {
-    // Paralelní neblokující validace a kontrola rizika
-    val riskAssessment = fraudEngine.evaluateRisk(req)
-    val exchangeRate   = fx.getSpotRate(req.baseCurrency, req.targetCurrency)
-
-    Future.join(riskAssessment, exchangeRate).flatMap { case (risk, rate) =>
-      if (risk.isFraudulent) {
-        Future.value(PaymentResponse.Declined("Risk score exceeded"))
-      } else {
-        ledger.executeAtomicTransfer(req, rate).map { txResult =>
-          PaymentResponse.Approved(txResult.authorizationCode)
-        }
+  Future.join(riskAssessment, exchangeRate).flatMap { case (risk, rate) =>
+    if (risk.isFraudulent) {
+      Future.value(PaymentResponse.Declined("Risk threshold exceeded"))
+    } else {
+      ledger.executeAtomicTransfer(req, rate).map { tx =>
+        PaymentResponse.Approved(tx.authorizationCode)
       }
-    }.rescue {
-      case NonFatal(e) => 
-        Metrics.counter("payment_failures").incr()
-        Future.value(PaymentResponse.SystemError(e.getMessage))
     }
   }
 }
 ```
-{% end %}
 
-* **Proč Scala?** Kombinuje statickou typovou bezpečnost a pokročilý typový systém s expresivitou funkcionálního programování. Chyby v datových typech nebo neošetřené stavy (např. chybějící měna) zachytí kompilátor, nikoliv produkční server v noci.
-* **Proč Finagle?** RPC framework založený na Netty poskytuje vestavěnou ochranu proti kaskádovému selhání (circuit breakers), dynamický load balancing a time-out budgety pro každé volání v mikroservisním grafu.
-
-### 2. Vitess: Nekonečné škálování relační databáze
-
-Peníze nelze ukládat do NoSQL databází typu MongoDB, které obětují silnou konzistenci ve prospěch rychlosti. Banka vyžaduje nekompromisní vlastnosti **ACID** (Atomicity, Consistency, Isolation, Durability). 
-
-Jak ale škálovat klasické MySQL na 50 milionů uživatelů a desítky tisíc zápisů za sekundu?
-Revolut sáhl po nástroji **Vitess** – otevřeném clusteringovém systému pro MySQL, který původně vyvinul YouTube. Vitess umožňuje:
-* Transparentní horizontální sharding podle `user_id` nebo `account_id`.
-* Distribuované zpracování SQL dotazů bez nutnosti přepisovat aplikační kód.
-* Přežití výpadku libovolného fyzického serveru bez ztráty jediné transakce.
-
-### 3. ClickHouse: Analýza miliard řádků v milisekundách
-
-Kdykoliv otevřete v aplikaci Revolut záložku „Analytika“ a vidíte graf svých útrat za restaurace za poslední rok rozdělený po týdnech, data nejdou z produkční MySQL databáze. Dotaz míří do **ClickHouse** – sloupcové analytické databáze (Column-Oriented DBMS). ClickHouse dokáže zpracovat miliardy řádků za sekundu a spočítat agregace v reálném čase, což umožňuje instantní přehledy bez zatížení transakčního jádra.
+- **Scala & Finagle:** Statická typovka a neblokující `Future` volání. U peněz prostě nechcete, aby vám chybějící měna nebo zaokrouhlení spadlo až za běhu v produkci.
+- **Vitess:** Tohle mě zaujalo asi nejvíc – vzniklo to kdysi v YouTube pro škálování MySQL. Peníze se nedají jen tak hodit do NoSQL s „eventual consistency“, protože potřebujete tvrdé **ACID** transakce. Vitess umí rozdělit MySQL na stovky shardů třeba podle `user_id`, takže databáze dál drží konzistenci, ale neklekne pod náporem desítek milionů lidí.
+- **ClickHouse:** Když si v aplikaci otevřete přehled, kolik jste za poslední rok utratili za jídlo, ten dotaz nejde do hlavní transakční databáze, aby ji nebrzdil. Sloupcová databáze ClickHouse tyhle agregace spočítá bokem skoro okamžitě.
 
 ---
 
-## Odvrácená tvář hyper-automatizace: Když vás popraví algoritmus
+## Druhá strana mince: když o vás rozhoduje jen skript
 
-Každá inženýrská volba je kompromisem (trade-off). A největší daň za radikální automatizaci Revolutu nese zákaznická podpora a compliance.
+Čím víc jsem o tom četl, tím víc mi docházelo, proč má Revolut tak zvláštní pověst. Technicky je to obdivuhodně postavený stroj, ale každá optimalizace si někde vybere daň.
 
-Tradiční banka zaměstnává tisíce přepážkových úředníků a compliance analytiků. Když podnikatel přijme neobvykle vysokou platbu, úředník mu zavolá, vyžádá si fakturu a ručně operaci schválí.
-
-Revolut tuto armádu lidí nemá. Jeho poměr počtu zaměstnanců na milion uživatelů je zlomkem toho, co vykazuje JPMorgan nebo Erste Group. Z toho pramení zásadní strukturální problém:
+Tradiční banka má spoustu poboček, osobních bankéřů a lidí na compliance. Když firmě přijde podezřele vysoká platba, někdo zvedne telefon, vyžádá si fakturu a věc se během odpoledne vyřeší. Fintech má ale na milion uživatelů jen zlomek zaměstnanců – jinak by si tu nulovou marži na běžných účtech nemohl dovolit.
 
 {% alert(warning=true) %}
-Pokud se vaše transakce dostane do konfliktu s regulatorním pravidlem (AML / KYC), nerozhoduje člověk. Rozhodne algoritmus – a ten v pochybnostech volí **okamžité zablokování účtu**.
+Jakmile vaše platba zavadí o některé z automatických AML/KYC pravidel, nerozhoduje člověk s kontextem. Rozhodne heuristika – a když si není jistá, raději účet okamžitě zmrazí.
 {% end %}
 
-### Mechanismus False Positive pasti
-
-1. **Strojový model vyhodnotí podezření:** Stačí převod od nového obchodního partnera, neobvyklá směna kryptoměny nebo série rychlých plateb.
-2. **Automatizovaný Freeze:** Účet je hermeticky uzavřen. Uživatel nemůže platit, převádět ani vybrat své vlastní prostředky.
-3. **Zákaznická podpora v úzkých:** Když vyděšený uživatel otevře in-app chat, narazí na konverzačního bota. Živý agent často nesmí ze zákona sdělit, proč je účet blokován (tzv. *Anti-tipping off pravidlo* proti praní peněz), i kdyby to sám věděl.
-4. **Řešení v nedohlednu:** Pokud algoritmus označí legitimního uživatele jako podezřelého (falešně pozitivní detekce), náprava může trvat týdny.
-
-Pro technologického nadšence je fascinující sledovat, jak hladce systém funguje v 99,5 % běžných scénářů. Pro inženýra je však varovným mementem právě oněch 0,5 %, kdy totální absence lidského faktoru promění dokonalý software v bezvýchodný kafkovský proces.
+Pak nastává scénář, na který si lidé na internetu stěžují nejčastěji: účet se zablokuje, na podpoře nejdřív narazíte na bota a i živý operátor vám často nesmí říct důvod (kvůli zákonným pravidlům proti „tipping-off“ u praní peněz). Když jste jen obyčejný člověk, který se trefil do *false positive*, můžete na kontrolu dokladů čekat týdny.
 
 ---
 
-## Pointa: Proč Revolut není banka, ale nový operační systém
+## Co jsem si z toho odnesl já
 
-Když se podíváte na trajektorii Revolutu za posledních pět let, uvidíte jasný vzorec. Revolut nesoutěží s Českou spořitelnou, Barclays nebo Deutsche Bank o to, kdo nabídne o dvě desetiny procenta lepší úrok na spořicím účtu.
+Celé tohle zkoumání mi připomnělo jednoduchou věc, kterou ostatně řeším i u mnohem menších projektů (třeba když jsem dělal check-iny a databázová pravidla pro 4Fit): **architektura není jen o tom, co uživatel vidí na obrazovce**. Skoro všechno, co nám na aplikaci připadá jako „magie“ nebo „rychlé UX“, je ve skutečnosti důsledek toho, jak jsou pod tím poskládaná data.
 
-Revolut buduje **operační systém pro hodnotu**.
-
-* **Agregace služeb:** V jediné aplikaci máte bankovní účet, mezinárodní směnu, akcie na Wall Street, zlato, kryptoměny, pojištění telefonu, eSIM pro cestování po Asii i rezervace hotelů.
-* **Rozhraní vs. Infrastruktura:** Stejně jako Apple nevlastní továrny na displeje, ale ovládá uživatelskou zkušenost a ekosystém, Revolut postupně přebírá kontrolu nad rozhraním, přes které lidé interagují s penězi.
-* **Marginal Cost of Zero:** Přidat nového uživatele nestojí Revolut prakticky nic. Otevřít novou bankovní pobočku stojí miliony.
-
-### Co si z toho odnést jako softwarový inženýr?
-
-Úspěch Revolutu dokazuje tři zásadní principy moderního systémového inženýrství:
-
-1. **Architektura je osud:** Nemůžete postavit zážitek v reálném čase nad dávkovým jádrem z osmdesátých let. Pokud chcete okamžitý software, musíte zvolit Event-Driven architekturu od prvního commitu.
-2. **Konzistence a rychlost se nevylučují:** S nástroji jako Vitess, Kafka a Finagle lze budovat distribuované systémy, které splňují přísné finanční ACID garance, a přesto odpovídají do 80 milisekund po celé planetě.
-3. **Automatizace bez záchranné brzdy je nebezpečná:** Odstranění lidí z procesu zlevňuje provoz o řády, ale přináší systémovou křehkost na okrajích distribuce (edge cases). Skutečně špičkový systém musí umět selhávat s lidskou tváří.
-
-Revolut nám připomíná staré inženýrské rčení: *Software nesežere jen svět. Software se stává samotnou strukturou, skrze kterou svět proudí.*
+A zároveň je na tom krásně vidět i limit čisté automatizace. Postavit systém, který v 99,5 % případů odpoví za 80 ms po celé planetě, je neuvěřitelné inženýrství. Ale teprve to zbývající půlprocento – kdy se něco pokazí a na druhé straně sedí skutečný člověk se zablokovanými penězi – ukazuje, jestli jsme při navrhování nezapomněli, pro koho ten software vlastně píšeme.

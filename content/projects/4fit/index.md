@@ -56,7 +56,7 @@ The project employs a modern cross-platform architecture prioritizing native int
 The habit gamification system relies on visit veracity. If check-ins could be spoofed, streaks would lose all competitive and psychological weight.
 * **100-Meter Geofencing:** Device GPS coordinates are evaluated in real time against the partner gym's geographic boundaries.
 * **Anti-Mock Detection:** The client inspects platform-specific flags (Android `Location.isFromMockProvider()` and iOS core location telemetry) to reject emulated GPS inputs.
-* **Fair-Play Habit Algoritm:** Restricts rewards to one streak point per calendar week upon reaching pre-set weekly targets, preventing artificial visit spamming.
+* **Fair-Play Habit Algorithm:** Restricts rewards to one streak point per calendar week upon reaching pre-set weekly targets, preventing artificial visit spamming.
 
 ### 2. Data Security Architecture (PostgreSQL Row Level Security)
 Because personal health metrics and private trainer-client consultations are sensitive, security cannot rely on client-side rules alone:

@@ -116,7 +116,4 @@ This website is built to share my projects, engineering ideas, and technical ins
 
 ---
 
-The blog section is designed as a linear feed of activities summarizing updates, deep-dives, and technical notes in a single timeline.
-
-Be welcomed!
-
+I use the blog as a notebook for things I'm building, random technical deep-dives I get curious about, and thoughts worth writing down. Glad you stopped by.

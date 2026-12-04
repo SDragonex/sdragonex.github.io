@@ -116,6 +116,4 @@ Tato stránka slouží ke sdílení mých projektů, nápadů a technických pos
 
 ---
 
-Sekce blogu je koncipována jako lineární feed aktivit shrnující novinky, postřehy a případové studie do jedné časové osy.
-
-Vítejte!
+Na blog si ukládám poznámky k projektům, věci nad kterými zrovna přemýšlím a technické detaily, které mě zaujaly. Díky, že jste tady!

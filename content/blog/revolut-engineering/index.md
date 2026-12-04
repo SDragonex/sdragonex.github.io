@@ -1,9 +1,9 @@
 +++
-title = "Under the Hood of Revolut: Why Legacy Banks Are Losing and How to Build a Financial Supercomputer"
+title = "Under the Hood of Revolut (And Where Automation Hits a Wall)"
 authors = ["Dany Chaker"]
 date = 2026-03-24
 insert_anchor_links = "heading"
-description = "An in-depth engineering deep dive into Revolut: distributed ledgers, Event Sourcing, the 80ms payment authorization loop, real-time ML fraud detection, and the paradox of hyper-automated fintech."
+description = "What actually happens in the ~80 ms after you tap a Revolut card, why I went down a rabbit hole reading about Finagle and Vitess, and the uncomfortable trade-off of removing humans from the loop."
 +++
 
 {% crt() %}
@@ -16,204 +16,115 @@ description = "An in-depth engineering deep dive into Revolut: distributed ledge
 ```
 {% end %}
 
-Most everyday users believe Revolut's meteoric success stems from a slick mobile app, neon gradient cards, and instant push notifications.
+I caught myself thinking about this the other day while paying with a card abroad. You tap your phone at a terminal in a foreign currency, and before your hand is even back in your pocket, a notification pops up with the exact amount converted at the live rate. Meanwhile, with a traditional bank, the same payment often sits around as a "pending authorization" for two days while you wait for whatever happens overnight.
 
-Legacy banks thought the exact same thing. Over the past decade, incumbent financial institutions poured tens of billions of dollars into mobile banking redesigns, hired boutique UX agencies, and slapped dark mode onto their apps. Yet they remain stubbornly slow, prohibitively expensive, and architecturally paralyzed.
-
-The root cause of their failure does not live on the client side. It lives in an insurmountable architectural chasm: **A traditional bank is an accounting institution from the previous century, bolting web APIs onto a 1980s mainframe during the dead of night. Revolut is a high-throughput distributed computing system that happens to hold a banking license.**
-
-In this deep dive, we dissect how Revolut is built as an engineering platform: what happens under the hood during the 80 milliseconds of a card swipe on the other side of the planet, and the darker implications of an ecosystem where human discretion has been entirely supplanted by algorithmic enforcement.
+I'm not a fintech architect and I've never worked at Revolut, so take this as notes from a curious developer digging through engineering talks and architecture write-ups. Watching *CMU Database Group* lectures got me reading more about distributed databases anyway, and Revolut turned out to be a pretty fascinating real-world example of why data modeling changes everything a user feels on the surface.
 
 ---
 
-## Two Irreconcilable Paradigms: Batches vs. Events
+## Overnight Batches vs. Event Streams
 
-To understand why a conventional bank requires three business days to settle a cross-border wire while Revolut executes currency conversion and routing in the blink of an eye, one must inspect the underlying database model.
-
-{% alert(note=true) %}
-In financial engineering, two incompatible worldviews exist: **End-of-Day Batch Processing** (legacy ledger reconciliations) and **Event Sourcing & Stream Processing** (continuous, real-time event-driven flow).
-{% end %}
-
-### The Legacy Bank World: Mutable State and the Midnight Freeze
-
-At the core of a traditional bank sits a legacy mainframe (frequently IBM z/OS running COBOL programs against DB2 or IMS databases). In this paradigm, your account balance is simply a single integer or decimal column in a mutable table:
+When most of us first build something with account balances in SQL, the natural instinct is a table with a `balance` column and a straightforward `UPDATE`:
 
 ```sql
 UPDATE accounts SET balance = balance - 1500.00 WHERE account_id = 'US123456';
 ```
 
-When you make ten card payments during the day, the bank typically only holds a temporary authorization hold. Actual ledger settlement, interbank netting, and clearing calculations do not happen immediately. Instead, they are deferred until midnight—traditionally between 01:00 and 04:00 AM—when the core systems execute an **End-of-Day Batch Job**. If you submit an outbound wire on Friday at 5:01 PM, the transaction sits inert in a processing queue until Monday night's batch run.
+In a lot of legacy banks, the core ledger is still built around that kind of mutable state — often running on mainframes that collect temporary holds all day and only do real settlement, netting, and clearing during an **End-of-Day Batch** job in the middle of the night. That's why a wire sent late on Friday afternoon just sits there until Monday.
 
-### The Revolut World: Append-Only Logs and Event Sourcing
+What stood out to me about Revolut's setup is that there isn't a single mutable "final balance" column acting as the source of truth. They use **Event Sourcing** paired with **CQRS**. Every action — a card swipe, an FX swap, a refund, a fee — gets appended as an immutable event to a log. The number on your phone screen is really just a materialized projection calculated across those historical events.
 
-In Revolut’s architectural paradigm, **no authoritative "final balance" field exists as an independent mutable state**. Revolut relies on **Event Sourcing** in conjunction with **CQRS** (Command Query Responsibility Segregation).
-
-* Every financial action (card authorization, currency swap, merchant refund, fee deduction) is an **immutable event** committed to an append-only transaction log.
-* The balance you see on your screen is merely a materialized **read projection**—a mathematical fold across all historical immutable events since the account was provisioned.
-* To audit your exact financial state three days ago at 14:22:01 UTC, the system does not restore archaic database backups. It simply replays the immutable event stream up to that exact nanosecond timestamp.
-
-| Characteristic | Traditional Banking Architecture | Revolut Architecture |
+| Aspect | Traditional Bank | Revolut's Approach |
 | :--- | :--- | :--- |
-| **State Model** | Mutable status table (`UPDATE`) | Append-only Event Store (`Kafka + Vitess`) |
-| **Data Processing** | End-of-Day Batch Processing (EOD) | Continuous Event-driven Streaming |
-| **Database Scaling** | Vertical scaling (costly mainframes) | Horizontal sharding (distributed Vitess clusters) |
-| **Cross-Border FX** | Manual treasury desk, fixed daily markup | Algorithmic liquidity router, real-time spot rates |
-| **Auditability** | Reconstructed through external audit logs | Deterministic replay of state from genesis |
+| **State Model** | Mutable row (`UPDATE`) | Append-only Event Store (`Kafka + Vitess`) |
+| **Processing** | End-of-Day batch jobs | Continuous real-time event streaming |
+| **DB Scaling** | Vertical (bigger mainframes) | Horizontal sharding via Vitess |
+| **FX Conversion** | Daily desk rate + markup | Internal FX liquidity router with spot rates |
+| **Auditability** | Digging through backups & logs | Replaying the event stream to any timestamp |
+
+{% alert(note=true) %}
+With an append-only event log, auditing an account state from three days ago at an exact second doesn't require restoring backups — you just replay events up to that timestamp.
+{% end %}
 
 ---
 
-## The Anatomy of 80 Milliseconds: A Card Tap in Tokyo
+## What Happens in Roughly 80 Milliseconds
 
-Imagine a real-world scenario: You are standing in a coffee shop in Shibuya, Tokyo, buying a matcha latte for 650 JPY. Your Revolut account holds only USD and EUR. You tap your contactless card against the terminal. What takes place across global infrastructure during the next 80 milliseconds?
+I tried piecing together the chain of events when you pay in a currency you don't even hold in a vault yet. From the tap at the terminal to the `OK` beep, the budget is roughly 80 milliseconds:
 
 {% crt() %}
 ```
-[ POS Terminal ] 
+[ POS Terminal ]
        | (ISO 8583 Authorization Request)
        v
-[ Mastercard / Visa Edge ]
-       | (< 20 ms)
-       v
-[ Revolut Finagle Edge Gateway ] 
-       |
-       +---> [ FX Liquidity Engine ]   (Spot rate JPY/USD: < 4 ms)
-       |
-       +---> [ Real-Time ML Fraud ]    (50+ models, telemetry: < 12 ms)
-       |
-       +---> [ Sharded Vitess Core ]   (Atomic multi-currency debit: < 18 ms)
+[ Mastercard / Visa Network ]  (< 20 ms)
        |
        v
-[ ISO 8583: Approved (00) ] --------> [ POS Terminal Beeps: OK ]
+[ Finagle Edge Gateway ]
        |
-       v (Asynchronous fan-out into Apache Kafka)
-       +---> [ Push Gateway ] -------> Phone vibrates in pocket (< 200 ms)
-       +---> [ ClickHouse Data ] ----> Real-time spend analytics & budgets
+       +---> [ FX Engine ]       (live spot conversion: a few ms)
+       +---> [ Fraud / ML ]      (geolocation & anomaly scoring)
+       +---> [ Vitess Shards ]   (atomic multi-currency debit)
+       |
+       v
+[ 00 Approved ] --------> Terminal beeps OK
+       |
+       +---> [ Kafka ] -> Push notification to phone + ClickHouse analytics
 ```
 {% end %}
 
-This distributed sequence executes within a strict, razor-thin latency budget:
+What's neat is how much of it runs in parallel rather than waiting sequentially:
+1. The terminal sends an encrypted **ISO 8583** packet over Visa/Mastercard to the nearest edge gateway.
+2. That gateway — built on Twitter's **Finagle** RPC framework in **Scala** — verifies signatures and fans the request out.
+3. If your local currency vault is empty, the internal FX router checks live order books and picks the best conversion path in a few milliseconds.
+4. At the same time, fraud models check basic sanity signals: does the terminal's country roughly line up with your phone's last ping, is the time since your last purchase physically plausible, and does the merchant category look normal?
+5. Next, **Vitess** (sharded MySQL) executes an atomic debit and writes the clearing leg without risking lost or double-spent funds.
+6. Response code `00 (Approved)` goes back to the terminal, while **Apache Kafka** asynchronously fires off the push notification and feeds analytics.
 
-1. **Ingress and Transit (0–20 ms):**  
-   The point-of-sale terminal generates an encrypted ISO 8583 authorization packet and dispatches it through the card network. Mastercard/Visa inspects the Bank Identification Number (BIN) and routes the payload to Revolut’s nearest edge points of presence.
+### Why Scala, Vitess, and ClickHouse
 
-2. **Decentralized Gateway & Finagle Proxy (20–30 ms):**  
-   The packet arrives at an edge gateway running on Twitter’s Finagle framework. The gateway validates cryptographic MAC signatures, authenticates the chip cryptogram, and binds a unique distributed tracing context (Trace ID).
+Before looking into it, I half expected either trendy NoSQL hype or massive Oracle enterprise middleware. Instead, the stack is surprisingly pragmatic:
 
-3. **Spot FX Routing (30–35 ms):**  
-   The engine recognizes zero balance in the JPY vault. It immediately invokes the internal FX liquidity router, which maintains active, real-time order books across tier-1 interbank liquidity providers. In under 4 milliseconds, it computes the optimal spot conversion rate against your primary fiat balance.
-
-4. **Real-Time ML Fraud Screening (35–50 ms):**  
-   Running concurrently, the machine learning fraud engine evaluates hundreds of telemetry signals:
-   * Does the terminal geolocation in Tokyo correlate with the phone's recent background location ping?
-   * Is the velocity between this transaction and your previous payment in London physically plausible?
-   * Does the merchant category code (MCC 5814: Fast Food) fit your historical consumption fingerprint?
-
-5. **Atomic Ledger Settlement in Vitess (50–70 ms):**  
-   At the database tier, an atomic multi-currency transaction is executed on a designated database shard managed by Vitess. The USD vault is debited, a virtual JPY clearing leg is recorded, and the lock is committed.
-
-6. **Authorization Response & Fan-Out (70–80 ms):**  
-   The gateway fires response code `00 (Approved)` back through the card network. The Tokyo terminal beeps green. In parallel, the event is committed to Apache Kafka, triggering downstream asynchronous workers. Your smartphone in your pocket vibrates with a push notification before the paper receipt has even finished printing.
-
----
-
-## The Tech Stack: Choosing the Right Primitives
-
-Rather than contracting monolithic enterprise vendors like Oracle, SAP, or Temenos, Revolut designed an internal platform borrowing architectural primitives from hyperscale tech companies and automated trading desks.
-
-### 1. Scala & Finagle: Twitter’s Distributed Backbone
-
-Revolut’s core backend microservices are implemented in **Scala**, running on the JVM atop **Finagle**, the asynchronous RPC framework originally created by Twitter to handle hundreds of thousands of concurrent non-blocking connections:
-
-{% crt() %}
 ```scala
-// Asynchronous non-blocking authorization pipeline in Scala & Finagle
-class PaymentAuthorizationService(
-  fraudEngine: FraudDetectionService,
-  ledger: LedgerService,
-  fx: CurrencyExchangeService
-) extends Service[PaymentRequest, PaymentResponse] {
+// Simplified look at parallel risk & FX checks in Scala + Finagle
+def apply(req: PaymentRequest): Future[PaymentResponse] = {
+  val riskAssessment = fraudEngine.evaluateRisk(req)
+  val exchangeRate   = fx.getSpotRate(req.baseCurrency, req.targetCurrency)
 
-  def apply(req: PaymentRequest): Future[PaymentResponse] = {
-    // Concurrent non-blocking risk scoring and FX pricing
-    val riskAssessment = fraudEngine.evaluateRisk(req)
-    val exchangeRate   = fx.getSpotRate(req.baseCurrency, req.targetCurrency)
-
-    Future.join(riskAssessment, exchangeRate).flatMap { case (risk, rate) =>
-      if (risk.isFraudulent) {
-        Future.value(PaymentResponse.Declined("Risk threshold exceeded"))
-      } else {
-        ledger.executeAtomicTransfer(req, rate).map { txResult =>
-          PaymentResponse.Approved(txResult.authorizationCode)
-        }
+  Future.join(riskAssessment, exchangeRate).flatMap { case (risk, rate) =>
+    if (risk.isFraudulent) {
+      Future.value(PaymentResponse.Declined("Risk threshold exceeded"))
+    } else {
+      ledger.executeAtomicTransfer(req, rate).map { tx =>
+        PaymentResponse.Approved(tx.authorizationCode)
       }
-    }.rescue {
-      case NonFatal(e) => 
-        Metrics.counter("payment_failures").incr()
-        Future.value(PaymentResponse.SystemError(e.getMessage))
     }
   }
 }
 ```
-{% end %}
 
-* **Why Scala?** It combines strict static type safety and expressive functional programming. Complex state machines and edge cases (such as missing currency pairs or fractional cent discrepancies) are enforced at compile time rather than failing silently in production.
-* **Why Finagle?** Built atop Netty, Finagle provides connection pooling, distributed tracing, backpressure propagation, and circuit breakers out of the box, preventing cascading failures across the microservice mesh.
-
-### 2. Vitess: Horizontally Scaling MySQL Without Sacrificing ACID
-
-Money cannot reside in NoSQL document stores that compromise strong consistency for write speed. A bank requires non-negotiable **ACID** (Atomicity, Consistency, Isolation, Durability) guarantees.
-
-Yet, how does one scale a traditional relational database like MySQL to 50 million users and hundreds of thousands of queries per second?
-Revolut adopted **Vitess**, the open-source MySQL clustering middleware originally developed by YouTube. Vitess provides:
-* Transparent horizontal sharding partitioned by `account_id` or `user_id`.
-* Distributed query routing without altering application-level SQL logic.
-* High availability with automatic primary failover, surviving physical hardware loss without dropping transactions.
-
-### 3. ClickHouse: Sub-Second Analytics on Petabytes of Telemetry
-
-Whenever you open the analytics screen in your mobile app to view your aggregate dining spend over the past twelve months categorized by week, the application is not stressing the operational OLTP database. The request targets **ClickHouse**, a blazingly fast column-oriented DBMS. ClickHouse scans billions of transactional records per second, calculating on-the-fly aggregations without adding a single millisecond of lock contention to the core ledger.
+- **Scala & Finagle:** Static typing and non-blocking `Future` composition make it much harder for edge cases like missing currency pairs or rounding glitches to slip into production unnoticed.
+- **Vitess:** Easily the most interesting piece to me. Originally built at YouTube to scale MySQL, it solves a real problem: you can't throw bank balances into eventually-consistent NoSQL when you need strict **ACID** guarantees, yet a single MySQL instance won't handle 50 million users. Vitess shards MySQL horizontally (by `user_id` or `account_id`) while keeping relational consistency.
+- **ClickHouse:** When you open the spending analytics tab in the app, that query doesn't touch the transactional ledger. Columnar ClickHouse crunches aggregations separately so analytics never slow down card swipes.
 
 ---
 
-## The Dark Side of Hyper-Scale: Algorithmic Execution
+## The Flip Side: When an Algorithm Is Judge and Jury
 
-Every engineering decision is a trade-off. The heaviest tax of Revolut’s radical automation is paid in the realm of customer operations, AML (Anti-Money Laundering), and compliance.
+The deeper I read into how these systems stay so lean, the clearer the trade-off became.
 
-A traditional legacy bank employs tens of thousands of branch tellers, relationship managers, and manual compliance analysts. If a commercial client receives an unusual six-figure wire transfer, an account manager calls them, requests an invoice, and manually approves the ledger entry.
-
-Revolut operates with an employee-to-user ratio that is an order of magnitude smaller than JPMorgan, HSBC, or Barclays. From this structural efficiency emerges an acute systemic friction:
+A traditional bank pays thousands of branch staff and compliance analysts. If a business receives an unusual transfer, someone calls you, asks for an invoice, and clears it. A hyper-automated fintech runs with a tiny fraction of that headcount per million users — which is how it keeps everyday accounts nearly free.
 
 {% alert(warning=true) %}
-When a customer’s transaction trips an automated compliance heuristic (AML/KYC), a human being does not make the decision. An algorithm acts autonomously—and when in doubt, it enforces an **immediate, total account freeze**.
+When a transaction trips an automated AML/KYC heuristic, there isn't a relationship manager reviewing context. An algorithm makes the call — and when in doubt, it freezes the entire account immediately.
 {% end %}
 
-### The Mechanics of the False-Positive Trap
-
-1. **Model Detection:** A legitimate event triggers an anomaly threshold: an unexpected capital dividend, a high-volume cryptocurrency withdrawal, or a rapid succession of offshore transfers.
-2. **Automated Lock:** The account is instantly quarantined. Outbound wires, debit card swipes, and ATM cash withdrawals are immediately disabled.
-3. **The Chatbot Wall:** The anxious user opens customer support only to encounter automated conversational bots. Due to strict Anti-Tipping Off regulations, even human agents are legally barred from disclosing why an account is restricted.
-4. **Bureaucratic Purgatory:** If a legitimate customer falls victim to a statistical false-positive, resolution can take weeks of uploading tax filings and waiting for human review queues.
-
-For an engineer, observing a distributed financial engine processing 99.5% of edge transactions flawlessly is inspiring. But for a systems designer, the critical lesson lies in that remaining 0.5%—where the complete removal of human discretion transforms pristine code into a Kafkaesque nightmare.
+That's where all the horror stories come from: your card stops working, support starts with a chatbot, and even human agents are often legally prohibited from telling you why (anti-tipping-off laws). If you happen to be a false positive, untangling it can drag on for weeks.
 
 ---
 
-## The Point: Revolut Is Not a Bank—It Is an Operating System
+## Why This Stuck With Me
 
-When evaluating Revolut’s product trajectory over the last several years, the strategic intent becomes unmistakably clear. Revolut is not trying to beat legacy banks by offering 20 basis points higher yield on a savings account.
+Going through all of this reinforced something I've noticed even on much smaller projects (like working on check-in logic and database rules for 4Fit): **architecture isn't just backend trivia — it directly dictates the user experience**. What feels like "instant magic" on the phone screen is really the downstream effect of how the data is modeled underneath.
 
-Revolut is engineering the **operating system for global economic exchange**.
-
-* **Vertical Consolidation:** Inside a single pane of glass, users hold checking accounts, global FX, Wall Street equities, precious metals, cryptocurrency, phone insurance, international eSIMs, and hotel bookings.
-* **Zero Marginal Cost:** Onboarding customer number 50,000,001 costs essentially zero dollars in incremental computing overhead. Opening branch number 1,200 for a legacy bank costs millions.
-* **Owning the Interface:** Much like Apple dominates the consumer hardware interface without manufacturing LCD panels, Revolut is positioning itself as the undisputed software layer between individuals and the global banking backbone.
-
-### Core Takeaways for Software Engineers
-
-The engineering story of Revolut offers three timeless lessons for building modern systems:
-
-1. **Architecture Is Destiny:** You cannot deliver a real-time, zero-friction user experience atop a batch-processing mainframe from 1985. If you want instant systems, you must embrace Event Sourcing and stream processing from commit zero.
-2. **Consistency and Velocity Are Not Mutually Exclusive:** By orchestrating technologies like Vitess, Kafka, and Scala/Finagle, you can build distributed platforms that respect uncompromising ACID financial constraints while answering queries in sub-80ms globally.
-3. **Automation Without Fallbacks Breeds Fragility:** Eliminating human intermediaries unlocks staggering economies of scale, but it introduces acute fragility at the margins. Truly world-class engineering must design graceful failure modes that treat human edge cases with dignity.
-
-Revolut demonstrates that software doesn't merely disrupt industries—software becomes the very medium through which human value moves.
+At the same time, it's a sobering reminder of what happens when we automate away the human fallback. Processing 99.5% of global payments in 80 ms is incredible engineering. But that remaining 0.5% — when a regular person gets locked out of their rent money by a statistical threshold — is where you see whether a system was designed with empathy for failure modes or not.

@@ -33,14 +33,14 @@ styles = ["projects.css"]
 scripts = ["site.js"]
 
 [extra.nav]
-show_feed = false
+show_feed = true
 show_theme_switcher = true
 icons = true
 links = [
-  {name="Index", menu=[
-    { url = "@/blog/_index.md", name = "Blog" },
-    { url = "@/projects/_index.md", name = "Projects" },
-    { url = "@/about/_index.md", name = "About" },
+  { url = "@/blog/_index.md", name = "Blog" },
+  { url = "@/projects/_index.md", name = "Projects" },
+  { url = "@/about/_index.md", name = "About" },
+  {name="More", menu=[
     { url = "@/backlog/_index.md", name = "Backlog" },
     { url = "@/interesting/_index.md", name = "Interesting" },
   ]},

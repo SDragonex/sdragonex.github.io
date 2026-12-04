@@ -348,6 +348,31 @@ function buildNavHtml({ config, lang, currentPath, strings, allI18n }) {
       </div>
     </div>` : '';
 
+  const feedFiles = Array.isArray(config.feed_filenames) && config.feed_filenames.length > 0
+    ? config.feed_filenames
+    : ['atom.xml'];
+  const feedPrefix = lang === defaultLang ? '' : `/${lang}`;
+  const feedTitle = escapeHtml(translate('feed', lang, strings, { def: 'Feed' }));
+  let feedControl = '';
+  if (config.generate_feeds && nav.show_feed) {
+    if (feedFiles.length > 1) {
+      feedControl = `
+      <li id="feed">
+        <details class="closable">
+          <summary class="circle" title="${feedTitle}"><i class="icon"></i></summary>
+          <ul>
+            ${feedFiles.map((f) => `<li><a href="${escapeHtml(`${feedPrefix}/${f}`)}" rel="noopener noreferrer">${f === 'atom.xml' ? 'Atom' : 'RSS'}</a></li>`).join('')}
+          </ul>
+        </details>
+      </li>`;
+    } else {
+      feedControl = `
+      <li id="feed">
+        <a class="circle" href="${escapeHtml(`${feedPrefix}/${feedFiles[0]}`)}" title="${feedTitle}"><i class="icon"></i></a>
+      </li>`;
+    }
+  }
+
   return `
 <header id="site-nav">
   <nav>
@@ -364,6 +389,7 @@ function buildNavHtml({ config, lang, currentPath, strings, allI18n }) {
       ${searchToggle}
       ${languageSwitcher}
       ${themeSwitcher}
+      ${feedControl}
     </ul>
   </nav>
   ${searchContainer}
@@ -454,27 +480,7 @@ function buildPageHtml({
     ...(config.extra?.scripts || []),
   ];
 
-  const langRedirectScript = lang === defaultLang && currentPath === '/' ? `
-  <script>
-    (function() {
-      try {
-        var pref = localStorage.getItem("preferred_lang");
-        if (pref === "en") return;
-        if (pref === "cs") {
-          window.location.replace("/cs/");
-          return;
-        }
-        var langs = navigator.languages || [navigator.language || navigator.userLanguage || ""];
-        for (var i = 0; i < langs.length; i++) {
-          var l = (langs[i] || "").toLowerCase();
-          if (l.indexOf("cs") === 0 || l.indexOf("sk") === 0) {
-            window.location.replace("/cs/");
-            break;
-          }
-        }
-      } catch(e) {}
-    })();
-  </script>` : '';
+  const langRedirectScript = '';
 
   const hreflangLinks = translations.map(
     (tr) => `<link rel="alternate" hreflang="${escapeHtml(tr.lang)}" href="${escapeHtml(tr.path)}" />`
@@ -800,7 +806,20 @@ function build() {
 
       let mainHtml = '';
       if (section.relDir === '') {
-        mainHtml = section.html;
+        const latestPosts = langPages
+          .filter((p) => p.sectionKey === 'blog')
+          .sort((a, b) => (b.dateObj?.getTime() || 0) - (a.dateObj?.getTime() || 0))
+          .slice(0, 3);
+        const latestHeading = lang === 'cs' ? 'Poslední zápisky' : 'Latest Notes';
+        const allLinkLabel = lang === 'cs' ? 'Všechny články →' : 'All posts →';
+        const blogHref = lang === defaultLang ? '/blog/' : `/${lang}/blog/`;
+        const latestBlock = latestPosts.length > 0 ? `
+          <div class="home-latest-header">
+            <h2>${escapeHtml(latestHeading)}</h2>
+            <a class="home-latest-all" href="${escapeHtml(blogHref)}">${escapeHtml(allLinkLabel)}</a>
+          </div>
+          ${renderArticleListItems(latestPosts, lang, strings, config)}` : '';
+        mainHtml = `${section.html}\n${latestBlock}`;
       } else if (section.meta.template === 'article_list.html') {
         const countText = translate('posts', lang, strings, {
           number: childPages.length,
