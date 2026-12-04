@@ -52,10 +52,26 @@
 		initIndex();
 		const searchBar = document.getElementById("search-bar");
 		const searchContainer = document.getElementById("search-container");
-		const searchResults = document.getElementById("search-results");
-		searchContainer.classList.toggle("active");
-		searchBar.toggleAttribute("disabled");
-		searchBar.focus();
+		const isActive = searchContainer.classList.toggle("active");
+		if (isActive) {
+			searchBar.removeAttribute("disabled");
+			searchBar.focus();
+		} else {
+			searchBar.setAttribute("disabled", "");
+			searchBar.blur();
+		}
+	}
+
+	function closeSearch() {
+		const searchBar = document.getElementById("search-bar");
+		const searchContainer = document.getElementById("search-container");
+		if (searchContainer && searchContainer.classList.contains("active")) {
+			searchContainer.classList.remove("active");
+			if (searchBar) {
+				searchBar.setAttribute("disabled", "");
+				searchBar.blur();
+			}
+		}
 	}
 
 	function debounce(actual_fn, wait) {
@@ -136,13 +152,21 @@
 			return output + "</div>";
 		}
 
-		/*window.addEventListener("click", function (event) {
-			if (searchSetup && searchBar.getAttribute("disabled") === null && !searchContainer.contains(event.target)) {
-				toggleSearch();
+		const searchToggle = document.getElementById("search-toggle");
+		document.addEventListener("click", function (event) {
+			if (
+				searchContainer &&
+				searchContainer.classList.contains("active") &&
+				!searchContainer.contains(event.target) &&
+				(!searchToggle || !searchToggle.contains(event.target))
+			) {
+				closeSearch();
 			}
-		}, { passive: true });*/
+		}, { passive: true });
 
-		document.getElementById("search-toggle").addEventListener("click", toggleSearch);
+		if (searchToggle) {
+			searchToggle.addEventListener("click", toggleSearch);
+		}
 	}
 
 	if (document.readyState === "complete" ||

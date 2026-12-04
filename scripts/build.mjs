@@ -304,6 +304,7 @@ function buildNavHtml({ config, lang, currentPath, strings, allI18n }) {
       } else {
         targetUrl = currentPath.replace(new RegExp(`^/${lang}/`), `/${lcode}/`);
       }
+      targetUrl = targetUrl.replace(/\/+/g, '/');
       return `<li><a lang="${escapeHtml(lcode)}" onclick="try{localStorage.setItem('preferred_lang','${escapeHtml(lcode)}');}catch(e){}" href="${escapeHtml(targetUrl)}">${langName}</a></li>`;
     })
     .join('');
@@ -500,7 +501,7 @@ function buildJsonLd({
     sameAs: [
       'https://github.com/sdragonex',
       'https://linkedin.com/in/danychaker',
-      'https://twitter.com/sdragonex',
+      'https://x.com/sdragonex',
       'https://instagram.com/chaker.dany',
     ],
   };
@@ -657,7 +658,22 @@ function buildPageHtml({
     ...(config.extra?.scripts || []),
   ];
 
-  const langRedirectScript = '';
+  const langRedirectScript = currentPath === '/' ? `
+  <script>
+    (function () {
+      try {
+        var p = window.location.pathname;
+        if (p !== "/" && p !== "/index.html") return;
+        var pref = localStorage.getItem("preferred_lang");
+        if (pref === "en") return;
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        var isCzSk = langs.some(function (l) { return /^(cs|sk)\\b/i.test(l || ""); });
+        if (pref === "cs" || (!pref && isCzSk)) {
+          window.location.replace("/cs/");
+        }
+      } catch (e) {}
+    })();
+  </script>` : '';
 
   const hreflangLinks = [
     ...translations.map(
@@ -1210,7 +1226,7 @@ ${u.alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${escapeHtml(a.la
 - Education: Information Technology (18-20-M/01), SŠTE Brno (Olomoucká)
 - Primary Stack: C# (.NET), Python, Flutter, Dart, JavaScript, HTML5, CSS3, Sass, React, Tailwind CSS, PostgreSQL, Supabase, Linux/WSL
 - Certifications: Cisco JavaScript Essentials 1, CSS Essentials, HTML Essentials, IT Essentials, Python Essentials 1 & 2
-- Socials: GitHub (https://github.com/sdragonex), LinkedIn (https://linkedin.com/in/danychaker), Twitter/X (https://twitter.com/sdragonex), Instagram (https://instagram.com/chaker.dany)
+- Socials: GitHub (https://github.com/sdragonex), LinkedIn (https://linkedin.com/in/danychaker), X (https://x.com/sdragonex), Instagram (https://instagram.com/chaker.dany)
 
 ## Featured Projects (EN)
 ${enProjects.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}): ${p.meta.description || ''}`).join('\n')}

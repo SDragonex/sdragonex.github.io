@@ -27,6 +27,21 @@
 		{%- endfor %}
 	{%- endif %}
 	<link rel="alternate" hreflang="x-default" href="{{ config.base_url | safe }}" />
+	<script>
+		(function () {
+			try {
+				var p = window.location.pathname;
+				if (p !== "/" && p !== "/index.html") return;
+				var pref = localStorage.getItem("preferred_lang");
+				if (pref === "en") return;
+				var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+				var isCzSk = langs.some(function (l) { return /^(cs|sk)\b/i.test(l || ""); });
+				if (pref === "cs" || (!pref && isCzSk)) {
+					window.location.replace("/cs/");
+				}
+			} catch (e) {}
+		})();
+	</script>
 
 	{%- if config.extra.comments %}
 		<link rel="me" href="https://{{ config.extra.comments.host }}/@{{ config.extra.comments.user }}" />
@@ -180,7 +195,7 @@
 		"sameAs": [
 			"https://github.com/sdragonex",
 			"https://linkedin.com/in/danychaker",
-			"https://twitter.com/sdragonex",
+			"https://x.com/sdragonex",
 			"https://instagram.com/chaker.dany"
 		]
 	}
