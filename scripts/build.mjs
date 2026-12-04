@@ -387,7 +387,11 @@ function buildNavHtml({ config, lang, currentPath, strings, allI18n }) {
         </a>
       </li>
       <li class="divider"></li>
-      ${links.map(renderNavLink).join('')}
+      <li id="nav-drawer">
+        <ul id="nav-drawer-list">
+          ${links.map(renderNavLink).join('')}
+        </ul>
+      </li>
       <li class="divider"></li>
       ${searchToggle}
       ${languageSwitcher}

@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
 
-    // Close menu when opening search
+    // Close menu when opening search or any header utility dropdown (language, theme, feed)
     var searchBtn = document.getElementById('search-toggle');
     if (searchBtn) {
       searchBtn.addEventListener('click', function() {
@@ -67,6 +67,18 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       });
     }
+
+    ['language-switcher', 'theme-switcher', 'feed'].forEach(function(id) {
+      var el = document.getElementById(id);
+      var detail = el ? el.querySelector('details') : null;
+      if (detail) {
+        detail.addEventListener('toggle', function() {
+          if (detail.open && siteNav.classList.contains('menu-open')) {
+            closeMenu();
+          }
+        });
+      }
+    });
 
     // Close menu when selecting any nav link
     siteNav.querySelectorAll('.nav-link-item a').forEach(function(link) {
