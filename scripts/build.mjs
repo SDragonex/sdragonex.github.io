@@ -428,7 +428,7 @@ function buildFooterHtml({ config, lang, currentPath, strings }) {
       ${socials.map((s) => `
         <li>
           <a href="${escapeHtml(s.url)}" rel="noopener noreferrer me" title="${escapeHtml(s.name)}">
-            <i class="icon" style='--icon: url("data:image/svg+xml,${s.icon}")'></i>
+            <i class="icon" style='--icon: url("data:image/svg+xml,${escapeHtml(String(s.icon || '').trim())}")'></i>
             <span>${escapeHtml(s.name)}</span>
           </a>
         </li>`).join('')}
@@ -442,6 +442,172 @@ function buildFooterHtml({ config, lang, currentPath, strings }) {
 </footer>`;
 }
 
+function getSiteBaseUrl(config) {
+  return (process.env.APP_URL || config.base_url || 'https://sdragonex.github.io/').replace(/\/$/, '');
+}
+
+function buildJsonLd({
+  siteBaseUrl,
+  canonicalUrl,
+  lang,
+  fullTitle,
+  siteDesc,
+  currentPath,
+  sectionKey,
+  pageMeta,
+  wordCount,
+  sectionTitle,
+}) {
+  const personId = `${siteBaseUrl}/#person`;
+  const websiteId = `${siteBaseUrl}/#website`;
+  const isHome = currentPath === '/' || currentPath === `/${lang}/`;
+
+  const personNode = {
+    '@type': 'Person',
+    '@id': personId,
+    name: 'Dany Chaker',
+    url: `${siteBaseUrl}/`,
+    image: `${siteBaseUrl}/card.png`,
+    jobTitle: lang === 'cs' ? 'Softwarový vývojář a asistent specialisty IT' : 'Software Developer & IT Specialist Assistant',
+    description: lang === 'cs'
+      ? 'Softwarový vývojář z Brna zaměřený na C#, Python, Flutter, Supabase a systémovou architekturu. Asistent specialisty IT v HBH Projekt a autor projektů 4Fit, Maturita, SuppleZ a Impostor.'
+      : 'Software developer based in Brno, Czechia focused on C#, Python, Flutter, Supabase, and systems architecture. IT Specialist Assistant at HBH Projekt and creator of 4Fit, Maturita, SuppleZ, and Impostor.',
+    worksFor: {
+      '@type': 'Organization',
+      name: 'HBH Projekt spol. s r.o.',
+    },
+    alumniOf: {
+      '@type': 'EducationalOrganization',
+      name: 'Střední škola technická a ekonomická Brno, Olomoucká (SŠTE Brno)',
+    },
+    homeLocation: {
+      '@type': 'Place',
+      name: 'Brno, Czechia',
+    },
+    knowsLanguage: ['cs', 'en'],
+    knowsAbout: [
+      'C#', '.NET', 'Python', 'Flutter', 'Dart', 'JavaScript',
+      'PostgreSQL', 'Supabase', 'Systems Architecture', 'Progressive Web Apps', 'Computer Networking',
+    ],
+    hasCredential: [
+      { '@type': 'EducationalOccupationalCredential', name: 'JavaScript Essentials 1', credentialCategory: 'Certification' },
+      { '@type': 'EducationalOccupationalCredential', name: 'CSS Essentials', credentialCategory: 'Certification' },
+      { '@type': 'EducationalOccupationalCredential', name: 'HTML Essentials', credentialCategory: 'Certification' },
+      { '@type': 'EducationalOccupationalCredential', name: 'IT Essentials: PC Hardware & Software', credentialCategory: 'Certification' },
+      { '@type': 'EducationalOccupationalCredential', name: 'Python Essentials 2 (Intermediate)', credentialCategory: 'Certification' },
+      { '@type': 'EducationalOccupationalCredential', name: 'Python Essentials 1 (Basics)', credentialCategory: 'Certification' },
+    ],
+    sameAs: [
+      'https://github.com/sdragonex',
+      'https://linkedin.com/in/danychaker',
+      'https://twitter.com/sdragonex',
+      'https://instagram.com/chaker.dany',
+    ],
+  };
+
+  const websiteNode = {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: `${siteBaseUrl}/`,
+    name: 'Dany Chaker',
+    inLanguage: ['en', 'cs'],
+    author: { '@id': personId },
+    publisher: { '@id': personId },
+  };
+
+  const graph = [personNode, websiteNode];
+
+  if (isHome) {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: fullTitle,
+      description: siteDesc,
+      inLanguage: lang,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': personId },
+    });
+    const langPrefix = lang === 'en' ? '' : `/${lang}`;
+    graph.push({
+      '@type': 'ItemList',
+      name: lang === 'cs' ? 'Vybrané projekty Danyho Chakera' : 'Featured Projects by Dany Chaker',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '4Fit', url: `${siteBaseUrl}${langPrefix}/projects/4fit/` },
+        { '@type': 'ListItem', position: 2, name: 'Maturita', url: `${siteBaseUrl}${langPrefix}/projects/maturita/` },
+        { '@type': 'ListItem', position: 3, name: 'SuppleZ', url: `${siteBaseUrl}${langPrefix}/projects/supplez/` },
+        { '@type': 'ListItem', position: 4, name: 'Impostor', url: `${siteBaseUrl}${langPrefix}/projects/impostor/` },
+      ],
+    });
+  } else if (sectionKey === 'about') {
+    graph.push({
+      '@type': 'ProfilePage',
+      '@id': `${canonicalUrl}#profile`,
+      url: canonicalUrl,
+      name: fullTitle,
+      description: siteDesc,
+      inLanguage: lang,
+      mainEntity: { '@id': personId },
+      isPartOf: { '@id': websiteId },
+    });
+  } else if (sectionKey === 'blog' && pageMeta?.date) {
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': `${canonicalUrl}#article`,
+      headline: pageMeta.title || fullTitle,
+      description: siteDesc,
+      datePublished: toIsoDate(pageMeta.date),
+      dateModified: toIsoDate(pageMeta.updated || pageMeta.date),
+      wordCount: wordCount || undefined,
+      inLanguage: lang,
+      image: `${siteBaseUrl}/card.png`,
+      author: { '@id': personId },
+      publisher: { '@id': personId },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      isPartOf: { '@id': websiteId },
+    });
+  } else if (sectionKey === 'projects' && pageMeta?.date) {
+    graph.push({
+      '@type': 'SoftwareApplication',
+      name: pageMeta.title || fullTitle,
+      description: siteDesc,
+      url: canonicalUrl,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Cross-platform',
+      inLanguage: lang,
+      datePublished: toIsoDate(pageMeta.date),
+      author: { '@id': personId },
+    });
+  } else {
+    graph.push({
+      '@type': sectionKey === 'blog' ? 'Blog' : 'CollectionPage',
+      '@id': `${canonicalUrl}#page`,
+      url: canonicalUrl,
+      name: fullTitle,
+      description: siteDesc,
+      inLanguage: lang,
+      isPartOf: { '@id': websiteId },
+    });
+  }
+
+  if (!isHome && currentPath !== '/404.html') {
+    const homeLabel = lang === 'cs' ? 'Domů' : 'Home';
+    const homeUrl = lang === 'en' ? `${siteBaseUrl}/` : `${siteBaseUrl}/${lang}/`;
+    const items = [{ '@type': 'ListItem', position: 1, name: homeLabel, item: homeUrl }];
+    if (pageMeta && sectionKey) {
+      const secUrl = lang === 'en' ? `${siteBaseUrl}/${sectionKey}/` : `${siteBaseUrl}/${lang}/${sectionKey}/`;
+      items.push({ '@type': 'ListItem', position: 2, name: sectionTitle || sectionKey, item: secUrl });
+      items.push({ '@type': 'ListItem', position: 3, name: pageMeta.title || fullTitle, item: canonicalUrl });
+    } else {
+      items.push({ '@type': 'ListItem', position: 2, name: sectionTitle || fullTitle, item: canonicalUrl });
+    }
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: items });
+  }
+
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/<\/script/gi, '<\\/script');
+  return `<script type="application/ld+json">${json}</script>`;
+}
+
 function buildPageHtml({
   config,
   lang,
@@ -453,18 +619,29 @@ function buildPageHtml({
   mainHtml,
   translations = [],
   pageMeta = null,
+  sectionKey = '',
+  sectionTitle = '',
+  wordCount = 0,
 }) {
   const defaultLang = config.default_language || 'en';
+  const siteBaseUrl = getSiteBaseUrl(config);
   const langCfg = lang === defaultLang ? config : { ...config, ...(config.languages?.[lang] || {}) };
   const siteTitle = langCfg.title || config.title;
   const siteDesc = description || langCfg.description || config.description;
 
   const baseLangPath = lang === defaultLang ? '/' : `/${lang}/`;
-  let fullTitle = siteTitle;
+  let fullTitle = lang === 'cs'
+    ? `${siteTitle} – Softwarový vývojář a osobní blog`
+    : `${siteTitle} – Software Engineer & Personal Blog`;
   if (currentPath !== baseLangPath && title) {
     const sep = ` ${config.extra?.title_separator || '-'} `;
     fullTitle = `${title}${sep}${siteTitle}`;
   }
+
+  const canonicalUrl = `${siteBaseUrl}${currentPath}`;
+  const cardImageUrl = `${siteBaseUrl}/card.png`;
+  const ogLocale = translate('date_locale', lang, strings, { def: lang === 'cs' ? 'cs_CZ' : 'en_US' });
+  const altLocale = lang === 'cs' ? 'en_US' : 'cs_CZ';
 
   const accent = config.extra?.accent_color || '#ED2100';
   const accentDark = config.extra?.accent_color_dark || accent;
@@ -482,12 +659,27 @@ function buildPageHtml({
 
   const langRedirectScript = '';
 
-  const hreflangLinks = translations.map(
-    (tr) => `<link rel="alternate" hreflang="${escapeHtml(tr.lang)}" href="${escapeHtml(tr.path)}" />`
-  ).join('\n  ');
+  const hreflangLinks = [
+    ...translations.map(
+      (tr) => `<link rel="alternate" hreflang="${escapeHtml(tr.lang)}" href="${escapeHtml(`${siteBaseUrl}${tr.path}`)}" />`
+    ),
+    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(siteBaseUrl)}/" />`,
+  ].join('\n  ');
 
   const navHtml = buildNavHtml({ config, lang, currentPath, strings, allI18n });
   const footerHtml = buildFooterHtml({ config, lang, currentPath, strings });
+  const jsonLdHtml = buildJsonLd({
+    siteBaseUrl,
+    canonicalUrl,
+    lang,
+    fullTitle,
+    siteDesc,
+    currentPath,
+    sectionKey,
+    pageMeta,
+    wordCount,
+    sectionTitle,
+  });
 
   const extraFeatures = `
   ${config.extra?.show_copy_button ? `<span id="copy-code-text" class="hidden">${escapeHtml(translate('copy_code', lang, strings, { def: 'Copy Code' }))}</span>` : ''}
@@ -510,11 +702,14 @@ function buildPageHtml({
 <head>
   <meta charset="UTF-8" />
   <meta name="description" content="${escapeHtml(siteDesc)}" />
+  <meta name="author" content="${escapeHtml(config.author || 'Dany Chaker')}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="${currentPath === '/404.html' ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}" />
+  <meta name="google-site-verification" content="Z3MCNlM8JOHpfQW6532coh0Uhu5f9SuElZEMO5NQuwc" />
   <meta name="theme-color" content="${escapeHtml(accent)}" />
   <meta name="theme-color" content="${escapeHtml(accentDark)}" media="(prefers-color-scheme:dark)" />
   <title>${escapeHtml(fullTitle)}</title>
-  <link rel="canonical" href="${escapeHtml(currentPath)}" />
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
   ${hreflangLinks}
   ${langRedirectScript}
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -523,6 +718,7 @@ function buildPageHtml({
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="alternate" type="application/atom+xml" title="${escapeHtml(siteTitle)} - Atom Feed" href="${lang === defaultLang ? '/atom.xml' : `/${lang}/atom.xml`}" />
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(siteTitle)} - RSS Feed" href="${lang === defaultLang ? '/rss.xml' : `/${lang}/rss.xml`}" />
+  <link rel="alternate" type="text/plain" title="LLM Context (llms.txt)" href="${escapeHtml(siteBaseUrl)}/llms.txt" />
   <style type="text/css">
     :root { --accent-color: ${escapeHtml(accent)}; }
     [data-theme="dark"] { --accent-color: ${escapeHtml(accentDark)}; }
@@ -534,10 +730,25 @@ function buildPageHtml({
   ${scripts.map((s) => `<script type="text/javascript" defer src="/${escapeHtml(s)}"></script>`).join('\n  ')}
   <meta property="og:site_name" content="${escapeHtml(siteTitle)}" />
   <meta property="og:title" content="${escapeHtml(fullTitle)}" />
-  <meta property="og:url" content="${escapeHtml(currentPath)}" />
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta property="og:description" content="${escapeHtml(siteDesc)}" />
-  <meta property="og:image" content="/card.png" />
-  <meta property="og:type" content="${pageMeta?.date ? 'article' : 'website'}" />
+  <meta property="og:image" content="${escapeHtml(cardImageUrl)}" />
+  <meta property="og:image:alt" content="${escapeHtml(siteTitle)}" />
+  <meta property="og:locale" content="${escapeHtml(ogLocale)}" />
+  <meta property="og:locale:alternate" content="${escapeHtml(altLocale)}" />
+  ${pageMeta?.date ? `
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="${escapeHtml(toIsoDate(pageMeta.date))}" />
+  <meta property="article:modified_time" content="${escapeHtml(toIsoDate(pageMeta.updated || pageMeta.date))}" />
+  <meta property="article:author" content="${escapeHtml(config.author || 'Dany Chaker')}" />` : `
+  <meta property="og:type" content="${sectionKey === 'about' ? 'profile' : 'website'}" />`}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(fullTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(siteDesc)}" />
+  <meta name="twitter:site" content="@sdragonex" />
+  <meta name="twitter:creator" content="@sdragonex" />
+  <meta name="twitter:image" content="${escapeHtml(cardImageUrl)}" />
+  ${jsonLdHtml}
 </head>
 <body>
   ${navHtml}
@@ -589,6 +800,7 @@ function collectContent(config) {
           meta,
           html,
           plainText,
+          wordCount,
           headings,
           readingTime,
           dateObj: meta.date ? new Date(meta.date) : null,
@@ -850,6 +1062,9 @@ function build() {
         description: section.meta.description,
         mainHtml,
         translations,
+        sectionKey: section.relDir,
+        sectionTitle: section.meta.title,
+        wordCount: section.wordCount,
       });
 
       writeHtmlFile(section.urlPath, html);
@@ -883,6 +1098,9 @@ function build() {
           mainHtml: pageMain,
           translations: pageTranslations,
           pageMeta: page.meta,
+          sectionKey: page.sectionKey,
+          sectionTitle: section.meta.title,
+          wordCount: page.wordCount,
         });
 
         writeHtmlFile(page.urlPath, pageHtml);
@@ -914,7 +1132,113 @@ function build() {
     generateFeeds(lang, blogPosts, config);
   }
 
-  // 5. Generate 404.html
+  // 5. Generate sitemap.xml (with hreflang alternates) and llms.txt / llms-full.txt
+  const siteBaseUrl = getSiteBaseUrl(config);
+  const sitemapEntries = [];
+  for (const section of sections.values()) {
+    const alts = langs
+      .filter((l) => sections.has(`${l}:${section.relDir}`))
+      .map((l) => ({ lang: l, href: `${siteBaseUrl}${sections.get(`${l}:${section.relDir}`).urlPath}` }));
+    if (sections.has(`${defaultLang}:${section.relDir}`)) {
+      alts.push({ lang: 'x-default', href: `${siteBaseUrl}${sections.get(`${defaultLang}:${section.relDir}`).urlPath}` });
+    }
+    sitemapEntries.push({
+      loc: `${siteBaseUrl}${section.urlPath}`,
+      lastmod: new Date().toISOString().split('T')[0],
+      changefreq: section.relDir === '' || section.relDir === 'blog' ? 'weekly' : 'monthly',
+      priority: section.relDir === '' ? '1.0' : section.relDir === 'about' || section.relDir === 'blog' ? '0.9' : '0.8',
+      alts,
+    });
+  }
+  for (const page of pages) {
+    const alts = langs
+      .map((l) => pages.find((p) => p.lang === l && p.relDir === page.relDir))
+      .filter(Boolean)
+      .map((p) => ({ lang: p.lang, href: `${siteBaseUrl}${p.urlPath}` }));
+    const defPage = pages.find((p) => p.lang === defaultLang && p.relDir === page.relDir);
+    if (defPage) {
+      alts.push({ lang: 'x-default', href: `${siteBaseUrl}${defPage.urlPath}` });
+    }
+    const modDate = page.meta.updated || page.meta.date;
+    sitemapEntries.push({
+      loc: `${siteBaseUrl}${page.urlPath}`,
+      lastmod: modDate ? toIsoDate(modDate).split('T')[0] : new Date().toISOString().split('T')[0],
+      changefreq: 'monthly',
+      priority: page.sectionKey === 'blog' ? '0.8' : '0.7',
+      alts,
+    });
+  }
+
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapEntries.map((u) => `  <url>
+    <loc>${escapeHtml(u.loc)}</loc>
+    <lastmod>${escapeHtml(u.lastmod)}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+${u.alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${escapeHtml(a.lang)}" href="${escapeHtml(a.href)}" />`).join('\n')}
+  </url>`).join('\n')}
+</urlset>
+`;
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+  const enBlogs = pages.filter((p) => p.lang === 'en' && p.sectionKey === 'blog')
+    .sort((a, b) => (b.dateObj?.getTime() || 0) - (a.dateObj?.getTime() || 0));
+  const csBlogs = pages.filter((p) => p.lang === 'cs' && p.sectionKey === 'blog')
+    .sort((a, b) => (b.dateObj?.getTime() || 0) - (a.dateObj?.getTime() || 0));
+  const enProjects = pages.filter((p) => p.lang === 'en' && p.sectionKey === 'projects')
+    .sort((a, b) => a.weight - b.weight);
+  const csProjects = pages.filter((p) => p.lang === 'cs' && p.sectionKey === 'projects')
+    .sort((a, b) => a.weight - b.weight);
+
+  const llmsTxt = `# Dany Chaker
+
+> Personal website, engineering profile, software projects, and bilingual (EN/CS) technical notebook of Dany Chaker, a software developer based in Brno, Czechia (IT Specialist Assistant at HBH Projekt spol. s r.o., student at SŠTE Brno).
+
+- Website (EN): ${siteBaseUrl}/
+- Website (CS): ${siteBaseUrl}/cs/
+- About / Profile (EN): ${siteBaseUrl}/about/
+- O mně / Profil (CS): ${siteBaseUrl}/cs/about/
+- Full LLM Digest: ${siteBaseUrl}/llms-full.txt
+- Sitemap: ${siteBaseUrl}/sitemap.xml
+- Atom Feed (EN / CS): ${siteBaseUrl}/atom.xml | ${siteBaseUrl}/cs/atom.xml
+- RSS Feed (EN / CS): ${siteBaseUrl}/rss.xml | ${siteBaseUrl}/cs/rss.xml
+
+## Core Profile & Stack
+- Role: Software Developer & IT Specialist Assistant at HBH Projekt spol. s r.o. (Brno, Czechia)
+- Education: Information Technology (18-20-M/01), SŠTE Brno (Olomoucká)
+- Primary Stack: C# (.NET), Python, Flutter, Dart, JavaScript, HTML5, CSS3, Sass, React, Tailwind CSS, PostgreSQL, Supabase, Linux/WSL
+- Certifications: Cisco JavaScript Essentials 1, CSS Essentials, HTML Essentials, IT Essentials, Python Essentials 1 & 2
+- Socials: GitHub (https://github.com/sdragonex), LinkedIn (https://linkedin.com/in/danychaker), Twitter/X (https://twitter.com/sdragonex), Instagram (https://instagram.com/chaker.dany)
+
+## Featured Projects (EN)
+${enProjects.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}): ${p.meta.description || ''}`).join('\n')}
+
+## Blog Posts (EN)
+${enBlogs.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}) (${p.meta.date ? toIsoDate(p.meta.date).split('T')[0] : ''}): ${p.meta.description || ''}`).join('\n')}
+
+## Projekty (CS)
+${csProjects.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}): ${p.meta.description || ''}`).join('\n')}
+
+## Články na blogu (CS)
+${csBlogs.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}) (${p.meta.date ? toIsoDate(p.meta.date).split('T')[0] : ''}): ${p.meta.description || ''}`).join('\n')}
+`;
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf-8');
+
+  const allDocs = [
+    ...[...sections.values()],
+    ...pages,
+  ];
+  const llmsFullTxt = `# Dany Chaker — Full Content Digest\n\n` + allDocs.map((doc) => {
+    const title = doc.meta.title || 'Dany Chaker';
+    const desc = doc.meta.description ? `\nSummary: ${doc.meta.description}` : '';
+    const dateStr = doc.meta.date ? `\nDate: ${toIsoDate(doc.meta.date).split('T')[0]}` : '';
+    return `## ${title} (${doc.lang})\nURL: ${siteBaseUrl}${doc.urlPath}${dateStr}${desc}\n\n${doc.plainText}\n\n---`;
+  }).join('\n\n');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFullTxt, 'utf-8');
+
+  // 6. Generate 404.html
   const defaultStrings = allI18n[defaultLang];
   const notFoundMain = `
     <picture>

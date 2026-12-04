@@ -1,5 +1,6 @@
 ---
 title: Zajímavé věci, které jsem našel
+description: "Kurátorský výběr podcastů o informatice, databázových přednášek a zajímavých kanálů v duchu malého webu od Danyho Chakera."
 ---
 
 V duchu myšlenky [malého webu](https://ar.al/2020/08/07/what-is-the-small-web/)

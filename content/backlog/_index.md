@@ -1,5 +1,6 @@
 ---
 title: The Backlog
+description: "Upcoming essays, engineering experiments, variant Sudoku solver notes, and local-first software ideas in Dany Chaker's backlog."
 ---
 
 The place to store the spark before it fades away... Planned topics spanning software engineering, human psychology, and personal growth.

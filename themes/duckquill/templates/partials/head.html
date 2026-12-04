@@ -2,6 +2,7 @@
 	<!-- {{ now() | date(format='%F %a %R') }} -->
 	<meta charset="UTF-8" />
 	<meta name="description" content="{% include 'partials/description.html' %}" />
+	<meta name="author" content="Dany Chaker" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 	<meta name="google-site-verification" content="Z3MCNlM8JOHpfQW6532coh0Uhu5f9SuElZEMO5NQuwc" />
@@ -45,6 +46,7 @@
 			{% endif %}
 		{% endfor %}
     {% endif %}
+	<link rel="alternate" type="text/plain" title="LLM Context (llms.txt)" href="{{ config.base_url | safe }}llms.txt" />
 
 	{%- include "partials/variables.html" %}
 
@@ -156,9 +158,25 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "Person",
+		"@id": "{{ config.base_url | safe }}#person",
 		"name": "Dany Chaker",
 		"url": "{{ config.base_url | safe }}",
-		"jobTitle": "Software Engineer",
+		"image": "{{ config.base_url | safe }}card.png",
+		"jobTitle": "Software Developer & IT Specialist Assistant",
+		"worksFor": {
+			"@type": "Organization",
+			"name": "HBH Projekt spol. s r.o."
+		},
+		"alumniOf": {
+			"@type": "EducationalOrganization",
+			"name": "Střední škola technická a ekonomická Brno, Olomoucká (SŠTE Brno)"
+		},
+		"homeLocation": {
+			"@type": "Place",
+			"name": "Brno, Czechia"
+		},
+		"knowsLanguage": ["cs", "en"],
+		"knowsAbout": ["C#", ".NET", "Python", "Flutter", "Dart", "JavaScript", "PostgreSQL", "Supabase", "Systems Architecture", "Progressive Web Apps"],
 		"sameAs": [
 			"https://github.com/sdragonex",
 			"https://linkedin.com/in/danychaker",
@@ -167,27 +185,51 @@
 		]
 	}
 	</script>
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		"@id": "{{ config.base_url | safe }}#website",
+		"url": "{{ config.base_url | safe }}",
+		"name": "Dany Chaker",
+		"inLanguage": ["en", "cs"],
+		"author": { "@id": "{{ config.base_url | safe }}#person" },
+		"publisher": { "@id": "{{ config.base_url | safe }}#person" }
+	}
+	</script>
+	{%- if section is defined and section.relative_path is matching('^about/') %}
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "ProfilePage",
+		"url": "{{ current_url | safe }}",
+		"name": "{% include 'partials/title.html' %}",
+		"description": "{% include 'partials/description.html' %}",
+		"mainEntity": { "@id": "{{ config.base_url | safe }}#person" }
+	}
+	</script>
+	{%- endif %}
 	{%- if page is defined and page.date is defined %}
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
-		"@type": "BlogPosting",
+		"@type": "{% if page.relative_path is matching('^projects/') %}SoftwareApplication{% else %}BlogPosting{% endif %}",
+		{%- if page.relative_path is matching('^projects/') %}
+		"name": "{{ page.title | safe }}",
+		"applicationCategory": "DeveloperApplication",
+		"operatingSystem": "Cross-platform",
+		{%- else %}
 		"headline": "{{ page.title | safe }}",
+		"image": "{{ config.base_url | safe }}card.png",
+		"wordCount": {{ page.word_count | default(value=0) }},
+		{%- endif %}
 		"description": "{% include 'partials/description.html' %}",
 		"datePublished": "{{ page.date }}",
 		{%- if page.updated %}
 		"dateModified": "{{ page.updated }}",
 		{%- endif %}
-		"author": {
-			"@type": "Person",
-			"name": "Dany Chaker",
-			"url": "{{ config.base_url | safe }}"
-		},
-		"publisher": {
-			"@type": "Person",
-			"name": "Dany Chaker",
-			"url": "{{ config.base_url | safe }}"
-		},
+		"author": { "@id": "{{ config.base_url | safe }}#person" },
+		"publisher": { "@id": "{{ config.base_url | safe }}#person" },
 		"mainEntityOfPage": {
 			"@type": "WebPage",
 			"@id": "{{ current_url | safe }}"

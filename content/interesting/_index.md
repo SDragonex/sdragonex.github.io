@@ -1,5 +1,6 @@
 ---
 title: Interesting things I found
+description: "A curated small-web log of computer science podcasts, engineering talks, and channels recommended by Dany Chaker."
 ---
 
 Following the idea of the [small web](https://ar.al/2020/08/07/what-is-the-small-web/)

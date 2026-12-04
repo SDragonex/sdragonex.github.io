@@ -1,5 +1,6 @@
 ---
 title: Zásobník nápadů
+description: "Plánované články, technické experimenty, řešič variantního sudoku a nápady kolem local-first softwaru v zásobníku Danyho Chakera."
 ---
 
 Místo pro uchování jiskry, než se vytratí... Plánovaná témata z oblasti technologií, psychologie a osobního rozvoje.
