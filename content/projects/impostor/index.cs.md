@@ -23,6 +23,10 @@ weight: 40
   </div>
 </div>
 
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — Retro estetika tajných spisů a voskové pečeti" role="button" tabindex="0" aria-label="Zvětšit náhled Impostor">
+  <img src="/images/projects/impostor.jpg" alt="Impostor — Retro estetika tajných spisů a voskové pečeti" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+</figure>
+
 ## K čemu projekt slouží a jaký problém řeší
 
 Moderní společenské dedukční hry (např. *Městečko Palermo*, *Secret Hitler*, *Spyfall* nebo *Among Us*) patří k nejlepším formám sociální zábavy. V reálném životě na oslavách, v hospodě nebo na horské chatě však narážejí na **akutní technologické překážky:**

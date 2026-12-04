@@ -23,6 +23,10 @@ weight: 20
   </div>
 </div>
 
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — Živý snímek studijního portálu pro SŠTE Brno" role="button" tabindex="0" aria-label="Zvětšit náhled Maturita">
+  <img src="/images/projects/maturita.jpg" alt="Maturita — Živý snímek studijního portálu pro SŠTE Brno" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+</figure>
+
 ## K čemu projekt slouží a jaký problém řeší
 
 Příprava na maturitní zkoušku v technických oborech trpí chronickým neduhem: **roztříštěností a zastaráváním materiálů**. Studenti jsou odkázáni na nesourodou směsici naskenovaných sešitů, starých školních prezentací z let 2012–2018, pochybných souborů na Ulož.to/Disku a chaotických Word dokumentů předávaných mezi ročníky. Tyto materiály často obsahují faktické chyby, zastaralé normy (např. předpotopní síťové topologie, zastaralé verze SQL) a neúplný kontext.

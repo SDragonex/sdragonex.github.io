@@ -152,6 +152,8 @@
 	<meta property="og:description" content="{% include 'partials/description.html' %}" />
 	{%- if config.extra.card is not defined or config.extra.card != false -%}
 		<meta property="og:image" content="{% include 'partials/card.html' %}" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 	{%- endif -%}
 	{%- if page is defined and page.date is defined %}
 	<meta property="og:type" content="article" />
@@ -231,11 +233,12 @@
 		"@type": "{% if page.relative_path is matching('^projects/') %}SoftwareApplication{% else %}BlogPosting{% endif %}",
 		{%- if page.relative_path is matching('^projects/') %}
 		"name": "{{ page.title | safe }}",
+		"image": "{% include 'partials/card.html' %}",
 		"applicationCategory": "DeveloperApplication",
 		"operatingSystem": "Cross-platform",
 		{%- else %}
 		"headline": "{{ page.title | safe }}",
-		"image": "{{ config.base_url | safe }}card.png",
+		"image": "{% include 'partials/card.html' %}",
 		"wordCount": {{ page.word_count | default(value=0) }},
 		{%- endif %}
 		"description": "{% include 'partials/description.html' %}",

@@ -26,6 +26,11 @@ This website is built to share my projects, engineering ideas, and technical ins
 
   <!-- 4Fit -->
   <div class="project-card">
+    <div class="project-preview project-preview-offline" aria-label="4Fit — Closed Beta mobile application (live web unavailable)">
+      <span class="project-preview-offline-badge">Closed Beta</span>
+      <span class="project-preview-offline-title">iOS · Android · Flutter &amp; Supabase</span>
+      <span class="project-preview-offline-sub">samcejko.eu/4fit offline</span>
+    </div>
     <h3 class="project-title">4Fit</h3>
     <div class="project-tagline">Mobile fitness ecosystem connecting clients, gyms & trainers</div>
     <div class="project-desc">
@@ -45,6 +50,9 @@ This website is built to share my projects, engineering ideas, and technical ins
 
   <!-- Maturita -->
   <div class="project-card">
+    <div class="project-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — Live screenshot of SŠTE Brno IT study portal" role="button" tabindex="0" aria-label="Zoom Maturita preview">
+      <img src="/images/projects/maturita.jpg" alt="Maturita — Live screenshot of SŠTE Brno IT study portal" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    </div>
     <h3 class="project-title">Maturita</h3>
     <div class="project-tagline">Automated study portal & continuous knowledge base for IT</div>
     <div class="project-desc">
@@ -68,6 +76,9 @@ This website is built to share my projects, engineering ideas, and technical ins
 
   <!-- SuppleZ -->
   <div class="project-card">
+    <div class="project-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — Offline biohacking encyclopedia & interaction matrix" role="button" tabindex="0" aria-label="Zoom SuppleZ preview">
+      <img src="/images/projects/supplez.jpg" alt="SuppleZ — Offline biohacking encyclopedia & interaction matrix" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    </div>
     <h3 class="project-title">SuppleZ</h3>
     <div class="project-tagline">Offline PWA encyclopedia for supplementation & biohacking</div>
     <div class="project-desc">
@@ -91,6 +102,9 @@ This website is built to share my projects, engineering ideas, and technical ins
 
   <!-- Impostor -->
   <div class="project-card">
+    <div class="project-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — Tactile 90s dossier & wax seal party game" role="button" tabindex="0" aria-label="Zoom Impostor preview">
+      <img src="/images/projects/impostor.jpg" alt="Impostor — Tactile 90s dossier & wax seal party game" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    </div>
     <h3 class="project-title">Impostor</h3>
     <div class="project-tagline">Party deduction game with 90s dossier aesthetic & Web Audio</div>
     <div class="project-desc">

@@ -23,6 +23,10 @@ weight: 40
   </div>
 </div>
 
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — Tactile 90s dossier & wax seal party game" role="button" tabindex="0" aria-label="Zoom Impostor preview">
+  <img src="/images/projects/impostor.jpg" alt="Impostor — Tactile 90s dossier & wax seal party game" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+</figure>
+
 ## Purpose & Problem Statement
 
 Social deduction games (such as *Mafia*, *Secret Hitler*, *Spyfall*, and *Among Us*) are renowned for sparking lively social dynamics. However, in real-world party scenarios, pubs, or off-grid cabin retreats, they regularly stumble upon **three frustrating bottlenecks:**

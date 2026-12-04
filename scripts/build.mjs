@@ -6,6 +6,7 @@ import * as yaml from 'js-yaml';
 import * as sass from 'sass';
 import { Marked } from 'marked';
 import hljs from 'highlight.js';
+import { Resvg } from '@resvg/resvg-js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -349,15 +350,14 @@ function buildNavHtml({ config, lang, currentPath, strings, allI18n }) {
       </div>
     </div>` : '';
 
-  const feedFiles = Array.isArray(config.feed_filenames) && config.feed_filenames.length > 0
+  const feedFiles = Array.isArray(config.feed_filenames) && config.feed_filenames.length > 1
     ? config.feed_filenames
-    : ['atom.xml'];
+    : ['atom.xml', 'rss.xml'];
   const feedPrefix = lang === defaultLang ? '' : `/${lang}`;
   const feedTitle = escapeHtml(translate('feed', lang, strings, { def: 'Feed' }));
   let feedControl = '';
   if (config.generate_feeds && nav.show_feed) {
-    if (feedFiles.length > 1) {
-      feedControl = `
+    feedControl = `
       <li id="feed">
         <details class="closable">
           <summary class="circle" title="${feedTitle}"><i class="icon"></i></summary>
@@ -366,12 +366,6 @@ function buildNavHtml({ config, lang, currentPath, strings, allI18n }) {
           </ul>
         </details>
       </li>`;
-    } else {
-      feedControl = `
-      <li id="feed">
-        <a class="circle" href="${escapeHtml(`${feedPrefix}/${feedFiles[0]}`)}" title="${feedTitle}"><i class="icon"></i></a>
-      </li>`;
-    }
   }
 
   const menuTitle = escapeHtml(translate('menu', lang, strings, { def: 'Menu' }));
@@ -458,6 +452,165 @@ function getSiteBaseUrl(config) {
   return (process.env.APP_URL || config.base_url || 'https://sdragonex.github.io/').replace(/\/$/, '');
 }
 
+function getSearchSectionMeta(sectionKey, lang, sectionTitle, isChild = false) {
+  const cs = lang === 'cs';
+  switch (sectionKey) {
+    case 'blog':
+      return { section: 'blog', sectionLabel: 'Blog' };
+    case 'projects':
+      return {
+        section: 'projects',
+        sectionLabel: isChild ? (cs ? 'Projekt' : 'Project') : (cs ? 'Projekty' : 'Projects'),
+      };
+    case 'backlog':
+      return { section: 'backlog', sectionLabel: cs ? 'Zásobník' : 'Backlog' };
+    case 'interesting':
+      return { section: 'interesting', sectionLabel: cs ? 'Zajímavosti' : 'Interesting' };
+    case 'about':
+      return { section: 'about', sectionLabel: cs ? 'O mně' : 'About' };
+    case '':
+      return { section: 'home', sectionLabel: cs ? 'Úvod' : 'Home' };
+    default:
+      return {
+        section: sectionKey || 'page',
+        sectionLabel: sectionTitle || (cs ? 'Stránka' : 'Page'),
+      };
+  }
+}
+
+function wrapTextLines(text, maxCharsPerLine, maxLines) {
+  const words = String(text ?? '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  if (words.length === 0) return [];
+  const lines = [];
+  let current = '';
+
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxCharsPerLine) {
+      current = candidate;
+    } else {
+      if (current) {
+        lines.push(current);
+        current = word;
+      } else {
+        lines.push(word.slice(0, maxCharsPerLine - 1) + '…');
+        current = '';
+      }
+      if (lines.length === maxLines) {
+        if (current || i < words.length - 1) {
+          const last = lines[maxLines - 1];
+          lines[maxLines - 1] = last.length >= maxCharsPerLine
+            ? last.slice(0, maxCharsPerLine - 1) + '…'
+            : last.replace(/[.,;:!?-]*$/, '') + '…';
+        }
+        return lines;
+      }
+    }
+  }
+  if (current) {
+    if (lines.length < maxLines) {
+      lines.push(current);
+    } else {
+      const last = lines[maxLines - 1];
+      lines[maxLines - 1] = last.slice(0, Math.max(1, maxCharsPerLine - 1)) + '…';
+    }
+  }
+  return lines.slice(0, maxLines);
+}
+
+function generateOgCardPng({ page, lang, strings }) {
+  const slug = page.relDir.split('/').pop() || 'post';
+  const relPath = `og/${lang}/${page.sectionKey}-${slug}.png`;
+  const titleText = String(page.meta.title || 'Dany Chaker').trim();
+  const descText = String(page.meta.description || '').trim();
+  const dateLabel = page.meta.date ? formatDate(page.meta.date, lang) : '';
+  const readTimeLabel = translate('minutes_read', lang, strings, {
+    number: page.readingTime,
+    def: '$NUMBER minute read',
+  });
+  const secLabel = page.sectionKey === 'projects'
+    ? (lang === 'cs' ? 'Projekty' : 'Projects')
+    : 'Blog';
+  const roleTag = lang === 'cs'
+    ? 'Softwarové inženýrství a systémová architektura'
+    : 'Software Engineering & Systems Architecture';
+  const urlPreview = `sdragonex.github.io${page.urlPath}`;
+
+  const longTitle = titleText.length > 52;
+  const titleFontSize = longTitle ? 42 : 48;
+  const titleLineHeight = longTitle ? 54 : 60;
+  const titleLines = wrapTextLines(titleText, longTitle ? 36 : 31, 3);
+  const titleStartY = 196;
+  const accentY = titleStartY + (titleLines.length - 1) * titleLineHeight + 28;
+  const descStartY = accentY + 46;
+  const maxDescLines = titleLines.length >= 3 ? 2 : 3;
+  const descLines = wrapTextLines(descText, 64, maxDescLines);
+
+  const metaTopRight = [secLabel, dateLabel].filter(Boolean).join('  ·  ');
+
+  const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="crtGlow" cx="0.18" cy="0.15" r="0.9">
+      <stop offset="0%" stop-color="#ED2100" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#190505" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#050506" stop-opacity="1"/>
+    </radialGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#050506"/>
+  <rect width="1200" height="630" fill="url(#crtGlow)"/>
+  <rect width="1200" height="630" fill="url(#scanlines)"/>
+
+  <!-- Terminal CRT Bezel -->
+  <rect x="44" y="40" width="1112" height="550" rx="18" fill="#0A0A0C" fill-opacity="0.92" stroke="#ED2100" stroke-opacity="0.72" stroke-width="2"/>
+  <rect x="52" y="48" width="1096" height="534" rx="14" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1"/>
+  <rect x="44" y="40" width="1112" height="550" rx="18" fill="url(#scanlines)" opacity="0.45"/>
+
+  <!-- Top Terminal Header -->
+  <circle cx="84" cy="82" r="5" fill="#ED2100"/>
+  <text x="102" y="88" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="18" font-weight="700" fill="#E4E4E7">${escapeHtml(urlPreview)}</text>
+  <text x="1116" y="88" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="17" font-weight="500" fill="#A1A1AA">${escapeHtml(metaTopRight)}</text>
+  <line x1="76" y1="112" x2="1124" y2="112" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+
+  <!-- Article Title -->
+  ${titleLines.map((line, idx) => `<text x="78" y="${titleStartY + idx * titleLineHeight}" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="${titleFontSize}" font-weight="700" fill="#FAFAFA" letter-spacing="-0.6">${escapeHtml(line)}</text>`).join('\n  ')}
+
+  <!-- Accent Rule -->
+  <rect x="78" y="${accentY}" width="76" height="4" rx="2" fill="#ED2100"/>
+
+  <!-- Description -->
+  ${descLines.map((line, idx) => `<text x="78" y="${descStartY + idx * 35}" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="23" font-weight="400" fill="#B4B4BE">${escapeHtml(line)}</text>`).join('\n  ')}
+
+  <!-- Footer -->
+  <line x1="76" y1="518" x2="1124" y2="518" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+  <text x="78" y="556" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="18" font-weight="700" fill="#FAFAFA">Dany Chaker <tspan fill="#71717A" font-weight="400"> ·  ${escapeHtml(roleTag)}</tspan></text>
+  <text x="1116" y="556" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="18" font-weight="700" fill="#ED2100">${escapeHtml(readTimeLabel)}</text>
+</svg>`;
+
+  const resvg = new Resvg(svg, {
+    fitTo: { mode: 'width', value: 1200 },
+    font: {
+      loadSystemFonts: true,
+      defaultFontFamily: 'DejaVu Sans',
+    },
+  });
+  const pngData = resvg.render();
+  const pngBuffer = pngData.asPng();
+
+  const staticOut = path.join(STATIC_DIR, relPath);
+  const publicOut = path.join(PUBLIC_DIR, relPath);
+  ensureDir(path.dirname(staticOut));
+  ensureDir(path.dirname(publicOut));
+  fs.writeFileSync(staticOut, pngBuffer);
+  fs.writeFileSync(publicOut, pngBuffer);
+
+  return `/${relPath}`;
+}
+
 function buildJsonLd({
   siteBaseUrl,
   canonicalUrl,
@@ -469,6 +622,7 @@ function buildJsonLd({
   pageMeta,
   wordCount,
   sectionTitle,
+  ogImageUrl,
 }) {
   const personId = `${siteBaseUrl}/#person`;
   const websiteId = `${siteBaseUrl}/#website`;
@@ -572,7 +726,7 @@ function buildJsonLd({
       dateModified: toIsoDate(pageMeta.updated || pageMeta.date),
       wordCount: wordCount || undefined,
       inLanguage: lang,
-      image: `${siteBaseUrl}/card.png`,
+      image: ogImageUrl || `${siteBaseUrl}/card.png`,
       author: { '@id': personId },
       publisher: { '@id': personId },
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
@@ -584,6 +738,7 @@ function buildJsonLd({
       name: pageMeta.title || fullTitle,
       description: siteDesc,
       url: canonicalUrl,
+      image: ogImageUrl || `${siteBaseUrl}/card.png`,
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Cross-platform',
       inLanguage: lang,
@@ -634,6 +789,7 @@ function buildPageHtml({
   sectionKey = '',
   sectionTitle = '',
   wordCount = 0,
+  ogImagePath = '/card.png',
 }) {
   const defaultLang = config.default_language || 'en';
   const siteBaseUrl = getSiteBaseUrl(config);
@@ -651,7 +807,7 @@ function buildPageHtml({
   }
 
   const canonicalUrl = `${siteBaseUrl}${currentPath}`;
-  const cardImageUrl = `${siteBaseUrl}/card.png`;
+  const cardImageUrl = `${siteBaseUrl}${ogImagePath.startsWith('/') ? ogImagePath : `/${ogImagePath}`}`;
   const ogLocale = translate('date_locale', lang, strings, { def: lang === 'cs' ? 'cs_CZ' : 'en_US' });
   const altLocale = lang === 'cs' ? 'en_US' : 'cs_CZ';
 
@@ -706,6 +862,7 @@ function buildPageHtml({
     pageMeta,
     wordCount,
     sectionTitle,
+    ogImageUrl: cardImageUrl,
   });
 
   const extraFeatures = `
@@ -760,7 +917,9 @@ function buildPageHtml({
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta property="og:description" content="${escapeHtml(siteDesc)}" />
   <meta property="og:image" content="${escapeHtml(cardImageUrl)}" />
-  <meta property="og:image:alt" content="${escapeHtml(siteTitle)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${escapeHtml(title || siteTitle)}" />
   <meta property="og:locale" content="${escapeHtml(ogLocale)}" />
   <meta property="og:locale:alternate" content="${escapeHtml(altLocale)}" />
   ${pageMeta?.date ? `
@@ -1096,11 +1255,14 @@ function build() {
 
       writeHtmlFile(section.urlPath, html);
 
+      const secMeta = getSearchSectionMeta(section.relDir, lang, section.meta.title, false);
       searchDocs.push({
         url: section.urlPath,
         title: section.meta.title || config.title,
         description: section.meta.description || '',
         body: section.plainText,
+        section: secMeta.section,
+        sectionLabel: secMeta.sectionLabel,
       });
 
       // Render child pages in this section
@@ -1108,6 +1270,10 @@ function build() {
         const higher = idx > 0 ? childPages[idx - 1] : null;
         const lower = idx < childPages.length - 1 ? childPages[idx + 1] : null;
         const pageMain = renderArticlePage(page, lang, strings, config, higher, lower);
+
+        const ogImagePath = (page.sectionKey === 'blog' || page.sectionKey === 'projects')
+          ? generateOgCardPng({ page, lang, strings })
+          : '/card.png';
 
         const pageTranslations = langs
           .map((l) => pages.find((p) => p.lang === l && p.relDir === page.relDir))
@@ -1128,15 +1294,19 @@ function build() {
           sectionKey: page.sectionKey,
           sectionTitle: section.meta.title,
           wordCount: page.wordCount,
+          ogImagePath,
         });
 
         writeHtmlFile(page.urlPath, pageHtml);
 
+        const pageSecMeta = getSearchSectionMeta(page.sectionKey, lang, section.meta.title, true);
         searchDocs.push({
           url: page.urlPath,
           title: page.meta.title || '',
           description: page.meta.description || '',
           body: page.plainText,
+          section: pageSecMeta.section,
+          sectionLabel: pageSecMeta.sectionLabel,
         });
       });
     }

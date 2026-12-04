@@ -5,6 +5,9 @@
 {%- elif page.extra.banner -%}
 	{%- set card = resize_image(path=page.colocated_path ~ page.extra.banner, width=1200, height=628, op="fill") -%}
 	{{ card.url }}
+{%- elif page is defined and page.relative_path is matching('^(blog|projects)/') -%}
+	{%- set sec_name = page.relative_path | split(pat="/") | first -%}
+	{{ get_url(path="og/" ~ lang ~ "/" ~ sec_name ~ "-" ~ page.slug ~ ".png") }}
 {%- else -%}
 	{{ get_url(path="card.png") }}
 {%- endif -%}

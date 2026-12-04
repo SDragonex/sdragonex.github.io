@@ -23,6 +23,10 @@ weight: 20
   </div>
 </div>
 
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — Live screenshot of SŠTE Brno IT study portal" role="button" tabindex="0" aria-label="Zoom Maturita preview">
+  <img src="/images/projects/maturita.jpg" alt="Maturita — Live screenshot of SŠTE Brno IT study portal" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+</figure>
+
 ## Purpose & Problem Statement
 
 Preparation for secondary school technical graduation examinations (*Maturita*) frequently suffers from chronic fragmentation and obsolescence. Students are traditionally forced to navigate an unorganized patchwork of scanned notebooks, outdated PowerPoint presentations from 2012–2018, questionable files on shared drives, and unstructured Word documents passed down through student generations. These resources frequently contain factual inaccuracies, outdated network protocols, and deprecated language versions.

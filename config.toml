@@ -15,6 +15,7 @@ default_language = "en"
 title = "Dany Chaker"
 description = "Osobní web a inženýrský blog Danyho Chakera"
 generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
 build_search_index = true
 
 

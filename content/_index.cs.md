@@ -26,6 +26,11 @@ Tato stránka slouží ke sdílení mých projektů, nápadů a technických pos
 
   <!-- 4Fit -->
   <div class="project-card">
+    <div class="project-preview project-preview-offline" aria-label="4Fit — Closed Beta mobilní aplikace (živý web je nedostupný)">
+      <span class="project-preview-offline-badge">Closed Beta</span>
+      <span class="project-preview-offline-title">iOS · Android · Flutter &amp; Supabase</span>
+      <span class="project-preview-offline-sub">samcejko.eu/4fit offline</span>
+    </div>
     <h3 class="project-title">4Fit</h3>
     <div class="project-tagline">Mobilní fitness ekosystém propojující klienty, gymy a trenéry</div>
     <div class="project-desc">
@@ -45,6 +50,9 @@ Tato stránka slouží ke sdílení mých projektů, nápadů a technických pos
 
   <!-- Maturita -->
   <div class="project-card">
+    <div class="project-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — Živý snímek studijního portálu pro SŠTE Brno" role="button" tabindex="0" aria-label="Zvětšit náhled Maturita">
+      <img src="/images/projects/maturita.jpg" alt="Maturita — Živý snímek studijního portálu pro SŠTE Brno" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    </div>
     <h3 class="project-title">Maturita</h3>
     <div class="project-tagline">Komplexní studijní portál a znalostní báze pro IT obor</div>
     <div class="project-desc">
@@ -68,6 +76,9 @@ Tato stránka slouží ke sdílení mých projektů, nápadů a technických pos
 
   <!-- SuppleZ -->
   <div class="project-card">
+    <div class="project-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — Offline encyklopedie suplementace a matice interakcí" role="button" tabindex="0" aria-label="Zvětšit náhled SuppleZ">
+      <img src="/images/projects/supplez.jpg" alt="SuppleZ — Offline encyklopedie suplementace a matice interakcí" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    </div>
     <h3 class="project-title">SuppleZ</h3>
     <div class="project-tagline">Offline encyklopedie suplementace a biohackingu</div>
     <div class="project-desc">
@@ -91,6 +102,9 @@ Tato stránka slouží ke sdílení mých projektů, nápadů a technických pos
 
   <!-- Impostor -->
   <div class="project-card">
+    <div class="project-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — Retro estetika tajných spisů a voskové pečeti" role="button" tabindex="0" aria-label="Zvětšit náhled Impostor">
+      <img src="/images/projects/impostor.jpg" alt="Impostor — Retro estetika tajných spisů a voskové pečeti" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    </div>
     <h3 class="project-title">Impostor</h3>
     <div class="project-tagline">Dedukční párty hra s retro estetikou a Web Audio enginem</div>
     <div class="project-desc">

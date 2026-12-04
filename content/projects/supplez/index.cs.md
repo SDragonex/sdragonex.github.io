@@ -23,6 +23,10 @@ weight: 30
   </div>
 </div>
 
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — Offline encyklopedie suplementace a matice interakcí" role="button" tabindex="0" aria-label="Zvětšit náhled SuppleZ">
+  <img src="/images/projects/supplez.jpg" alt="SuppleZ — Offline encyklopedie suplementace a matice interakcí" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+</figure>
+
 ## K čemu projekt slouží a jaký problém řeší
 
 Segment sportovní výživy, nootropik a biohackingu představuje mnohamiliardový globální průmysl. Běžný uživatel, který se snaží optimalizovat svůj spánek, kognitivní fokus, regeneraci nebo dlouhověkost, však naráží na **tři zásadní problémy:**

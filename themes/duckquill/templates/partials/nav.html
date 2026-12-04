@@ -104,14 +104,18 @@
 					</details>
 				</li>
 			{%- endif %}
-			{%- if config.feed_filenames | length > 1 and config.extra.nav.show_feed -%}
+			{%- if config.generate_feeds and config.extra.nav.show_feed -%}
+				{%- set feeds = config.feed_filenames | default(value=["atom.xml", "rss.xml"]) -%}
+				{%- if feeds | length < 2 -%}
+					{%- set feeds = ["atom.xml", "rss.xml"] -%}
+				{%- endif -%}
 				<li id="feed">
 					<details class="closable">
 						<summary class="circle" title="{{ macros_translate::translate(key='feed', default='Feed', language_strings=language_strings) }}">
 							<i class="icon"></i>
 						</summary>
 						<ul>
-							{%- for feed in config.feed_filenames %}
+							{%- for feed in feeds %}
 								<li>
 									<a href="{{ get_url(path=feed, lang=lang) }}" rel="{{ rel_attributes }}">
 										{%- if feed == "atom.xml" -%}
@@ -124,12 +128,6 @@
 							{%- endfor -%}
 						</ul>
 					</details>
-				</li>
-			{%- elif config.generate_feeds and config.extra.nav.show_feed %}
-				<li id="feed">
-					<a class="circle" href="{{ get_url(path=config.feed_filenames[0], lang=lang) }}" title="{{ macros_translate::translate(key='feed', default='Feed', language_strings=language_strings) }}">
-						<i class="icon"></i>
-					</a>
 				</li>
 			{%- endif %}
 			{%- if config.extra.source_url and config.extra.nav.show_repo %}

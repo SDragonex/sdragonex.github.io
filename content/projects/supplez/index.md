@@ -23,6 +23,10 @@ weight: 30
   </div>
 </div>
 
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — Offline biohacking encyclopedia & interaction matrix" role="button" tabindex="0" aria-label="Zoom SuppleZ preview">
+  <img src="/images/projects/supplez.jpg" alt="SuppleZ — Offline biohacking encyclopedia & interaction matrix" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+</figure>
+
 ## Purpose & Problem Statement
 
 Nutritional supplementation, nootropics, and human biohacking represent a multi-billion-dollar global commercial machine. A typical individual seeking to optimize sleep architecture, mental focus, athletic endurance, or metabolic health is met with **three fundamental challenges:**
