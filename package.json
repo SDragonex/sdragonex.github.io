@@ -1,0 +1,21 @@
+{
+  "name": "dany-chaker-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal website and engineering blog of Dany Chaker",
+  "scripts": {
+    "dev": "node scripts/build.mjs && node server.js",
+    "build": "node scripts/build.mjs",
+    "start": "node server.js",
+    "lint": "node --check scripts/build.mjs && node --check server.js"
+  },
+  "dependencies": {
+    "@iarna/toml": "^2.2.5",
+    "express": "^5.3.0",
+    "highlight.js": "^11.12.0",
+    "js-yaml": "^5.5.0",
+    "marked": "^18.4.0",
+    "sass": "^1.108.2"
+  }
+}
