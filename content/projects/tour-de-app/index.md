@@ -1,7 +1,8 @@
 ---
 title: "Gomoku (Tour de App)"
 description: "A competition web game and REST API built with Python Flask, SQLite, and Docker for the Czech student competition Tour de App."
-date: 2024-02-01
+date: 2024-11-19
+authors: ["Dany Chaker"]
 weight: 80
 ---
 

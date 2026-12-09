@@ -1,7 +1,8 @@
 ---
 title: "VAPO Gardens: Company Website"
 description: "A clean, fast responsive website built for VAPO zahrady s.r.o., the landscaping company where I also work seasonally."
-date: 2024-02-05
+date: 2026-04-07
+authors: ["Dany Chaker"]
 weight: 70
 ---
 

@@ -1,7 +1,8 @@
 ---
 title: "Sigma Útulek: Evidenční aplikace v C#"
 description: "Týmový školní projekt v C# pro evidenci zvířat v útulku — procvičení OOP, oddělení vrstev a týmové spolupráce přes Git."
-date: 2024-02-15
+date: 2026-01-26
+authors: ["Dany Chaker"]
 weight: 50
 ---
 

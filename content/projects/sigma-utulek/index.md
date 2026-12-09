@@ -1,7 +1,8 @@
 ---
 title: "Sigma Shelter: C# Console Registry"
 description: "A team C# school project for managing animal shelter records — focused on OOP structure, layered code, and Git collaboration."
-date: 2024-02-15
+date: 2026-01-26
+authors: ["Dany Chaker"]
 weight: 50
 ---
 

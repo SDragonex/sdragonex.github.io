@@ -1,7 +1,8 @@
 ---
 title: "IMG-Scraper: Brazilian Matchbox Catalog"
 description: "Python scraper and interactive static photo catalog archiving rare Brazilian Matchbox Inbrima and Roly Toys listings from Mercado Livre."
-date: 2024-02-10
+date: 2026-10-16
+authors: ["Dany Chaker"]
 weight: 60
 ---
 

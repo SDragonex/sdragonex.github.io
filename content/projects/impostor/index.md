@@ -1,7 +1,10 @@
 ---
 title: "Impostor: Single-Phone Party Game"
-description: "A browser pass-and-play social game with no downloads or accounts — one player doesn't know the secret word and has to bluff while everyone else tries to spot them."
-date: 2024-03-05
+description: "A single-phone pass-and-play party game in plain JS — why I skipped online lobbies, added Undercover mode, and generated audio in the browser."
+date: 2026-08-03
+updated: 2026-10-16
+authors: ["Dany Chaker"]
+insert_anchor_links: "heading"
 weight: 40
 ---
 
@@ -27,27 +30,35 @@ weight: 40
   <img src="/images/projects/impostor.jpg" alt="Impostor — party game preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 
-## Why I Made It
+## Why I Avoided Room Codes and Accounts
 
-When you're out with friends at a pub, cabin, or on a trip, most multiplayer party games kill the mood before round one even starts — everyone has to download a big app, sign up, and join room codes, and then everyone stares at their own phone instead of each other.
+You know how pub or cabin game nights usually go: someone suggests a quick deduction game, and two minutes later the momentum dies on setup. One person is out of storage, another forgot their password, someone has bad reception, and soon everyone is staring at their own screen instead of each other.
 
-**Impostor** runs on **one shared phone** right in the browser:
+I built **Impostor** around the opposite idea — **one phone** right in the browser:
 
-1. Open the link, pick the player count, and start.
-2. Pass the phone around — each player secretly checks their card and passes it on.
-3. Put the phone down in the middle of the table and talk. The whole game happens face-to-face through clues and bluffing.
-
----
-
-## Modes & Features
-
-* **Classic Impostor:** One or more players don't know the secret word and have to figure out what everyone else is talking about without giving themselves away.
-* **Undercover Mode:** Instead of a blank card, the infiltrator gets a closely related word (*Coffee vs. Tea*, *Minecraft vs. Roblox*). At first they don't even realize they're on the wrong side until clues start clashing.
-* **Final Guess:** When a player gets voted out, they get one last shot to flip the win by guessing the real secret word.
-* **Custom Decks & Modifiers:** Save recurring player names, build your own inside-joke word packs, enable round rules (like one-word clues or questions only), and keep score across the night.
+1. One person opens the link, taps in player names, and picks a category.
+2. The phone goes around the table: each player privately peeks at their card and hides it before passing it along.
+3. The phone stays on the table, and the whole round plays out face-to-face through clues, reactions, and bluffing.
 
 ---
 
-## Simple Under the Hood
+## Mechanics That Keep Rounds Unpredictable
 
-Built with plain JavaScript and Tailwind CSS — no game engines or backend needed. Once loaded or added to a home screen, a Service Worker lets it run offline too, and basic sound cues are generated directly by the browser so there are no extra audio files to download.
+The standard loop ("one player gets a blank card, everyone else knows the word") is great at first, but regular groups quickly learn safe, generic clues. A few additions kept rounds fresh when playtesting with friends:
+
+* **Undercover Mode:** Instead of getting no word, the infiltrator receives a closely paired word (*Coffee vs. Tea*, *Minecraft vs. Roblox*). For the first few clues they genuinely think they are on the main team — which makes their bluffing far more convincing until the clues start subtly clashing.
+* **Final Guess:** Getting voted out on one awkward hint shouldn't end the suspense immediately. The accused player gets one last chance to flip the round by guessing the group's secret word.
+* **Custom Decks & Modifiers:** You can keep your friend group's names saved locally, add inside-joke words, and toggle optional round twists (like one-word clues or questions only) while keeping score across the night.
+
+---
+
+## Keeping the Tech Simple
+
+It's written in plain JavaScript with Tailwind CSS — no game framework or backend required. Two small implementation choices paid off well in real sessions:
+
+* **Offline support for trips & cabins:** With a **Service Worker**, opening the page once (or adding it to a home screen as a PWA) means the game keeps working even without signal.
+* **Generated sound cues:** Instead of bundling external MP3 files that lag or complicate offline caching, short feedback cues are generated directly by the browser using the **Web Audio API**.
+
+{% alert(tip=true) %}
+If you're trying it with a group for the first time, play two warm-up rounds in classic mode and then switch on **Undercover** — watching someone slowly realize they have the "wrong" word is half the fun.
+{% end %}

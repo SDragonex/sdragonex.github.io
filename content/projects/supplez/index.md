@@ -1,7 +1,10 @@
 ---
 title: "SuppleZ: Supplement & Biohacking Database"
-description: "A clean web app for evidence-based supplements, nootropics, peptides, interaction checks, and personal protocol tracking without ads or accounts."
-date: 2024-04-12
+description: "Why I built a zero-framework, local-first supplement database, interaction checker, and peptide calculator in plain JavaScript and IndexedDB."
+date: 2025-12-27
+updated: 2026-10-30
+authors: ["Dany Chaker"]
+insert_anchor_links: "heading"
 weight: 30
 ---
 
@@ -27,23 +30,49 @@ weight: 30
   <img src="/images/projects/supplez.jpg" alt="SuppleZ — supplement database preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 
-## Why I Built SuppleZ
+## Why I Built My Own Reference
 
-Looking up supplements, nootropics, or sleep aids online usually ends up in one of two places: a storefront trying to sell a proprietary blend, or a forum thread where everyone swears by something different. On top of that, it's tedious to check absorption conflicts (like zinc competing with iron) or riskier interactions, and most health trackers force you to create an account.
+Whenever you look up supplements, nootropics, or sleep aids online, you usually land in one of two places: a storefront pushing a "proprietary blend" with inflated claims, or a forum thread where one person swears by megadosing and the next says the exact opposite.
 
-**SuppleZ** is a straightforward reference and personal log without ads, affiliate links, or tracking. Everything you save stays locally in your browser via IndexedDB, and once opened or installed as a PWA, it keeps working offline too.
+Even trickier is keeping track of **interactions** and **timing**. Knowing that caffeine pairs smoothly with L-theanine, whereas zinc competes with iron for absorption, or that combining 5-HTP with SSRIs carries real risk, shouldn't require opening five browser tabs every time. On top of that, I hated that nearly every tracking app forces account creation and sends personal health notes to a remote server.
 
----
-
-## What's Inside
-
-* **Interaction Checker:** Flags helpful combinations (*caffeine + L-theanine*, *D3 + K2 + magnesium*), warns about timing/absorption conflicts (*zinc vs. iron*), and highlights serious contraindications.
-* **Daily Timing Blocks:** Organizes compounds into practical windows — fasted morning, with meals/fats, pre-workout, or evening wind-down.
-* **Peptide Reconstitution Calculator:** Computes concentration and dose volumes with a visual U-100 / U-40 syringe guide so you don't have to do mental math.
-* **Catalog & Personal Log:** Substances grouped across categories (general health, performance, sleep, nootropics, hormones, peptides, etc.) with evidence tiers, plus a local dosage journal with JSON backup export/import.
+**SuppleZ** came out of wanting one clean, ad-free notebook and lookup tool where your stack and logs stay strictly inside your own browser.
 
 ---
 
-## Under the Hood
+## Features Built Around Real Friction
 
-It's written in plain JavaScript without React or big runtime dependencies. That keeps startup nearly instant, **IndexedDB** handles all local storage privately on the device, and a **Service Worker** caches the app once loaded so it works offline on the go.
+Instead of a generic encyclopedia, the app focuses on four practical utilities I kept wishing existed in one place:
+
+| Feature | What problem it solves | Concrete example |
+| :--- | :--- | :--- |
+| **Interaction Checker** | Highlights synergies, absorption conflicts, and critical warnings across your active stack | `Caffeine + L-theanine` (synergy), `Zinc vs. Iron` (space apart), `5-HTP + SSRI` (red flag) |
+| **Circadian Schedule** | Sorts your daily stack into four timing blocks based on how compounds absorb | Fasted morning, breakfast with fats (`D3 + K2 + Omega-3`), pre-workout, evening |
+| **Peptide Calculator** | Computes reconstitution concentration and dose volume with a visual `U-100` / `U-40` syringe scale | See the exact tick mark visually instead of doing vial math in your head |
+| **Personal Journal** | Local dosage logs, cycles, and subjective notes with JSON export/import | Stored locally in `IndexedDB` — easy to back up anytime |
+
+Entries are organized across nine categories (general health, performance, sleep, fat loss, hormones, nootropics, experimental compounds, steroids, and PCT), listing mechanism of action, half-life, and evidence quality so it's easy to separate well-studied compounds from hype.
+
+---
+
+## Why Plain JavaScript & IndexedDB Instead of React
+
+For this project I deliberately avoided frameworks, bundlers, and npm dependencies. The whole codebase is straightforward browser modules (`database.json`, `interactions.js`, `calculator.js`, `db.js`, `script.js`, and `sw.js`).
+
+```text
+Open app -> Service Worker (cached UI shell)
+                |
+                +--> database.json (catalog + accent-insensitive search)
+                +--> interactions.js (live conflict checks on your current stack)
+                +--> IndexedDB (personal dosage log & cycles stored on device)
+```
+
+Keeping it dependency-free gives instant startup and full ownership over the data layer. After the initial online load (or installing it as a PWA), it also works offline on the go.
+
+---
+
+## Quick Disclaimer
+
+{% alert(note=true) %}
+SuppleZ is a personal reference tool and logbook, not medical advice. Categories and evidence tiers are meant for organizing published research and spotting basic interactions — always check with a doctor when dealing with medications or medical conditions.
+{% end %}

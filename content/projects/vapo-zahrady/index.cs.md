@@ -1,7 +1,8 @@
 ---
 title: "VAPO Zahrady: Webová prezentace"
 description: "Jednoduchý responzivní web vytvořený pro zahradnickou firmu VAPO zahrady s.r.o., kde přes sezónu sám pracuju."
-date: 2024-02-05
+date: 2026-04-07
+authors: ["Dany Chaker"]
 weight: 70
 ---
 

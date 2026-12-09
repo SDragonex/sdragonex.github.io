@@ -1,7 +1,10 @@
 ---
 title: "Impostor: Párty hra na jeden telefon"
-description: "Společenská hádací hra rovnou v prohlížeči bez instalace a účtů — jeden hráč slovo nezná a musí zapadnout, ostatní hádají, kdo blafuje."
-date: 2024-03-05
+description: "Párty hra na jeden telefon v čistém JS — proč jsem místo online lobby udělal pass-and-play režim, mód Undercover a lokální zvuky bez MP3."
+date: 2026-08-03
+updated: 2026-10-16
+authors: ["Dany Chaker"]
+insert_anchor_links: "heading"
 weight: 40
 ---
 
@@ -27,27 +30,35 @@ weight: 40
   <img src="/images/projects/impostor.jpg" alt="Impostor — náhled párty hry" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 
-## Proč jsem ji udělal
+## Proč jsem nechtěl další hru s kódem místnosti
 
-Když sedíte s partou v hospodě, na chatě nebo ve vlaku a chcete si zahrát nějakou hádací hru, většina mobilních her to okamžitě zazdí tím, že si každý musí stáhnout aplikaci, založit účet a opisovat kód místnosti. Navíc pak všichni jen koukají do svého telefonu místo toho, aby se bavili mezi sebou.
+Znáte to z hospody, vlaku nebo chaty: někdo navrhne rychlou hádací hru a během dvou minut to celé umře na logistice. Jeden nemá místo v telefonu, druhý si pamatuje heslo jen do půlky, třetímu padá signál a nakonec všichni čumí do vlastních displejů místo toho, aby se bavili u stolu.
 
-**Impostor** funguje na **jediném telefonu** přímo v prohlížeči:
+**Impostor** jsem postavil přesně opačně — na **jediný telefon** rovnou v prohlížeči:
 
-1. Otevřeš odkaz, naklikáš počet hráčů a spustíš kolo.
-2. Telefon pošleš v kruhu — každý si tajně odklikne své slovo a pošle mobil dál.
-3. Pak telefon odložíte doprostřed stolu a mluvíte. Hádá se čistě podle nápověd, reakcí a blafování.
-
----
-
-## Co je ve hře za režimy a vychytávky
-
-* **Klasický Impostor:** Jeden nebo víc hráčů slovo nezná a musí z nápověd ostatních odhadnout, o čem se zrovna mluví, aniž by se prozradili.
-* **Režim Undercover:** Impostor nemá prázdné slovo, ale dostane hodně podobné téma (třeba *Káva vs. Čaj* nebo *Minecraft vs. Roblox*). Ze začátku tak sám neví, že nehraje za tým, dokud se v debatě neukáže rozpor.
-* **Poslední šance:** Když skupina někoho odhlasuje jako Impostora, má ještě jednu možnost zvrátit hru tím, že uhodne původní tajné slovo.
-* **Vlastní balíčky, jména a modifikátory:** Můžete si uložit jména party, přidat vlastní interní slovíčka, zapnout speciální omezení pro kolo (třeba nápovědy jen na jedno slovo) a počítat si skóre přes celý večer.
+1. Někdo otevře odkaz, nakliká jména hráčů a vybere kategorii.
+2. Mobil se pošle dokola po stole: každý si na chvíli zakryje displej rukou, podívá se na své zadání a mobil zase schová.
+3. Pak se telefon odloží doprostřed stolu. Celá hra běží čistě v konverzaci podle nápověd, pohledů a blafování.
 
 ---
 
-## Technicky jednoduše
+## Co dělá jednotlivá kola zajímavá
 
-Hra je napsaná v čistém JavaScriptu s Tailwindem, bez herních enginů. Po prvním otevření nebo uložení na plochu funguje i offline (třeba na chatě bez signálu) a jednoduché zvukové efekty si prohlížeč generuje sám přes Web Audio API, takže se nemusí stahovat žádné MP3 soubory.
+Klasická varianta „jeden člověk nezná slovo a ostatní hádají“ je zábavná prvních pár kol, ale zkušenější parta si rychle najde bezpečné nápovědy. Proto jsem do hry přidal několik mechanik, které dynamiku kolem stolu pěkně rozhodí:
+
+* **Režim Undercover:** Místo prázdného políčka dostane „vetřelec“ příbuzné, ale jiné slovo z připravených dvojic (např. *Káva vs. Čaj* nebo *Minecraft vs. Roblox*). První kolo tak sám netuší, že hraje proti ostatním — což dělá jeho nápovědy mnohem upřímnější, než se v debatě začne zdát něco divného.
+* **Poslední šance po odhlasování:** Aby hra neskončila zklamáním jen proto, že skupinu trklo jedno nešťastné slovo, může odhlasovaný Impostor ještě zkusit uhodnout tajné heslo a otočit výsledek kola.
+* **Vlastní balíčky a modifikátory:** Kromě základních kategorií si jde uložit partu hráčů na další večer, dopsat vlastní interní slovíčka z vašich zážitků a zapnout pravidla pro kolo (třeba nápovědy pouze jedním slovem nebo jen formou otázky).
+
+---
+
+## Jak je to udělané pod povrchem
+
+Celá hra je v čistém JavaScriptu s Tailwindem, bez herního enginu nebo serveru. Dvě drobnosti se při reálném hraní ukázaly jako překvapivě praktické:
+
+* **Offline režim na chaty a do vlaku:** Díky **Service Workeru** stačí hru jednou otevřít (nebo si ji uložit na plochu telefonu jako PWA) a pak už nepotřebuje připojení k internetu.
+* **Jednoduché zvukové efekty přímo v kódu:** Místo stahování balíku MP3 souborů, které se na slabé síti zpožďují nebo rozbíjí offline cache, si prohlížeč krátké zvukové signály vygeneruje sám přes **Web Audio API**.
+
+{% alert(tip=true) %}
+Pokud hru zkoušíte poprvé ve větší skupině, zkuste po dvou zahřívacích kolech zapnout režim **Undercover** — většina lidí si vůbec nevšimne, že nehraje za většinu, dokud nepadne třetí nápověda.
+{% end %}

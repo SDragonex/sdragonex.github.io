@@ -1,7 +1,10 @@
 ---
 title: "SuppleZ: Databáze suplementů a biohackingu"
-description: "Webová aplikace o doplňcích stravy, nootropikách a peptidech bez reklam a sledování — s analýzou kombinací a osobním deníkem."
-date: 2024-04-12
+description: "Proč jsem si v čistém JavaScriptu a IndexedDB napsal vlastní databázi suplementů, kontrolu kolizí a kalkulačku peptidů — bez frameworků, reklam a účtů."
+date: 2025-12-27
+updated: 2026-10-30
+authors: ["Dany Chaker"]
+insert_anchor_links: "heading"
 weight: 30
 ---
 
@@ -27,23 +30,49 @@ weight: 30
   <img src="/images/projects/supplez.jpg" alt="SuppleZ — náhled databáze suplementů" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 
-## Proč jsem SuppleZ udělal
+## Proč jsem si radši napsal vlastní přehled
 
-Když si člověk hledá informace o doplňcích stravy, nootropikách nebo spánku, narazí skoro vždycky na jednu ze dvou věcí: buď na e-shop, který vám chce prodat vlastní předraženou směs, nebo na náhodné fórum, kde každý doporučuje něco jiného. Zároveň není snadné si rychle pohlídat, co se s čím tluče (třeba zinek se železem při vstřebávání, nebo kombinace 5-HTP se stimulanty) a u většiny trackovacích aplikací si musíte zakládat účet.
+Když si člověk začne dohledávat informace o doplňcích stravy, nootropikách nebo spánku, narazí skoro pokaždé na stejné dva extrémy. Buď skončí na e-shopu, kde má každá druhá kapsle „revoluční patentovanou směs“, nebo na diskuzním fóru, kde jeden uživatel přísahá na obří dávku a druhý tvrdí pravý opak.
 
-**SuppleZ** vznikl jako čistý přehled a osobní zápisník bez reklam, afiliate odkazů a sběru dat. Všechno, co si do něj zapíšete, zůstává jen u vás v prohlížeči (IndexedDB). Po prvním načtení nebo instalaci jako PWA pak běží i bez internetu.
+Ještě horší je hlídat si **kombinace** a **načasování**. Vědět, že kofein s L-theaninem se pěkně doplňují, ale zinek se železem se při vstřebávání perou, a že kombinace 5-HTP s antidepresivy může být vysloveně nebezpečná — to jsou věci, které člověk nechce lovit pokaždé znovu v pěti záložkách. A u běžných trackovacích aplikací mě navíc nebavilo zakládat si účet a posílat citlivé zdravotní poznámky na cizí server.
 
----
-
-## Co v aplikaci je
-
-* **Kontrola kombinací:** Ukáže dvojice, které spolu dávají smysl (např. *kofein + L-theanin*, *D3 + K2 + hořčík*), upozorní na látky, které si při trávení překážejí (*zinek vs. železo*), a vyznačí rizikové lékové kontraindikace.
-* **Rozvržení do dne:** Rozdělí látky podle toho, kdy dávají smysl — ráno nalačno, k jídlu s tuky, před tréninkem nebo večer před spaním.
-* **Kalkulačka ředění peptidů:** Spočítá koncentraci a objem dávky včetně vykreslení dílků na inzulínové stříkačce (U-100 i U-40), ať se to nemusí počítat z hlavy.
-* **Přehled látek a osobní deník:** Látky jsou rozdělené do kategorií (základní zdraví, sport, spánek, nootropika, hormony, peptidy atd.) včetně hodnocení podle dostupných studií. Součástí je jednoduchý deník dávek s možností zálohy do JSONu.
+**SuppleZ** vznikl přesně z téhle potřeby: mít jeden čistý zápisník a referenci bez reklam, bez affiliate odkazů a s daty uloženými výhradně u sebe v prohlížeči.
 
 ---
 
-## Jak je to napsané
+## Co mi v běžných přehledech chybělo
 
-Celá aplikace běží v čistém JavaScriptu bez Reactu nebo jiných velkých frameworků. Start je díky tomu okamžitý, data se drží lokálně v prohlížeči přes **IndexedDB** a **Service Worker** zajistí, že po uložení do telefonu nebo počítače funguje aplikace i offline.
+Místo další obecné wiki jsem aplikaci poskládal kolem čtyř konkrétních problémů, které jsem sám řešil:
+
+| Funkce | K čemu reálně slouží | Příklad z praxe |
+| :--- | :--- | :--- |
+| **Kontrola interakcí** | Hlídá synergie, kolize při vstřebávání i rizikové lékové kombinace | `Kofein + L-theanin` (synergie), `Zinek vs. Železo` (rozdělit v čase), `5-HTP + SSRI` (červené varování) |
+| **Cirkadiánní rozvrh** | Rozdělí zvolený stack do čtyř oken dne podle toho, jak se látky vstřebávají | Ráno nalačno, snídaně s tuky (`D3 + K2 + Omega-3`), před tréninkem, večer před spaním |
+| **Kalkulačka peptidů** | Přepočet ředění a objemu dávky včetně vykreslení na stupnici `U-100` a `U-40` | Místo počítání dílků na stříkačce z hlavy vidíš rovnou vizuální rysku |
+| **Osobní deník** | Lokální záznamy dávek, cyklů a hodnocení s exportem do JSON | Všechno zůstává v `IndexedDB` — dá se kdykoliv zazálohovat do souboru |
+
+V databázi jsou látky rozdělené do devíti kategorií (zdraví, výkon, spánek, redukce, hormony, nootropika, experimentální látky, steroidy, PCT) a u každé je srovnaný mechanismus účinku, poločas rozpadu i síla dostupných studií — aby bylo na první pohled vidět, co má solidní základ a co je spíš teorie.
+
+---
+
+## Proč čistý JavaScript a IndexedDB bez frameworku
+
+U tohohle projektu jsem si záměrně zakázal React, bundler i jakékoliv cizí závislosti. Celý kód tvoří přímočaré moduly (`database.json`, `interactions.js`, `calculator.js`, `db.js`, `script.js` a `sw.js`).
+
+```text
+Otevření webu -> Service Worker (cache rozhraní)
+                      |
+                      +--> database.json (katalog látek + vyhledávání bez diakritiky)
+                      +--> interactions.js (průběžná kontrola kolizí nad aktuálním stackem)
+                      +--> IndexedDB (osobní deník a cykly čistě lokálně v zařízení)
+```
+
+Má to dvě příjemné výhody: aplikace naběhne v prohlížeči prakticky okamžitě a nad vlastními daty mám úplnou kontrolu. Po prvním načtení (nebo po přidání na plochu jako PWA) navíc funguje i offline — byť první spuštění samozřejmě vyžaduje internet, aby si prohlížeč soubory stáhl.
+
+---
+
+## Důležité upozornění na závěr
+
+{% alert(note=true) %}
+SuppleZ je osobní studijní přehled a zápisník, nikoliv lékařské doporučení. Kategorie i hodnocení slouží čistě k přehledu dostupné literatury a bezpečnější orientaci v interakcích — u léků nebo zdravotních potíží má vždycky přednost lékař.
+{% end %}

@@ -1,7 +1,8 @@
 ---
 title: "Piškvorky (Tour de App)"
 description: "Soutěžní webová aplikace s piškvorkami a vlastním API vytvořená pro studentskou soutěž Tour de App ve Flasku, SQLite a Dockeru."
-date: 2024-02-01
+date: 2024-11-19
+authors: ["Dany Chaker"]
 weight: 80
 ---
 
