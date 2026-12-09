@@ -1,6 +1,6 @@
 ---
-title: "Maturita: IT Knowledge Base & Study Portal"
-description: "An open, continuously maintained study portal and IT knowledge base for SŠTE Brno featuring a custom Python validation pipeline and instant Pagefind full-text search."
+title: "Maturita: Open Study Portal"
+description: "Free, structured graduation exam notes open to anyone — currently covering Czech, English, and IT subjects and steadily expanding."
 date: 2024-05-10
 weight: 20
 ---
@@ -17,64 +17,40 @@ weight: 20
     </a>
   </div>
   <div class="project-meta-specs">
-    <div>Type: <strong>Static Jamstack Portal</strong></div>
-    <div>Stack: <strong>Zola, Pagefind, Python 3.12, SCSS</strong></div>
-    <div>Status: <strong>Continuously Maintained Knowledge Base</strong></div>
+    <div>Type: <strong>Static Study Portal</strong></div>
+    <div>Stack: <strong>Zola, Pagefind, Python, SCSS</strong></div>
+    <div>Status: <strong>Continuously Updated</strong></div>
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — Live screenshot of SŠTE Brno IT study portal" role="button" tabindex="0" aria-label="Zoom Maturita preview">
-  <img src="/images/projects/maturita.jpg" alt="Maturita — Live screenshot of SŠTE Brno IT study portal" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — study portal preview" role="button" tabindex="0" aria-label="Zoom Maturita preview">
+  <img src="/images/projects/maturita.jpg" alt="Maturita — study portal preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 
-## Purpose & Problem Statement
+## Why I Started It
 
-Preparation for secondary school technical graduation examinations (*Maturita*) frequently suffers from chronic fragmentation and obsolescence. Students are traditionally forced to navigate an unorganized patchwork of scanned notebooks, outdated PowerPoint presentations from 2012–2018, questionable files on shared drives, and unstructured Word documents passed down through student generations. These resources frequently contain factual inaccuracies, outdated network protocols, and deprecated language versions.
+Studying for high school graduation exams (*Maturita*) usually means digging through scanned notebooks, outdated slides, and messy shared drives full of dead links and half-broken notes.
 
-**Project Maturita** was engineered as a robust solution to this educational disorder. It represents a centralized, open-source, version-controlled knowledge ecosystem covering the full curriculum of the 18-20-M/01 Information Technology specialization at SŠTE Brno.
-
-Rather than being a static artifact for a single graduation year, Maturita is conceived as an **evergreen, living repository**. It is continuously audited, updated, and extended with modern technological industry standards (IPv6, modern Docker workflows, REST vs. GraphQL, and modern C#/Python paradigms).
-
-### Target Audience & Impact
-* **IT Students:** A single, verified source of truth featuring structured topic breakdowns, production-grade code snippets, and network topologies.
-* **Future School Years:** Zero knowledge loss between student cohorts. The Git-based contribution model allows anyone to submit pull requests, fix typos, or append new technological modules.
-* **Faculty & Instructors:** A transparent benchmark harmonizing knowledge expectations for graduating technical specialists.
+**Maturita** is a free, open study portal meant for any student preparing for graduation — not tied to a single school. Right now it covers **Czech literature, English, and IT subjects** (since it grew out of notes around SŠTE Brno), and everything lives on GitHub so anyone can use it or contribute notes for other subjects over time.
 
 ---
 
-## Architecture & Technology Stack
+## What's Inside So Far
 
-The portal implements modern Jamstack architectural principles with zero server runtime overhead and lightning-fast content delivery:
-
-| Layer | Chosen Technology | Architectural Rationale & Trade-offs |
+| Section | Scope | Focus |
 | :--- | :--- | :--- |
-| **Static Site Generator** | [Zola](https://www.getzola.org/) (Rust) | Blazing compilation speed (< 1s for hundreds of Markdown pages), native SCSS pipeline, zero npm dependencies |
-| **Search Engine** | [Pagefind](https://pagefind.app/) (v1.5.2) | Client-side WebAssembly search engine; downloads lightweight static index chunks on demand without any server backend |
-| **Validation Orchestrator** | Python 3.12 (`scripts/build.py`) | Custom CI test harness verifying cross-link integrity, Markdown formatting, and frontmatter consistency |
-| **CI/CD Pipeline** | GitHub Actions | Automated regression testing, compilation, and zero-downtime deployment to GitHub Pages on every push |
-| **Design System** | Clean Vanilla SCSS | High-contrast typography, syntax-highlighted code blocks, and responsive tables tailored for deep study sessions |
+| **Czech Literature** | 97 works | Context and breakdowns of Czech and world books for the oral exam |
+| **Networking & Programming** | 26 topics | OSI/ISO, TCP/IP, routing, switching, OOP, and data structures |
+| **Application Software** | 26 topics | Linux, Windows, virtualization, Docker, databases, and SQL |
+| **English** | 20 topics | Technical vocabulary, everyday topics, and speaking prompts |
+| **Graduation Thesis** | 7 guides | System planning, documentation, and defense preparation |
 
 ---
 
-## Curriculum Coverage
+## How It Runs
 
-The knowledge base encompasses **169 comprehensive study guides** divided into focused academic sections:
+Everything is completely static on GitHub Pages with no backend to maintain:
 
-| Domain | Topic Count | Technical Scope |
-| :--- | :--- | :--- |
-| **Computer Networks & Programming** | 26 topics | OSI/ISO stack, TCP/IP, dynamic routing (OSPF, BGP), switching (VLAN, STP), OOP paradigms, data structures and algorithms |
-| **Application Software** | 26 topics | Linux & Windows administration, virtualization (KVM, Proxmox), Docker containers, SQL transaction management |
-| **Literature & Cultural Context** | 97 works | In-depth contextual analyses of Czech and world literary milestones aligned with the national examination canon |
-| **Technical English** | 20 modules | IT vocabulary, hardware/software specifications, and realistic conversational exam scenarios |
-| **Graduation Thesis** | 7 domains | System architecture design, implementation guidelines, technical documentation, and defense strategies |
-
----
-
-## Custom Build & Validation Pipeline (`scripts/build.py`)
-
-A cornerstone of the repository's engineering rigor is the custom Python validation pipeline. Prior to deployment, it enforces strict quality gates:
-
-1. **Zero Broken Links Guarantee:** Iterates through thousands of Markdown links and anchor identifiers (`#`) to prevent 404 dead ends.
-2. **Schema & Frontmatter Validation:** Validates required metadata fields across all content files.
-3. **Automated Pagefind WASM Indexing:** Runs the Pagefind indexer post-build to build static search shards for offline browser execution.
-4. **Artifact Integrity Audit:** Verifies generated HTML bundles and static assets before deployment to production.
+* **Zola + SCSS:** Compiles hundreds of Markdown notes in under a second.
+* **Pagefind Search:** Generates static WebAssembly search shards right into the browser so full-text search works instantly without a server.
+* **Pre-Deploy Checks:** A short Python script verifies internal links and frontmatter before publishing, and anyone can open a pull request to fix typos or add new topics.

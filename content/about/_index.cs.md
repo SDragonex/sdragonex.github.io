@@ -1,13 +1,13 @@
 ---
 title: "O mně"
-description: "Inženýrský profil, profesní zkušenosti v HBH Projekt, technologický stack, vzdělání na SŠTE Brno a Cisco certifikace Danyho Chakera."
+description: "Kdo jsem, na čem dělám v HBH Projekt a ve volném čase, studium na SŠTE Brno a technologie, které používám."
 ---
 
 <div class="about-hero">
   <div class="about-hero-header">
     <div class="about-hero-title">
       <h2>Dany Chaker</h2>
-      <p class="about-hero-role">Asistent specialisty IT v HBH Projekt &bull; Softwarový vývojář</p>
+      <p class="about-hero-role">Asistent specialisty IT v HBH Projekt &bull; Vývojář</p>
     </div>
     <div class="about-hero-meta">
       <span>
@@ -22,7 +22,7 @@ description: "Inženýrský profil, profesní zkušenosti v HBH Projekt, technol
   </div>
   
   <p class="timeline-desc">
-    Inženýr zaměřený na vývoj softwaru, webové a multiplatformní systémy, architekturu v C# a Pythonu a moderní technologie bez zbytečného balastu. Propojuji rigorózní technické myšlení s praktickou schopností dotahovat věci do konce.
+    Studuju IT v Brně a vedle školy píšu software v C# a Pythonu, hlavně bez zbytečných vrstev a balastu navíc. Baví mě věci navrhnout jednoduše tak, aby opravdu fungovaly a daly se snadno udržovat.
   </p>
 
   <div class="about-hero-actions">
@@ -37,18 +37,18 @@ description: "Inženýrský profil, profesní zkušenosti v HBH Projekt, technol
   </div>
 </div>
 
-## Inženýrská filozofie
+## Jak nad věcmi přemýšlím
 
-Můj přístup k vývoji vychází ze dvou zdánlivě odlišných světů, které se navzájem doplňují:
+Můj přístup k vývoji ovlivňují dvě úplně rozdílné věci, které dělám:
 
-1. **Digitální řemeslo:** Ve vývoji softwaru (v HBH Projekt i na vlastních projektech jako [4Fit](/cs/projects/4fit/), [SuppleZ](/cs/projects/supplez/) nebo [Maturita](/cs/projects/maturita/)) prosazuji **vysoký výkon, čistou architekturu a minimální zátěž závislostí**. Zastávám názor, že kvalitní software musí fungovat okamžitě, předvídatelně a bez neustálého bobtnání runtime frameworků.
-2. **Reálná práce v terénu:** Moje zkušenosti z realizací terénních a zahradních děl ve **VAPO zahrady s.r.o.** mě naučily respektu k fyzickému světu, poctivému materiálu a disciplíně. Když navrhujete odvodnění svahu nebo kamennou zídku, neexistuje žádný „hotfix v produkci“ – věci musí být vymyšlené a udělané pořádně napoprvé. Tento pragmatismus přenáším do každého řádku kódu.
+1. **Jednoduchost v kódu:** Ať už dělám v HBH Projekt, nebo na vlastních projektech jako [4Fit](/cs/projects/4fit/), [SuppleZ](/cs/projects/supplez/) či [Maturita](/cs/projects/maturita/), snažím se držet věci co nejčistší. Nemám rád, když jednoduchý web nebo nástroj táhne stovky megabajtů závislostí jen proto, že je to zrovna v módě.
+2. **Práce rukama venku:** Přes léto a sezónně dělám terénní a zahradní úpravy ve **VAPO zahrady s.r.o.** Když stavíš kamennou zídku nebo řešíš odvodnění svahu, nejde udělat rychlou opravu na dálku — jak to uděláš, tak to tam po prvním dešti buď drží, nebo ne. Snažím se tuhle přímočarost držet i u programování.
 
 ---
 
-## Technologický arzenál
+## Technologie, se kterými dělám
 
-Všechny technologie a nástroje, se kterými aktivně pracuji, navrhuji architekturu a stavím funkční systémy:
+Jazyky a nástroje, které reálně používám na projektech a v práci:
 
 ### Jazyky & Runtime
 <div class="tech-grid">
@@ -152,7 +152,7 @@ Všechny technologie a nástroje, se kterými aktivně pracuji, navrhuji archite
     <h3 class="timeline-title">Asistent specialisty IT</h3>
     <div class="timeline-subtitle"><strong>HBH Projekt spol. s r.o.</strong> &bull; Brno, Česko (Hybridně)</div>
     <p class="timeline-desc">
-      Vývoj softwaru v jazyce C#, vývoj a správa interních firemních informačních systémů, procesní automatizace a technická podpora inženýrské infrastruktury.
+      Vývoj interních nástrojů v C#, automatizace rutinních procesů a technická podpora kolem firemních informačních systémů.
     </p>
   </div>
 
@@ -161,7 +161,7 @@ Všechny technologie a nástroje, se kterými aktivně pracuji, navrhuji archite
     <h3 class="timeline-title">Zahradník / Realizátor terénních úprav</h3>
     <div class="timeline-subtitle"><strong>VAPO zahrady s.r.o.</strong> &bull; Sezónní práce</div>
     <p class="timeline-desc">
-      Fyzická realizace zahradních architektur, modelace terénu a stavební práce v terénu. Praktická škola odpovědnosti, vytrvalosti a přímého vztahu mezi promyšleným plánem a hmatatelným výsledkem.
+      Práce v terénu při realizaci zahrad, terénních úprav a kamenných prvků. Dobrá škola trpělivosti a toho, jak na sebe navazují jednotlivé kroky práce.
     </p>
   </div>
 </div>
@@ -265,30 +265,30 @@ Všechny technologie a nástroje, se kterými aktivně pracuji, navrhuji archite
 
 ---
 
-## Služby & Spolupráce
+## Na čem se můžeme domluvit
 
 <div class="services-grid">
   <div class="service-card">
-    <h3>Vývoj softwaru & backendu</h3>
-    <p>Návrh a implementace robustních backendových služeb v C# (.NET) a Pythonu, optimalizace výkonu, databázové modelování a tvorba bezpečných REST API.</p>
+    <h3>Software a backend v C# / Pythonu</h3>
+    <p>Interní firemní nástroje, menší backendy, práce s databází a REST API, které se dají normálně udržovat.</p>
   </div>
 
   <div class="service-card">
-    <h3>Webové aplikace & SaaS</h3>
-    <p>Vývoj moderních webových systémů a klientských portálů s důrazem na rychlost načítání, nulový frameworkový bloat, responzivitu a offline-first principy.</p>
+    <h3>Weby a webové aplikace</h3>
+    <p>Rychlé weby, portály a jednoduché aplikace v prohlížeči bez zbytečných tun skriptů, co se dlouho načítají.</p>
   </div>
 
   <div class="service-card">
     <h3>Mobilní aplikace (Flutter)</h3>
-    <p>Kompletní tvorba multiplatformních mobilních aplikací pro iOS i Android s jednotnou kódovou bází v Dartu a backendovou integrací do Supabase.</p>
+    <p>Jedna kódová základna pro iOS i Android v Dartu napojená třeba na Supabase nebo jiný backend.</p>
   </div>
 
   <div class="service-card">
-    <h3>Automatizace & Integrace dat</h3>
-    <p>Skripty pro dávkové zpracování dat, web scrapers v Pythonu, propojování API a orchestrace automatizovaných CI/CD procesů.</p>
+    <h3>Skripty a automatizace</h3>
+    <p>Jednorázové i pravidelné Python skripty na sběr dat, převody formátů a propojení různých API.</p>
   </div>
 </div>
 
 {% alert(note=true) %}
-Máte zajímavý projekt, technologickou výzvu nebo nabídku spolupráce? Spojte se se mnou na [LinkedIn profilu](https://linkedin.com/in/danychaker) nebo přes [GitHub](https://github.com/SDragonex).
+Pokud máš zajímavý nápad, projekt nebo se chceš jen pobavit o něčem z toho, co tu dělám, napiš mi na [LinkedIn](https://linkedin.com/in/danychaker) nebo mrkni na můj [GitHub](https://github.com/SDragonex).
 {% end %}

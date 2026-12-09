@@ -1,6 +1,6 @@
 ---
-title: "SuppleZ: PWA Encyklopedie biohackingu"
-description: "Minimalistická offline-first progresivní webová aplikace zaměřená na vědecky podloženou suplementaci, nootropika, peptidy a osobní deník cyklování."
+title: "SuppleZ: Databáze suplementů a biohackingu"
+description: "Webová aplikace o doplňcích stravy, nootropikách a peptidech bez reklam a sledování — s analýzou kombinací a osobním deníkem."
 date: 2024-04-12
 weight: 30
 ---
@@ -17,65 +17,33 @@ weight: 30
     </a>
   </div>
   <div class="project-meta-specs">
-    <div>Architektura: <strong>Offline-First PWA (Zero-Framework)</strong></div>
-    <div>Stack: <strong>Vanilla JavaScript (ES6+), IndexedDB, Service Worker, CSS Glassmorphism</strong></div>
-    <div>Verze: <strong>v4.0 / v4.1 Produkční</strong></div>
+    <div>Architektura: <strong>Webová aplikace / PWA</strong></div>
+    <div>Stack: <strong>Vanilla JavaScript, IndexedDB, Service Worker</strong></div>
+    <div>Verze: <strong>v4.0 / v4.1</strong></div>
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — Offline encyklopedie suplementace a matice interakcí" role="button" tabindex="0" aria-label="Zvětšit náhled SuppleZ">
-  <img src="/images/projects/supplez.jpg" alt="SuppleZ — Offline encyklopedie suplementace a matice interakcí" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — náhled databáze suplementů" role="button" tabindex="0" aria-label="Zvětšit náhled SuppleZ">
+  <img src="/images/projects/supplez.jpg" alt="SuppleZ — náhled databáze suplementů" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 
-## K čemu projekt slouží a jaký problém řeší
+## Proč jsem SuppleZ udělal
 
-Segment sportovní výživy, nootropik a biohackingu představuje mnohamiliardový globální průmysl. Běžný uživatel, který se snaží optimalizovat svůj spánek, kognitivní fokus, regeneraci nebo dlouhověkost, však naráží na **tři zásadní problémy:**
+Když si člověk hledá informace o doplňcích stravy, nootropikách nebo spánku, narazí skoro vždycky na jednu ze dvou věcí: buď na e-shop, který vám chce prodat vlastní předraženou směs, nebo na náhodné fórum, kde každý doporučuje něco jiného. Zároveň není snadné si rychle pohlídat, co se s čím tluče (třeba zinek se železem při vstřebávání, nebo kombinace 5-HTP se stimulanty) a u většiny trackovacích aplikací si musíte zakládat účet.
 
-1. **Informační šum a komerční bias:** Většina online zdrojů jsou e-shopy či sponzorované recenze, jejichž cílem je prodat proprietární směsi látek s neúčinnými (podprahovými) dávkami.
-2. **Nebezpečné interakce a absorpční kolize:** Lidé běžně kombinují desítky látek bez porozumění mechanismu účinku na receptorové úrovni, poločasu rozpadu či absorpčním kolizím (např. užívání zinku současně se železem, které se v těle vzájemně blokují, nebo nebezpečné kombinace 5-HTP se stimulanty či SSRI).
-3. **Narušení soukromí:** Zdravotní aplikace často vyžadují registraci a ukládají citlivá osobní data na cloudové servery za účelem monetizace a cílené reklamy.
-
-**SuppleZ** byl navržen jako nezávislý protipól: **vědecky podložená encyklopedie, interakční analyzátor a osobní protokol**, který neobsahuje reklamy, sponzorované produkty, sledovací pixely ani cookies. 
-
-Veškerá data zůstávají **100% soukromá a uložena výhradně v zařízení uživatele** prostřednictvím asynchronní databáze IndexedDB.
+**SuppleZ** vznikl jako čistý přehled a osobní zápisník bez reklam, afiliate odkazů a sběru dat. Všechno, co si do něj zapíšete, zůstává jen u vás v prohlížeči (IndexedDB). Po prvním načtení nebo instalaci jako PWA pak běží i bez internetu.
 
 ---
 
-## Architektura a technologický stack
+## Co v aplikaci je
 
-Projekt striktně dodržuje filozofii **Zero-Framework Architecture** s nulovými runtime závislostmi:
-
-| Vrstva | Zvolená technologie | Architektonické odůvodnění & Výhody |
-| :--- | :--- | :--- |
-| **Klientská logika** | [Vanilla JavaScript (ES6+)](https://developer.mozilla.org/en-US/docs/Web/JavaScript) | Nulové frameworky (žádný React, Vue ani Angular). Okamžitý start (< 30 ms), nulové riziko zranitelností v dodavatelském řetězci |
-| **Asynchronní úložiště** | IndexedDB & LocalStorage (`db.js`) | Robustní lokální databáze s automatickou migrací schémat pro ukládání deníků, dávkování a uživatelských stacků |
-| **Offline subsystém** | [Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API) (`sw.js`) | Cache-First pro statická aktiva, Network-First pro databázový bundle; 100% offline provoz v letadle i tělocvičně |
-| **Styling & UI** | CSS3 Custom Properties & Glassmorphism | Cyberpunková estetika s plynulým střídáním světlého a tmavého režimu, responsivní CSS Grid a hardwarová akcelerace |
-| **Strukturovaná data** | Normalizovaný JSON (`supplements.bundle.json`) | Precizní farmakologické schéma s ID rozsahy pro 9 specializovaných kategorií |
+* **Kontrola kombinací:** Ukáže dvojice, které spolu dávají smysl (např. *kofein + L-theanin*, *D3 + K2 + hořčík*), upozorní na látky, které si při trávení překážejí (*zinek vs. železo*), a vyznačí rizikové lékové kontraindikace.
+* **Rozvržení do dne:** Rozdělí látky podle toho, kdy dávají smysl — ráno nalačno, k jídlu s tuky, před tréninkem nebo večer před spaním.
+* **Kalkulačka ředění peptidů:** Spočítá koncentraci a objem dávky včetně vykreslení dílků na inzulínové stříkačce (U-100 i U-40), ať se to nemusí počítat z hlavy.
+* **Přehled látek a osobní deník:** Látky jsou rozdělené do kategorií (základní zdraví, sport, spánek, nootropika, hormony, peptidy atd.) včetně hodnocení podle dostupných studií. Součástí je jednoduchý deník dávek s možností zálohy do JSONu.
 
 ---
 
-## Klíčové inženýrské moduly aplikace
+## Jak je to napsané
 
-### 1. Real-time Analýza interakcí (Interaction Checker)
-Aplikace obsahuje algoritmus pro křížovou kontrolu látek v uživatelském stacku:
-* **Synergie:** Detekuje ověřené kombinace násobící biologický účinek (např. *Kofein + L-Theanin* pro čistý fokus bez třesu, *Vitamín D3 + K2 + Hořčík* pro optimální vstřebávání vápníku).
-* **Časové kompetice:** Upozorňuje na absorpční kolize na stejných transportních receptorech v trávicím traktu (např. *Zinek vs. Železo*, *Vápník vs. Hořčík*).
-* **Kritická varování:** Okamžitě červeně signalizuje nebezpečné lékové kontraindikace (např. *5-HTP + SSRI* s rizikem serotoninového syndromu, *Yohimbin + silná sympatomimetika*).
-
-### 2. Cirkadiánní rozvrh (Denní protokol ve 4 blocích)
-Aplikace automaticky analyzuje farmakokinetiku vybraných látek a rozvrhne je do optimálních denních bloků:
-1. **Ráno nalačno:** Rychle vstřebatelné aminokyseliny a peptidy (např. *L-Tyrosin, B-komplex, BPC-157*).
-2. **Dopoledne se snídaní s tuky:** Látky rozpustné v tucích vyžadující lipidy pro absorpci (např. *Vitamín D3 + K2, Omega 3 EPA/DHA*).
-3. **Předtréninkový blok / Odpolední fokus:** Vazodilatátory a cholinergika (např. *L-Citrulin, Kofein, Alpha-GPC*).
-4. **Večer před spaním:** Modulátory GABA receptorů a podpora hlubokého spánku (např. *Magnesium bisglycinát, Apigenin, Glycin*).
-
-### 3. Vizuální kalkulačka ředění peptidů (Reconstitution Calculator)
-* Matematický modul pro přesný výpočet koncentrace, objemu dávky a počtu dávek ve vialce pro výzkumné peptidy (*BPC-157, TB-500, GHK-Cu, GLP-1*).
-* **Interaktivní vizuální inzulínová stříkačka (U-100 i U-40):** V reálném čase graficky vykresluje píst a hladinu tekutiny s přesným vyznačením dílků (IU/tiky), což eliminuje chyby při dávkování.
-
-### 4. Farmakologická klasifikace & Vědecká evidence
-* **9 kategorií:** Zdraví & vitamíny (100–199), Výkon & sport (200–299), Spánek & regenerace (300–399), Redukce tuku (400–499), Hormonální optimalizace (500–599), Nootropika & kognice (600–699), Experimentální peptidy (700–799), Anabolické látky (800–899), Ochrana zdraví & PCT (900–999).
-* **Úrovně evidence:** Stupeň A (metaanalýzy a randomizované placebem kontrolované humánní studie), Stupeň B (menší klinické kohorty), Stupeň C (in-vitro a zvířecí modely).
-* **Bezpečnostní semafor:** Barevná klasifikace rizikovosti (Zelená pro bezpečné běžné látky, Žlutá pro opatrnost a cyklování, Červená pro vysoké riziko vyžadující lékařský dohled).
-* **Osobní deník:** Cyklování protokolů, záznamy dávek s časovou značkou a 1-klikový export/import JSON záloh.
+Celá aplikace běží v čistém JavaScriptu bez Reactu nebo jiných velkých frameworků. Start je díky tomu okamžitý, data se drží lokálně v prohlížeči přes **IndexedDB** a **Service Worker** zajistí, že po uložení do telefonu nebo počítače funguje aplikace i offline.

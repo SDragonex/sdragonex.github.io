@@ -15,10 +15,9 @@ description: "Personal website and engineering blog of Dany Chaker. Systems arch
 {% end %}
 <br />
 
-Hi! I am **Dany Chaker**, I am from **Czechia** and I think a lot.  
-I am interested in technology, systems architecture, programming, and creative software engineering.  
+Hi! I'm **Dany Chaker**, from **Czechia**, and I spend a lot of time thinking about how things work under the hood — from code and systems to everyday life.  
 
-This website is built to share my projects, engineering ideas, and technical insights. I document production applications, prototypes, architecture decisions, and knowledge that might inspire or help others.
+This is where I keep my projects, works in progress, and notes on things I'm curious about.
 
 ---
 
@@ -26,15 +25,15 @@ This website is built to share my projects, engineering ideas, and technical ins
 
   <!-- 4Fit -->
   <div class="project-card">
-    <div class="project-preview project-preview-offline" aria-label="4Fit — Closed Beta mobile application (live web unavailable)">
+    <div class="project-preview project-preview-offline" aria-label="4Fit — Closed Beta mobile application (live web temporarily down)">
       <span class="project-preview-offline-badge">Closed Beta</span>
       <span class="project-preview-offline-title">iOS · Android · Flutter &amp; Supabase</span>
-      <span class="project-preview-offline-sub">samcejko.eu/4fit offline</span>
+      <span class="project-preview-offline-sub">samcejko.eu/4fit temporarily down</span>
     </div>
     <h3 class="project-title">4Fit</h3>
-    <div class="project-tagline">Mobile fitness ecosystem connecting clients, gyms & trainers</div>
+    <div class="project-tagline">Mobile fitness app for athletes, trainers, and gyms</div>
     <div class="project-desc">
-      A comprehensive iOS and Android application powered by Flutter and Supabase. Features swipe discovery for coaches, interactive gym directories, and geofenced FitCheck attendance verification.
+      An iOS and Android app built with Flutter and Supabase. Helps people find local coaches and gyms while keeping up consistent training habits.
     </div>
     <div class="project-footer">
       <a href="https://samcejko.eu/4fit/" target="_blank" rel="noopener noreferrer" class="btn-action primary">
@@ -50,13 +49,13 @@ This website is built to share my projects, engineering ideas, and technical ins
 
   <!-- Maturita -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — Live screenshot of SŠTE Brno IT study portal" role="button" tabindex="0" aria-label="Zoom Maturita preview">
-      <img src="/images/projects/maturita.jpg" alt="Maturita — Live screenshot of SŠTE Brno IT study portal" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <div class="project-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — study portal preview" role="button" tabindex="0" aria-label="Zoom Maturita preview">
+      <img src="/images/projects/maturita.jpg" alt="Maturita — study portal preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">Maturita</h3>
-    <div class="project-tagline">Automated study portal & continuous knowledge base for IT</div>
+    <div class="project-tagline">Open study portal and exam notes for everyone</div>
     <div class="project-desc">
-      169+ comprehensive study topics for Information Technology at SŠTE Brno with an automated Python validation pipeline (build.py) and instant Pagefind search. Continuously updated for future graduates.
+      Free, structured graduation study notes open to anyone. Currently covers Czech, English, and IT subjects, and keeps growing so anyone can contribute or use it.
     </div>
     <div class="project-footer">
       <a href="https://sdragonex.github.io/Maturita/" target="_blank" rel="noopener noreferrer" class="btn-action primary">
@@ -76,13 +75,13 @@ This website is built to share my projects, engineering ideas, and technical ins
 
   <!-- SuppleZ -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — Offline biohacking encyclopedia & interaction matrix" role="button" tabindex="0" aria-label="Zoom SuppleZ preview">
-      <img src="/images/projects/supplez.jpg" alt="SuppleZ — Offline biohacking encyclopedia & interaction matrix" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <div class="project-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — supplement database preview" role="button" tabindex="0" aria-label="Zoom SuppleZ preview">
+      <img src="/images/projects/supplez.jpg" alt="SuppleZ — supplement database preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">SuppleZ</h3>
-    <div class="project-tagline">Offline PWA encyclopedia for supplementation & biohacking</div>
+    <div class="project-tagline">Web database of supplements, nootropics, and interactions</div>
     <div class="project-desc">
-      A privacy-first PWA without ads or tracking. Features 9 evidence-based categories, pharmacological profiles, drug interactions, evidence grades, and a personal cycling log.
+      A privacy-first web app about supplements without ads or tracking. Includes ingredient profiles, interaction warnings, and a personal log (also works offline once installed as a PWA).
     </div>
     <div class="project-footer">
       <a href="https://sdragonex.github.io/SuppleZ/" target="_blank" rel="noopener noreferrer" class="btn-action primary">
@@ -102,13 +101,13 @@ This website is built to share my projects, engineering ideas, and technical ins
 
   <!-- Impostor -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — Tactile 90s dossier & wax seal party game" role="button" tabindex="0" aria-label="Zoom Impostor preview">
-      <img src="/images/projects/impostor.jpg" alt="Impostor — Tactile 90s dossier & wax seal party game" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <div class="project-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — party game preview" role="button" tabindex="0" aria-label="Zoom Impostor preview">
+      <img src="/images/projects/impostor.jpg" alt="Impostor — party game preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">Impostor</h3>
-    <div class="project-tagline">Party deduction game with 90s dossier aesthetic & Web Audio</div>
+    <div class="project-tagline">Single-phone party deduction game</div>
     <div class="project-desc">
-      An atmospheric Pass & Play party game featuring manila dossier textures, an interactive wax seal, real-time procedural sound synthesis, and a 917+ word dictionary.
+      A browser-based pass-and-play game you can start in seconds with no installs or accounts. One player doesn't know the secret word and has to blend in while everyone else tries to spot the bluff.
     </div>
     <div class="project-footer">
       <a href="https://sdragonex.github.io/Impostor/" target="_blank" rel="noopener noreferrer" class="btn-action primary">

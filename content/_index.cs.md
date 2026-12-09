@@ -15,10 +15,9 @@ description: "Osobní web a inženýrský blog Danyho Chakera. Softwarové inže
 {% end %}
 <br />
 
-Ahoj! Jmenuji se **Dany Chaker**, pocházím z **Česka** a hodně přemýšlím.  
-Zajímám se o technologie, systémovou architekturu, programování a kreativní projekty.  
+Ahoj! Jsem **Dany Chaker**, pocházím z **Česka** a zajímá mě, jak věci fungují pod povrchem — od kódu a architektury až po běžné věci kolem nás.  
 
-Tato stránka slouží ke sdílení mých projektů, nápadů a technických postřehů. Plánuji zde publikovat hotové aplikace, prototypy, návody a postupy, které mohou inspirovat nebo pomoci ostatním.
+Tady si ukládám svoje projekty, rozdělané nápady a poznámky k věcem, které mě zrovna baví.
 
 ---
 
@@ -26,15 +25,15 @@ Tato stránka slouží ke sdílení mých projektů, nápadů a technických pos
 
   <!-- 4Fit -->
   <div class="project-card">
-    <div class="project-preview project-preview-offline" aria-label="4Fit — Closed Beta mobilní aplikace (živý web je nedostupný)">
+    <div class="project-preview project-preview-offline" aria-label="4Fit — Closed Beta mobilní aplikace (web má dočasný výpadek)">
       <span class="project-preview-offline-badge">Closed Beta</span>
       <span class="project-preview-offline-title">iOS · Android · Flutter &amp; Supabase</span>
-      <span class="project-preview-offline-sub">samcejko.eu/4fit offline</span>
+      <span class="project-preview-offline-sub">samcejko.eu/4fit — dočasný výpadek</span>
     </div>
     <h3 class="project-title">4Fit</h3>
-    <div class="project-tagline">Mobilní fitness ekosystém propojující klienty, gymy a trenéry</div>
+    <div class="project-tagline">Mobilní fitness aplikace pro cvičence, trenéry a gymy</div>
     <div class="project-desc">
-      Komplexní aplikace pro iOS i Android postavená na Flutteru a Supabase. Nabízí swipe párování trenérů, interaktivní mapu posiloven a geolokační modul FitCheck pro ověřování reálných návštěv gymu.
+      Mobilní aplikace pro iOS i Android postavená na Flutteru a Supabase. Pomáhá lidem najít trenéra nebo gym v okolí a držet si pravidelnost docházky.
     </div>
     <div class="project-footer">
       <a href="https://samcejko.eu/4fit/" target="_blank" rel="noopener noreferrer" class="btn-action primary">
@@ -50,13 +49,13 @@ Tato stránka slouží ke sdílení mých projektů, nápadů a technických pos
 
   <!-- Maturita -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — Živý snímek studijního portálu pro SŠTE Brno" role="button" tabindex="0" aria-label="Zvětšit náhled Maturita">
-      <img src="/images/projects/maturita.jpg" alt="Maturita — Živý snímek studijního portálu pro SŠTE Brno" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <div class="project-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — náhled studijního portálu" role="button" tabindex="0" aria-label="Zvětšit náhled Maturita">
+      <img src="/images/projects/maturita.jpg" alt="Maturita — náhled studijního portálu" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">Maturita</h3>
-    <div class="project-tagline">Komplexní studijní portál a znalostní báze pro IT obor</div>
+    <div class="project-tagline">Otevřený studijní portál a maturitní okruhy pro každého</div>
     <div class="project-desc">
-      169+ zpracovaných studijních okruhů pro IT obor na SŠTE Brno s automatizovaným Python validačním pipeline a bleskurychlým vyhledávačem Pagefind. Průběžně aktualizovaná báze pro studenty.
+      Přehledné zápisky a zpracované maturitní okruhy zdarma pro každého. Zatím pokrývá hlavně češtinu, angličtinu a IT předměty, ale postupně roste a přidat se může kdokoliv.
     </div>
     <div class="project-footer">
       <a href="https://sdragonex.github.io/Maturita/" target="_blank" rel="noopener noreferrer" class="btn-action primary">
@@ -76,13 +75,13 @@ Tato stránka slouží ke sdílení mých projektů, nápadů a technických pos
 
   <!-- SuppleZ -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — Offline encyklopedie suplementace a matice interakcí" role="button" tabindex="0" aria-label="Zvětšit náhled SuppleZ">
-      <img src="/images/projects/supplez.jpg" alt="SuppleZ — Offline encyklopedie suplementace a matice interakcí" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <div class="project-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — náhled databáze suplementů" role="button" tabindex="0" aria-label="Zvětšit náhled SuppleZ">
+      <img src="/images/projects/supplez.jpg" alt="SuppleZ — náhled databáze suplementů" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">SuppleZ</h3>
-    <div class="project-tagline">Offline encyklopedie suplementace a biohackingu</div>
+    <div class="project-tagline">Databáze suplementů, nootropik a jejich kombinací</div>
     <div class="project-desc">
-      Minimalistická PWA aplikace bez reklam a sledování. Nabízí 9 kategorií látek, mechanismy účinku, lékové interakce, stupně vědeckých důkazů a osobní deník s cyklováním.
+      Webová aplikace o doplňcích stravy bez reklam a sledování. Najdeš v ní účinky látek, kontroly nevhodných kombinací i vlastní deník (po instalaci jako PWA funguje i offline).
     </div>
     <div class="project-footer">
       <a href="https://sdragonex.github.io/SuppleZ/" target="_blank" rel="noopener noreferrer" class="btn-action primary">
@@ -102,13 +101,13 @@ Tato stránka slouží ke sdílení mých projektů, nápadů a technických pos
 
   <!-- Impostor -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — Retro estetika tajných spisů a voskové pečeti" role="button" tabindex="0" aria-label="Zvětšit náhled Impostor">
-      <img src="/images/projects/impostor.jpg" alt="Impostor — Retro estetika tajných spisů a voskové pečeti" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <div class="project-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — náhled párty hry" role="button" tabindex="0" aria-label="Zvětšit náhled Impostor">
+      <img src="/images/projects/impostor.jpg" alt="Impostor — náhled párty hry" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">Impostor</h3>
-    <div class="project-tagline">Dedukční párty hra s retro estetikou a Web Audio enginem</div>
+    <div class="project-tagline">Párty hádací hra na jeden telefon</div>
     <div class="project-desc">
-      Originální Pass & Play hra s vizuálem tajných spisů 90. let, voskovou pečetí, 100% syntetizovaným zvukem v reálném čase a slovníkem čítajícím 917+ českých hesel.
+      Společenská hra, kterou zapneš rovnou v prohlížeči bez instalace a účtů. Jeden hráč tajné slovo nezná a musí zapadnout, ostatní podle nápověd hádají, kdo blafuje.
     </div>
     <div class="project-footer">
       <a href="https://sdragonex.github.io/Impostor/" target="_blank" rel="noopener noreferrer" class="btn-action primary">

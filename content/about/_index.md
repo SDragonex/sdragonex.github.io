@@ -1,6 +1,6 @@
 ---
 title: "About Me"
-description: "Engineering profile, professional experience at HBH Projekt, technology stack, education at SŠTE Brno, and Cisco certifications of Dany Chaker."
+description: "Who I am, what I work on at HBH Projekt and on the side, studying IT in Brno, and the tools I actually use."
 ---
 
 <div class="about-hero">
@@ -22,7 +22,7 @@ description: "Engineering profile, professional experience at HBH Projekt, techn
   </div>
   
   <p class="timeline-desc">
-    Software engineer focused on scalable systems, web and multiplatform applications, clean C# and Python architecture, and modern technologies without unnecessary runtime overhead. Blending technical rigor with hands-on pragmatism to build software that lasts.
+    I study IT in Brno and alongside school I write software in C# and Python, trying to keep things simple without unnecessary extra layers. I like building tools that actually work fast and stay easy to maintain.
   </p>
 
   <div class="about-hero-actions">
@@ -37,18 +37,18 @@ description: "Engineering profile, professional experience at HBH Projekt, techn
   </div>
 </div>
 
-## Engineering Philosophy
+## How I Approach Building Things
 
-My engineering approach is informed by two complementary disciplines:
+Two pretty different parts of my week shape how I work:
 
-1. **Digital Craftsmanship:** In software development (at HBH Projekt as well as independent projects like [4Fit](/projects/4fit/), [SuppleZ](/projects/supplez/), and [Maturita](/projects/maturita/)), I emphasize **high performance, clean architecture, and minimal dependency bloat**. Quality software should run deterministically, start instantaneously, and avoid the brittleness of excessive abstractions.
-2. **Field Grounding:** Hands-on terrain shaping and hardscaping at **VAPO zahrady s.r.o.** taught me deep respect for physical constraints, durable materials, and personal accountability. When designing drainage for a hillside or building a stone retaining wall, there is no "production hotfix"—every detail must be calculated and constructed soundly the first time. I bring that exact durability mindset to every codebase.
+1. **Keeping code simple:** Both at HBH Projekt and on my own stuff like [4Fit](/projects/4fit/), [SuppleZ](/projects/supplez/), and [Maturita](/projects/maturita/), I try to avoid pulling in hundreds of megabytes of dependencies for small problems. Simple tools start fast and are much easier to fix a year later.
+2. **Physical work outdoors:** During summers and seasons I work on landscaping and stonework at **VAPO zahrady s.r.o.** When you're grading soil or laying stone drainage on a slope, there is no remote quick-fix — after the first heavy rain you immediately see if you built it properly. I try to keep that same mindset when writing software.
 
 ---
 
-## Technical Stack
+## Tools & Tech I Use
 
-Technologies, languages, and tools I actively use to architect and build production systems:
+Languages and tools I regularly work with in my day job and side projects:
 
 ### Languages & Runtime
 <div class="tech-grid">
@@ -152,7 +152,7 @@ Technologies, languages, and tools I actively use to architect and build product
     <h3 class="timeline-title">IT Specialist Assistant</h3>
     <div class="timeline-subtitle"><strong>HBH Projekt spol. s r.o.</strong> &bull; Brno, Czechia (Hybrid)</div>
     <p class="timeline-desc">
-      Software development in C#, engineering internal corporate management systems, workflow automation, and infrastructure technical support.
+      Building internal tools in C#, automating repetitive workflows, and helping maintain internal company systems.
     </p>
   </div>
 
@@ -161,7 +161,7 @@ Technologies, languages, and tools I actively use to architect and build product
     <h3 class="timeline-title">Landscaper / Groundwork Realization</h3>
     <div class="timeline-subtitle"><strong>VAPO zahrady s.r.o.</strong> &bull; Seasonal Work</div>
     <p class="timeline-desc">
-      Physical realization of architectural garden designs, terrain grading, and stonework. Practical schooling in physical endurance, craftsmanship, and the direct link between disciplined planning and tangible results.
+      Hands-on garden landscaping, terrain grading, and stonework. A great reminder of patience and how each step in physical work depends on the one before it.
     </p>
   </div>
 </div>
@@ -265,30 +265,30 @@ Technologies, languages, and tools I actively use to architect and build product
 
 ---
 
-## Services & Collaboration
+## What I Can Help With
 
 <div class="services-grid">
   <div class="service-card">
-    <h3>Software & Backend Engineering</h3>
-    <p>Architecture and development of resilient backend services in C# (.NET) and Python, performance optimization, schema design, and secure REST APIs.</p>
+    <h3>Software & Backend in C# / Python</h3>
+    <p>Internal tools, practical backends, database models, and straightforward REST APIs that stay easy to maintain.</p>
   </div>
 
   <div class="service-card">
-    <h3>Web Applications & SaaS</h3>
-    <p>Modern, responsive web applications and client portals with instant load times, zero unnecessary runtime dependencies, and offline-first capabilities.</p>
+    <h3>Websites & Web Apps</h3>
+    <p>Fast sites, portals, and lightweight browser apps without bloated bundles slowing everything down.</p>
   </div>
 
   <div class="service-card">
-    <h3>Mobile Applications (Flutter)</h3>
-    <p>Cross-platform mobile applications for iOS and Android with unified Dart codebases and serverless Supabase backend integration.</p>
+    <h3>Mobile Apps (Flutter)</h3>
+    <p>Shared iOS and Android codebase in Dart wired up to Supabase or a custom backend.</p>
   </div>
 
   <div class="service-card">
-    <h3>Automation & Data Integration</h3>
-    <p>Python automation scripts, headless data scrapers, custom API integrations, and robust automated CI/CD pipeline orchestration.</p>
+    <h3>Scripts & Automation</h3>
+    <p>Python scripts for scraping, data cleanup, format conversion, and connecting APIs together.</p>
   </div>
 </div>
 
 {% alert(note=true) %}
-Looking to collaborate on a software engineering project or discuss a technical challenge? Connect with me on [LinkedIn](https://linkedin.com/in/danychaker) or explore my repositories on [GitHub](https://github.com/SDragonex).
+Got an interesting project or just want to chat about anything I'm building? Reach out on [LinkedIn](https://linkedin.com/in/danychaker) or check out my [GitHub](https://github.com/SDragonex).
 {% end %}

@@ -1,6 +1,6 @@
 ---
-title: "Maturita: Studijní portál a znalostní báze"
-description: "Otevřený, průběžně aktualizovaný studijní portál a znalostní báze pro IT obor na SŠTE Brno s vlastním Python validačním pipeline a bleskovým vyhledávačem Pagefind."
+title: "Maturita: Otevřený studijní portál"
+description: "Otevřené a přehledné zápisky k maturitě pro všechny — zatím pokrývá hlavně češtinu, angličtinu a IT předměty a postupně roste."
 date: 2024-05-10
 weight: 20
 ---
@@ -17,64 +17,40 @@ weight: 20
     </a>
   </div>
   <div class="project-meta-specs">
-    <div>Typ: <strong>Statický Jamstack portál</strong></div>
-    <div>Stack: <strong>Zola, Pagefind, Python 3.12, SCSS</strong></div>
-    <div>Stav: <strong>Průběžně aktualizovaná báze</strong></div>
+    <div>Typ: <strong>Statický studijní web</strong></div>
+    <div>Stack: <strong>Zola, Pagefind, Python, SCSS</strong></div>
+    <div>Stav: <strong>Průběžně doplňováno</strong></div>
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — Živý snímek studijního portálu pro SŠTE Brno" role="button" tabindex="0" aria-label="Zvětšit náhled Maturita">
-  <img src="/images/projects/maturita.jpg" alt="Maturita — Živý snímek studijního portálu pro SŠTE Brno" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — náhled studijního portálu" role="button" tabindex="0" aria-label="Zvětšit náhled Maturita">
+  <img src="/images/projects/maturita.jpg" alt="Maturita — náhled studijního portálu" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 
-## K čemu projekt slouží a jaký problém řeší
+## Proč jsem to začal dávat dohromady
 
-Příprava na maturitní zkoušku v technických oborech trpí chronickým neduhem: **roztříštěností a zastaráváním materiálů**. Studenti jsou odkázáni na nesourodou směsici naskenovaných sešitů, starých školních prezentací z let 2012–2018, pochybných souborů na Ulož.to/Disku a chaotických Word dokumentů předávaných mezi ročníky. Tyto materiály často obsahují faktické chyby, zastaralé normy (např. předpotopní síťové topologie, zastaralé verze SQL) a neúplný kontext.
+Příprava na maturitu často znamená prohrabávat se naskenovanými sešity, starými prezentacemi a nahodilými dokumenty ze sdílených složek, kde polovina věcí nesedí nebo je dávno zastaralá.
 
-**Projekt Maturita** vznikl jako inženýrská odpověď na tento chaos. Jde o centralizovanou, otevřenou a verzovanou znalostní bázi, která pokrývá kompletní maturitní curriculum oboru 18-20-M/01 Informační technologie na SŠTE Brno, Olomoucká. 
-
-Nejedná se o jednorázový web pro jediný maturitní ročník — projekt je koncipován jako **živý, kontinuální otevřený repozitář**, který je průběžně aktualizován, revidován a doplňován o moderní technologické standardy (IPv6, moderní Docker, REST vs. GraphQL, novinky v C# a Pythonu).
-
-### Pro koho je portál určen
-* **Studenti IT oborů:** Získávají jediný ověřený zdroj pravdy s přesným členěním otázek, funkčními ukázkami kódu, síťovými topologiemi a modelovými scénáři.
-* **Budoucí ročníky:** Materiály nestárnou v šuplíku. Díky Git verzování může kdokoliv z komunity poslat Pull Request, opravit překlep nebo doplnit nové otázky.
-* **Zkoušející a vyučující:** Přehledná referenční osnova pro sjednocení požadavků na odborné znalosti absolventů.
+**Maturita** je otevřený studijní portál zdarma pro všechny studenty — bez ohledu na školu nebo obor. Zatím na ní najdeš hlavně materiály z **českého jazyka, angličtiny a IT předmětů** (vzniklo to původně kolem našich okruhů na SŠTE Brno), ale celý obsah je na GitHubu jako otevřený repozitář, takže se může postupně rozšiřovat o další předměty pro kohokoliv.
 
 ---
 
-## Architektura a technologický stack
+## Co na webu zatím je
 
-Portál je navržen na principech moderního Jamstacku s nulovými nároky na serverový runtime a maximální rychlostí doručení:
-
-| Vrstva | Zvolená technologie | Architektonické odůvodnění & Výhody |
+| Sekce | Rozsah | Co pokrývá |
 | :--- | :--- | :--- |
-| **Generátor webu** | [Zola](https://www.getzola.org/) (Rust) | Bleskurychlá kompilace celého webu (stovky stránek za < 1 s), nativní podpora SCSS, nulové závislosti na npm |
-| **Vyhledávací engine** | [Pagefind](https://pagefind.app/) (v1.5.2) | Klientský full-text postavený na WebAssembly; statické indexové chunky se stahují na vyžádání bez backendu |
-| **Validační orchestrátor** | Python 3.12 (`scripts/build.py`) | Vlastní testovací pipeline kontrolující integritu odkazů, formát Markdownu a správnost struktury před každým buildem |
-| **CI/CD Pipeline** | GitHub Actions | Automatická validace, build a nasazení na GitHub Pages při každém commitu |
-| **Typografie & UI** | Čisté SCSS bez frameworků | Vysoký kontrast, přehledné kódové bloky se syntax highlightem, responsivní tabulky optimalizované pro studium |
+| **Český jazyk a literatura** | 97 děl | Rozbory děl české i světové literatury pro ústní část |
+| **Počítačové sítě a programování** | 26 témat | OSI/ISO, TCP/IP, směrování, přepínání, OOP a datové struktury |
+| **Aplikační software** | 26 témat | Linux, Windows, virtualizace, Docker, databáze a SQL |
+| **Anglický jazyk** | 20 okruhů | Odborná slovní zásoba, každodenní témata a konverzace |
+| **Maturitní práce** | 7 okruhů | Postup od návrhu a dokumentace až po samotnou obhajobu |
 
 ---
 
-## Rozsah a struktura obsahu
+## Jak to celé běží
 
-Portál čítá celkem **169 detailně zpracovaných témat**, rozčleněných do logických sekcí:
+Celý web je úplně statický na GitHub Pages — žádná databáze ani backend, o který by se musel někdo starat:
 
-| Oblast | Rozsah | Obsahové zaměření |
-| :--- | :--- | :--- |
-| **Počítačové sítě a programování** | 26 témat | Model OSI/ISO, TCP/IP, směrování (OSPF, BGP), spínání (VLAN, STP), OOP paradigmata, datové struktury a algoritmy |
-| **Aplikační software** | 26 témat | Správa Linux/Windows serverů, virtualizace (KVM, Proxmox), Docker kontejnery, SQL databáze, transakční zpracování |
-| **Český jazyk a literatura** | 97 děl | Komplexní literárně-historické rozbory děl světové i české literatury dle oficiálního školního kánonu |
-| **Anglický jazyk** | 20 okruhů | Odborná IT terminologie, hardwarová a softwarová témata, modelové konverzační situace |
-| **Maturitní práce** | 7 oblastí | Metodika návrhu architektury, implementace, technická dokumentace a zásady úspěšné obhajoby |
-
----
-
-## Vlastní Build & Validation Pipeline (`scripts/build.py`)
-
-Klíčovým inženýrským prvkem projektu je vlastní validační orchestrátor v Pythonu. Před každým nasazením na produkci spouští automatizované testy kvality:
-
-1. **Kontrola integrity odkazů (Zero Broken Links):** Prochází všechny Markdown soubory a ověřuje, že žádný z tisíců interních křížových odkazů a kotev `#` nevede do prázdna.
-2. **Statická analýza Markdown frontmatter:** Ověřuje přítomnost povinných metadat (titulek, váha řazení, kategorie).
-3. **Generování Pagefind WASM indexu:** Po sestavení Zolou spustí Pagefind indexaci, která vygeneruje kompaktní statické vyhledávací indexy pro offline vyhledávání.
-4. **Auditing artefaktů:** Kontroluje integritu finálních HTML souborů a statických aktiv v produkčním adresáři.
+* **Zola + SCSS:** Z obyčejných Markdown souborů se celý portál vygeneruje za méně než vteřinu.
+* **Vyhledávání přes Pagefind:** Po sestavení se vygeneruje statický vyhledávací index přímo do prohlížeče, takže hledání po celém webu funguje okamžitě bez serveru.
+* **Kontrola před nasazením:** Krátký Python skript před každým nasazením projde odkazy a hlavičky souborů, aby na webu nezůstaly rozbité odkazy. Kdokoliv může přes Pull Request poslat opravu nebo přidat nové téma.

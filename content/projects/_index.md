@@ -6,6 +6,4 @@ page_template: "article.html"
 sort_by: "weight"
 ---
 
-A showcase of my key software engineering projects, mobile platforms, and open-source systems.
-I focus on clean architecture, high performance, zero bloat, and thoughtful user experience design.
-Select any project below to view full architectural documentation and specifications.
+A few projects I've built or continue to maintain — from a mobile fitness app to a study portal and browser tools. Pick any project below to see what it does and how it's put together.

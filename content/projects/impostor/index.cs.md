@@ -1,6 +1,6 @@
 ---
-title: "Impostor: Atmosférická dedukční párty hra"
-description: "Dedukční společenská Pass & Play webová hra s retro estetikou tajných spisů 90. let, interaktivní voskovou pečetí a 100% syntetizovaným Web Audio enginem."
+title: "Impostor: Párty hra na jeden telefon"
+description: "Společenská hádací hra rovnou v prohlížeči bez instalace a účtů — jeden hráč slovo nezná a musí zapadnout, ostatní hádají, kdo blafuje."
 date: 2024-03-05
 weight: 40
 ---
@@ -17,65 +17,37 @@ weight: 40
     </a>
   </div>
   <div class="project-meta-specs">
-    <div>Architektura: <strong>Pass & Play PWA Game</strong></div>
-    <div>Stack: <strong>JavaScript (ES6+), Web Audio API, Tailwind CSS, Service Worker</strong></div>
-    <div>Stav: <strong>Plně hratelné v produkci</strong></div>
+    <div>Typ: <strong>Pass &amp; Play párty hra (PWA)</strong></div>
+    <div>Stack: <strong>Vanilla JavaScript, Tailwind CSS, Service Worker</strong></div>
+    <div>Stav: <strong>Hratelné v prohlížeči</strong></div>
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — Retro estetika tajných spisů a voskové pečeti" role="button" tabindex="0" aria-label="Zvětšit náhled Impostor">
-  <img src="/images/projects/impostor.jpg" alt="Impostor — Retro estetika tajných spisů a voskové pečeti" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — náhled párty hry" role="button" tabindex="0" aria-label="Zvětšit náhled Impostor">
+  <img src="/images/projects/impostor.jpg" alt="Impostor — náhled párty hry" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 
-## K čemu projekt slouží a jaký problém řeší
+## Proč jsem ji udělal
 
-Moderní společenské dedukční hry (např. *Městečko Palermo*, *Secret Hitler*, *Spyfall* nebo *Among Us*) patří k nejlepším formám sociální zábavy. V reálném životě na oslavách, v hospodě nebo na horské chatě však narážejí na **akutní technologické překážky:**
+Když sedíte s partou v hospodě, na chatě nebo ve vlaku a chcete si zahrát nějakou hádací hru, většina mobilních her to okamžitě zazdí tím, že si každý musí stáhnout aplikaci, založit účet a opisovat kód místnosti. Navíc pak všichni jen koukají do svého telefonu místo toho, aby se bavili mezi sebou.
 
-1. **Bariéra vstupu (App Store tření):** Přimět 6 až 10 lidí, aby si každý stáhl 150MB aplikaci z Google Play / App Store, řešil zapomenutá hesla k účtům, pároval se přes QR kódy a zadával PIN místnosti, spolehlivě zabije zábavu dřív, než začne.
-2. **Závislost na internetu a baterii:** V horských srubech, letadlech nebo v podzemních podnicích často není mobilní signál ani stabilní Wi-Fi.
-3. **Ztráta očního kontaktu:** Místo aby se hráči dívali jeden druhému do očí, sledovali mikrovýrazy, nervózní gesta a neverbální signály, civí každý do svého vlastního telefonu.
+**Impostor** funguje na **jediném telefonu** přímo v prohlížeči:
 
-**Impostor** tento problém eliminuje principem **Pass & Play na jediném zařízení**:
-
-* **Jeden telefon stačí:** Stačí otevřít webový odkaz v prohlížeči libovolného zařízení. Žádná instalace, žádná registrace.
-* **Taktilní rituál tajného spisu:** Telefon koluje v kruhu. Každý hráč se dotkne obrazovky, prolomí voskovou pečeť, tajně si přečte svou roli v obálce a předá zařízení dál.
-* **Návrat k lidské psychologii:** Jakmile všichni znají svou roli, telefon se odloží na stůl a začíná čistá sociální dedukce, blafování a psychologický souboj.
+1. Otevřeš odkaz, naklikáš počet hráčů a spustíš kolo.
+2. Telefon pošleš v kruhu — každý si tajně odklikne své slovo a pošle mobil dál.
+3. Pak telefon odložíte doprostřed stolu a mluvíte. Hádá se čistě podle nápověd, reakcí a blafování.
 
 ---
 
-## Architektura a technologický stack
+## Co je ve hře za režimy a vychytávky
 
-Hra byla vyvinuta bez objemných herních enginů typu Unity či Phaser — celá logika i audiovizuální prožitek běží přímo na nativních webových standardech:
-
-| Vrstva | Zvolená technologie | Architektonické odůvodnění & Výhody |
-| :--- | :--- | :--- |
-| **Herní jádro & FSM** | Vanilla JavaScript (`js/app.js`) | Deterministický stavový automat řídící životní cyklus hry bez rizika nesourodého stavu paměti |
-| **Zvukový syntetizér** | [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) (`js/audio.js`) | 100% procedurální syntéza zvuku přímo v prohlížeči; nulový přenos dat (0 KB stažených zvukových souborů) a nulová latence při dotyku |
-| **Vizuál & Taktilní UI** | Tailwind CSS + CSS Proměnné | Estetika manilových složek vyšetřovacích spisů, razítková typografie, textury papíru a temný režim *Midnight Archival* |
-| **Slovníková databáze** | Strukturované pole (`js/data.js`) | 917+ ověřených hesel, 16 tématických okruhů a 83 párových Undercover dvojic s vybalancovanou sémantickou vzdáleností |
-| **Offline subsystém** | Service Worker (`sw.js`) | Plná PWA podpora umožňující hrát hru kdekoli v offline režimu |
+* **Klasický Impostor:** Jeden nebo víc hráčů slovo nezná a musí z nápověd ostatních odhadnout, o čem se zrovna mluví, aniž by se prozradili.
+* **Režim Undercover:** Impostor nemá prázdné slovo, ale dostane hodně podobné téma (třeba *Káva vs. Čaj* nebo *Minecraft vs. Roblox*). Ze začátku tak sám neví, že nehraje za tým, dokud se v debatě neukáže rozpor.
+* **Poslední šance:** Když skupina někoho odhlasuje jako Impostora, má ještě jednu možnost zvrátit hru tím, že uhodne původní tajné slovo.
+* **Vlastní balíčky, jména a modifikátory:** Můžete si uložit jména party, přidat vlastní interní slovíčka, zapnout speciální omezení pro kolo (třeba nápovědy jen na jedno slovo) a počítat si skóre přes celý večer.
 
 ---
 
-## Unikátní prvek: Procedurální Web Audio Engine (`js/audio.js`)
+## Technicky jednoduše
 
-Běžné webové hry stahují desítky megabajtů zvukových souborů MP3 nebo WAV. Tento přístup trpí latencí (zvuk se často přehraje se zpožděním 100–300 ms po dotyku) a selhává v offline režimu.
-
-Impostor generuje veškeré zvuky **matematicky v reálném čase** pomocí vestavěného `AudioContext`:
-
-* **Křupnutí voskové pečeti:** Nízkofrekvenční šumový impulz modulovaný rezonančním pásmovým filtrem (Bandpass) simulující fyzické prasknutí vosku pod tlakem pečeti.
-* **Šustění manilového papíru:** Generátor bílého šumu s exponenciálním útlumem a dynamickou změnou amplitudy simulující tření tvrdého papíru obálky.
-* **Dopad úředního razítka:** Nízkofrekvenční basový transient s rychlým decayem simulující úder dřevěného razítka do stolu.
-* **Tikot stopek a gong:** Sinusové oscilátory s velmi rychlým náběhem (attack) a přesně kalibrovaným harmonickým dozvukem (decay).
-* **Výsledek:** Okamžitá reakce na dotek prstu (< 5 ms) s nulovou spotřebou mobilních dat.
-
----
-
-## Herní módy a psychologické mechaniky
-
-1. **Klasický Impostor:** Jeden či více agentů nezná tajné heslo. Ostatní hráči dávají jemné nápovědy. Vetřelec musí předstírat znalost tématu a splynout s davem, nebo z indicií heslo bleskově odvodit.
-2. **Režim Undercover (Sémantická disonance):** Vetřelec neobdrží prázdné pole, ale příbuzné slovo ze stejného taxonomického okruhu (např. *Káva vs. Čaj*, *Minecraft vs. Roblox*, *Batman vs. Superman*). Vetřelec zpočátku netuší, že má jinou roli, a teprve v průběhu diskuse dochází k dramatickému zjištění, že jeho nápovědy ostatním „nesedí“.
-3. **Výslechový protokol & Poslední šance:** Hlasováním odhalený hráč čelí přímé výslechové sekvenci a dostává finální šanci — pokud správně uhodne původní tajné slovo vyšetřovatelů, okamžitě obrací hru a vítězí.
-4. **Správa týmu (Squad Manager):** Trvalé lokální ukládání jmen vyšetřovacího týmu pro opakované hraní + generátor stylových krycích jmen.
-5. **Chaos karty & Párty modifikátory:** Volitelná omezení nápověd pro každé kolo (např. *pouze jednoslovné nápovědy*, *rýmování*, *nápověda formou otázky*).
-6. **Editor vlastních balíčků & Celo-večerní Scoreboard:** Možnost tvořit interní vtipné slovníky přímo v aplikaci a sledovat průběžné skóre mezi Agenty a Impostory.
+Hra je napsaná v čistém JavaScriptu s Tailwindem, bez herních enginů. Po prvním otevření nebo uložení na plochu funguje i offline (třeba na chatě bez signálu) a jednoduché zvukové efekty si prohlížeč generuje sám přes Web Audio API, takže se nemusí stahovat žádné MP3 soubory.

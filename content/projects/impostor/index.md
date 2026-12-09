@@ -1,6 +1,6 @@
 ---
-title: "Impostor: Deduction Party Game"
-description: "A Pass & Play social deduction web game with a 1990s tactile dossier aesthetic, wax seal mechanics, and a 100% procedurally synthesized Web Audio engine."
+title: "Impostor: Single-Phone Party Game"
+description: "A browser pass-and-play social game with no downloads or accounts — one player doesn't know the secret word and has to bluff while everyone else tries to spot them."
 date: 2024-03-05
 weight: 40
 ---
@@ -17,65 +17,37 @@ weight: 40
     </a>
   </div>
   <div class="project-meta-specs">
-    <div>Architecture: <strong>Pass & Play PWA Game</strong></div>
-    <div>Stack: <strong>JavaScript (ES6+), Web Audio API, Tailwind CSS, Service Worker</strong></div>
-    <div>Status: <strong>Production Ready</strong></div>
+    <div>Architecture: <strong>Pass &amp; Play Party Game (PWA)</strong></div>
+    <div>Stack: <strong>Vanilla JavaScript, Tailwind CSS, Service Worker</strong></div>
+    <div>Status: <strong>Playable in Browser</strong></div>
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — Tactile 90s dossier & wax seal party game" role="button" tabindex="0" aria-label="Zoom Impostor preview">
-  <img src="/images/projects/impostor.jpg" alt="Impostor — Tactile 90s dossier & wax seal party game" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<figure class="project-doc-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — party game preview" role="button" tabindex="0" aria-label="Zoom Impostor preview">
+  <img src="/images/projects/impostor.jpg" alt="Impostor — party game preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 
-## Purpose & Problem Statement
+## Why I Made It
 
-Social deduction games (such as *Mafia*, *Secret Hitler*, *Spyfall*, and *Among Us*) are renowned for sparking lively social dynamics. However, in real-world party scenarios, pubs, or off-grid cabin retreats, they regularly stumble upon **three frustrating bottlenecks:**
+When you're out with friends at a pub, cabin, or on a trip, most multiplayer party games kill the mood before round one even starts — everyone has to download a big app, sign up, and join room codes, and then everyone stares at their own phone instead of each other.
 
-1. **App Store Friction & Onboarding Fatigue:** Forcing 6 to 10 players to each download a 150MB native app, recover forgotten passwords, and connect to a room code kills party momentum before the first round even begins.
-2. **Network Dependency:** Basement bars, transit flights, and remote wilderness cabins often lack cellular data or dependable Wi-Fi connections.
-3. **Screen Isolation vs. Human Connection:** Instead of looking each other in the eye to analyze micro-expressions, speech hesitation, and body language, everyone is locked into their personal screens.
+**Impostor** runs on **one shared phone** right in the browser:
 
-**Impostor** sidesteps these problems using an elegant **single-device Pass & Play** architecture:
-
-* **Single Shared Device:** A single browser window on any smartphone is all that's required. Zero downloads, zero accounts.
-* **Tactile Classified Dossier Ritual:** The phone circulates in a circle. Each player taps to break an interactive wax seal, secretly inspects their secret dossier, and passes the handset to the next player.
-* **Psychological Focus:** Once everyone has seen their role, the phone is set down in the center of the table. The game transitions entirely into verbal sparring, bluffing, and interpersonal deduction.
+1. Open the link, pick the player count, and start.
+2. Pass the phone around — each player secretly checks their card and passes it on.
+3. Put the phone down in the middle of the table and talk. The whole game happens face-to-face through clues and bluffing.
 
 ---
 
-## Architecture & Technology Stack
+## Modes & Features
 
-The application is engineered without bulky third-party game engines (no Unity or Phaser overhead), relying exclusively on native web standards:
-
-| Layer | Chosen Technology | Architectural Rationale & Trade-offs |
-| :--- | :--- | :--- |
-| **Core State Engine** | Vanilla JavaScript (`js/app.js`) | Deterministic finite state machine (FSM) enforcing transitions without memory leaks or race conditions |
-| **Audio Synthesizer** | [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) (`js/audio.js`) | 100% procedural sound synthesis in real time; zero downloaded audio files (0 KB network transfer) and zero touch latency |
-| **Visual Styling** | Tailwind CSS + Custom Tokens | Manila folder paper textures, typewriter typography, classified dossier stamps, and *Midnight Archival* dark mode |
-| **Keyword Lexicon** | Normalized Data Array (`js/data.js`) | 917+ curated terms, 16 party categories, and 83 paired Undercover keyword tuples with tuned semantic proximity |
-| **Offline Runtime** | Service Worker (`sw.js`) | Full PWA offline caching ensuring uninterrupted gameplay in off-grid settings |
+* **Classic Impostor:** One or more players don't know the secret word and have to figure out what everyone else is talking about without giving themselves away.
+* **Undercover Mode:** Instead of a blank card, the infiltrator gets a closely related word (*Coffee vs. Tea*, *Minecraft vs. Roblox*). At first they don't even realize they're on the wrong side until clues start clashing.
+* **Final Guess:** When a player gets voted out, they get one last shot to flip the win by guessing the real secret word.
+* **Custom Decks & Modifiers:** Save recurring player names, build your own inside-joke word packs, enable round rules (like one-word clues or questions only), and keep score across the night.
 
 ---
 
-## Technical Innovation: Procedural Web Audio Engine (`js/audio.js`)
+## Simple Under the Hood
 
-Typical web games download dozens of megabytes of MP3/WAV audio assets. This traditional approach introduces audio latency (often 100–300 ms delays on mobile devices) and fails under poor network conditions.
-
-Impostor generates all acoustic feedback **mathematically in real time** via the browser's native `AudioContext`:
-
-* **Wax Seal Crack:** Low-frequency noise bursts modulated through a resonant bandpass filter, simulating physical wax snapping under mechanical shear.
-* **Manila Envelope Rustle:** White noise generators shaped by an exponential decay envelope mimicking heavy cardstock friction.
-* **Stamp Impact Thud:** Low-frequency bass transient simulating a physical wooden bureaucratic ink stamp hitting a wooden desk.
-* **Stopwatch Ticks & Chimes:** High-precision sine wave oscillators with sub-millisecond attack times and calibrated harmonic decays.
-* **Zero Latency:** Instantaneous acoustic feedback (< 5 ms) triggered directly on touch events with zero data consumption.
-
----
-
-## Game Modes & Psychological Dynamics
-
-1. **Classic Impostor:** One or more infiltrators know nothing about the classified keyword. Loyal agents drop subtle clues. The Impostor must bluff conviction while deducing the context from peer statements.
-2. **Undercover Mode (Semantic Dissonance):** The infiltrator is given a related keyword from the same taxonomic cluster (*Coffee vs. Tea*, *Minecraft vs. Roblox*, *Batman vs. Superman*). The infiltrator initially believes they are an ordinary agent until subtle contradictions emerge during table discussions.
-3. **Interrogation Arena & Final Stand:** When voted out, an accused agent gets one last chance: if they accurately guess the agents' original keyword, they reverse the verdict and claim victory.
-4. **Squad Manager:** Persistent device storage for recurring player names with an automated callsign generator.
-5. **Chaos Cards (Party Modifiers):** Optional round constraints (e.g. single-word clues only, rhyming constraints, question-only interrogations).
-6. **Custom Deck Builder & Evening Scoreboard:** In-app creation and storage of custom secret word packs with cumulative team vs. impostor scoring.
+Built with plain JavaScript and Tailwind CSS — no game engines or backend needed. Once loaded or added to a home screen, a Service Worker lets it run offline too, and basic sound cues are generated directly by the browser so there are no extra audio files to download.
