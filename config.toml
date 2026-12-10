@@ -42,7 +42,7 @@ links = [
   { url = "@/about/_index.md", name = "About" },
   {name="More", menu=[
     { url = "@/projects/_index.md", name = "Projects" },
-    { url = "@/backlog/_index.md", name = "Backlog" },
+    { url = "@/interests/_index.md", name = "Interests" },
     { url = "@/interesting/_index.md", name = "Interesting" },
   ]},
   { url = "https://github.com/SDragonex", name = "GitHub" },

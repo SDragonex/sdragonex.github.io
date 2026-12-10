@@ -490,8 +490,8 @@ function getSearchSectionMeta(sectionKey, lang, sectionTitle, isChild = false) {
         section: 'projects',
         sectionLabel: isChild ? (cs ? 'Projekt' : 'Project') : (cs ? 'Projekty' : 'Projects'),
       };
-    case 'backlog':
-      return { section: 'backlog', sectionLabel: cs ? 'Zásobník' : 'Backlog' };
+    case 'interests':
+      return { section: 'interests', sectionLabel: cs ? 'Co mě baví' : 'Interests' };
     case 'interesting':
       return { section: 'interesting', sectionLabel: cs ? 'Zajímavosti' : 'Interesting' };
     case 'about':

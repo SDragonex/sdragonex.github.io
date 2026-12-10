@@ -80,7 +80,7 @@
 			const clean = url.replace(/^\/cs/, "").replace(/\/$/, "");
 			return clean === "/projects" ? (isCs ? "Projekty" : "Projects") : (isCs ? "Projekt" : "Project");
 		}
-		if (url.includes("/backlog/")) return isCs ? "Zásobník" : "Backlog";
+		if (url.includes("/interests/")) return isCs ? "Co mě baví" : "Interests";
 		if (url.includes("/interesting/")) return isCs ? "Zajímavosti" : "Interesting";
 		if (url.includes("/about/")) return isCs ? "O mně" : "About";
 		return isCs ? "Úvod" : "Home";
