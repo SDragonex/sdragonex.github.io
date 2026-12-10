@@ -2,7 +2,7 @@
 title = "Architektura vnitřního klidu: O soběstačnosti, naději a víře v sebe samého"
 authors = ["Dany Chaker"]
 date = 2026-03-25
-draft = true
+draft = false
 insert_anchor_links = "heading"
 description = "Pár poznámek o tom, proč mě unavuje neustálý hluk feedů, co mi dává práce rukama oproti obrazovce a proč mi dává smysl obyčejná, tvrdohlavá naděje."
 +++

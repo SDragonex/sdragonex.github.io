@@ -17,14 +17,26 @@ app.use(express.static(PUBLIC_DIR, {
 }));
 
 app.use((req, res) => {
-  const notFoundPath = path.join(PUBLIC_DIR, '404.html');
-  if (fs.existsSync(notFoundPath)) {
-    res.status(404).sendFile(notFoundPath);
+  const isCs = req.path === '/cs' || req.path.startsWith('/cs/');
+  const csNotFound = path.join(PUBLIC_DIR, 'cs', '404.html');
+  const enNotFound = path.join(PUBLIC_DIR, '404.html');
+  const target = isCs && fs.existsSync(csNotFound) ? csNotFound : enNotFound;
+  if (fs.existsSync(target)) {
+    res.status(404).sendFile(target);
   } else {
     res.status(404).send('Not Found');
   }
 });
 
-app.listen(PORT, HOST, () => {
+const server = app.listen(PORT, HOST, () => {
   console.log(`Server listening on http://${HOST}:${PORT}`);
 });
+
+function shutdown() {
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 1500).unref();
+}
+
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
+

@@ -11,6 +11,7 @@
     "lint": "node --check scripts/build.mjs && node --check server.js"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "@iarna/toml": "^2.2.5",
     "@resvg/resvg-js": "^2.6.2",
     "express": "^5.3.0",

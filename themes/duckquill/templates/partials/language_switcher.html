@@ -6,6 +6,16 @@
 			<i class="icon"></i>
 		</summary>
 		<ul>
+			{%- if lang != config.default_language -%}
+				{%- set default_language_strings = load_data(path="i18n/" ~ config.default_language ~ ".toml", required=false) -%}
+				{%- if not default_language_strings -%}
+					{%- set default_language_strings = load_data(path="themes/duckquill/i18n/" ~ config.default_language ~ ".toml", required=false) -%}
+				{%- endif -%}
+				{%- set default_language_name = macros_translate::translate(key="language_name", default=config.default_language, language_strings=default_language_strings) -%}
+				<li>
+					<a lang="{{ config.default_language }}" onclick="try{localStorage.setItem('preferred_lang','{{ config.default_language }}');}catch(e){}" href="{{ config.base_url | trim_end_matches(pat='/') }}{{ current_path | default(value='/') | trim_start_matches(pat='/' ~ lang) | safe }}">{{ default_language_name }}</a>
+				</li>
+			{%- endif -%}
 			{%- for lcode, ldetails in config.languages -%}
 				{#- Skip the current language to avoid linking to the current page -#}
 				{%- if lang == lcode -%}

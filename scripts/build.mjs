@@ -22,6 +22,34 @@ function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
+function emptyDirContents(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const entryPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      emptyDirContents(entryPath);
+      try {
+        fs.rmdirSync(entryPath);
+      } catch {
+        // Ignore if directory couldn't be removed on overlayfs; contents are already empty
+      }
+    } else {
+      fs.rmSync(entryPath, { force: true, maxRetries: 5, retryDelay: 30 });
+    }
+  }
+}
+
+function cleanDir(dir) {
+  if (fs.existsSync(dir)) {
+    try {
+      fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 });
+    } catch {
+      emptyDirContents(dir);
+    }
+  }
+  ensureDir(dir);
+}
+
 function copyDirRecursive(src, dest) {
   if (!fs.existsSync(src)) return;
   ensureDir(dest);
@@ -664,7 +692,7 @@ function buildJsonLd({
       { '@type': 'EducationalOccupationalCredential', name: 'Python Essentials 1 (Basics)', credentialCategory: 'Certification' },
     ],
     sameAs: [
-      'https://github.com/sdragonex',
+      'https://github.com/SDragonex',
       'https://linkedin.com/in/danychaker',
       'https://x.com/sdragonex',
       'https://instagram.com/chaker.dany',
@@ -757,7 +785,8 @@ function buildJsonLd({
     });
   }
 
-  if (!isHome && currentPath !== '/404.html') {
+  const is404 = currentPath === '/404.html' || currentPath === '/cs/404.html';
+  if (!isHome && !is404) {
     const homeLabel = lang === 'cs' ? 'Domů' : 'Home';
     const homeUrl = lang === 'en' ? `${siteBaseUrl}/` : `${siteBaseUrl}/${lang}/`;
     const items = [{ '@type': 'ListItem', position: 1, name: homeLabel, item: homeUrl }];
@@ -881,6 +910,7 @@ function buildPageHtml({
     }
   </style>`;
 
+  const is404 = currentPath === '/404.html' || currentPath === '/cs/404.html';
   return `<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="${escapeHtml(lang)}" ${themeAttr}>
 <head>
@@ -888,7 +918,7 @@ function buildPageHtml({
   <meta name="description" content="${escapeHtml(siteDesc)}" />
   <meta name="author" content="${escapeHtml(config.author || 'Dany Chaker')}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="${currentPath === '/404.html' ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}" />
+  <meta name="robots" content="${is404 ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}" />
   <meta name="google-site-verification" content="Z3MCNlM8JOHpfQW6532coh0Uhu5f9SuElZEMO5NQuwc" />
   <meta name="theme-color" content="${escapeHtml(accent)}" />
   <meta name="theme-color" content="${escapeHtml(accentDark)}" media="(prefers-color-scheme:dark)" />
@@ -936,7 +966,7 @@ function buildPageHtml({
   <meta name="twitter:image" content="${escapeHtml(cardImageUrl)}" />
   ${jsonLdHtml}
 </head>
-<body>
+<body id="top">
   ${navHtml}
   <main id="main-content">
     ${mainHtml}
@@ -1057,6 +1087,27 @@ function renderArticleListItems(items, lang, strings, config) {
   </div>`;
 }
 
+function renderTocHtml(headings, listTag = 'ul') {
+  if (!Array.isArray(headings) || headings.length === 0) return '';
+  const minLevel = Math.min(...headings.map((h) => h.level));
+  const groups = [];
+  for (const h of headings) {
+    if (h.level <= minLevel || groups.length === 0) {
+      groups.push({ item: h, children: [] });
+    } else {
+      groups[groups.length - 1].children.push(h);
+    }
+  }
+  return `<${listTag}>
+    ${groups.map((g) => `<li>
+      <a href="${escapeHtml(g.item.permalink)}">${escapeHtml(g.item.title)}</a>
+      ${g.children.length > 0 ? `<${listTag}>
+        ${g.children.map((c) => `<li><a href="${escapeHtml(c.permalink)}">${escapeHtml(c.title)}</a></li>`).join('\n        ')}
+      </${listTag}>` : ''}
+    </li>`).join('\n    ')}
+  </${listTag}>`;
+}
+
 function renderArticlePage(page, lang, strings, config, prevPage, nextPage) {
   const sep = config.extra?.separator || '•';
   const dateHtml = page.meta.date ? `
@@ -1082,6 +1133,20 @@ function renderArticlePage(page, lang, strings, config, prevPage, nextPage) {
       ${readTime}
     </small></p>` : '';
 
+  const tocTitle = escapeHtml(translate('table_of_contents', lang, strings, { def: 'Table of Contents' }));
+  const tocListTag = page.meta.extra?.toc_ordered ? 'ol' : 'ul';
+  const showToc = Array.isArray(page.headings) && page.headings.length > 0 && page.meta.toc !== false && page.meta.extra?.toc !== false;
+  const tocButtonHtml = showToc ? `
+    <details id="toc" class="closable">
+      <summary title="${tocTitle}"><i class="icon"></i></summary>
+      <div>
+        <strong class="title">${tocTitle}</strong>
+        <div>
+          ${renderTocHtml(page.headings, tocListTag)}
+        </div>
+      </div>
+    </details>` : '';
+
   const postNav = (prevPage || nextPage) ? `
     <hr />
     <nav id="post-nav">
@@ -1096,11 +1161,42 @@ function renderArticlePage(page, lang, strings, config, prevPage, nextPage) {
       ${metaLine}
     </div>
     <div id="buttons-container">
+      ${tocButtonHtml}
       <a id="go-to-top" href="#top" title="${escapeHtml(translate('go_to_top', lang, strings, { def: 'Go to Top' }))}"><i class="icon"></i></a>
     </div>
     ${page.html}
   </article>
   ${postNav}`;
+}
+
+function renderPaginatorHtml({ sectionUrl, pageIdx, totalPagers, lang, strings }) {
+  if (totalPagers <= 1) return '';
+  const getPagerUrl = (num) => (num === 1 ? sectionUrl : `${sectionUrl}page/${num}/`);
+  const firstLabel = escapeHtml(translate('first', lang, strings, { def: 'First' }));
+  const prevLabel = escapeHtml(translate('previous', lang, strings, { def: 'Previous' }));
+  const nextLabel = escapeHtml(translate('next', lang, strings, { def: 'Next' }));
+  const lastLabel = escapeHtml(translate('last', lang, strings, { def: 'Last' }));
+
+  const firstEl = pageIdx > 1
+    ? `<a id="paginator-first" href="${escapeHtml(getPagerUrl(1))}" title="${firstLabel}"><i class="icon"></i></a>`
+    : `<span id="paginator-first" title="${firstLabel}"><i class="icon"></i></span>`;
+  const prevEl = pageIdx > 1
+    ? `<a id="paginator-previous" href="${escapeHtml(getPagerUrl(pageIdx - 1))}" title="${prevLabel}"><i class="icon"></i></a>`
+    : `<span id="paginator-previous" title="${prevLabel}"><i class="icon"></i></span>`;
+  const nextEl = pageIdx < totalPagers
+    ? `<a id="paginator-next" href="${escapeHtml(getPagerUrl(pageIdx + 1))}" title="${nextLabel}"><i class="icon"></i></a>`
+    : `<span id="paginator-next" title="${nextLabel}"><i class="icon"></i></span>`;
+  const lastEl = pageIdx < totalPagers
+    ? `<a id="paginator-last" href="${escapeHtml(getPagerUrl(totalPagers))}" title="${lastLabel}"><i class="icon"></i></a>`
+    : `<span id="paginator-last" title="${lastLabel}"><i class="icon"></i></span>`;
+
+  return `<nav id="paginator">
+    ${firstEl}
+    ${prevEl}
+    <span id="paginator-counter">${pageIdx}/${totalPagers}</span>
+    ${nextEl}
+    ${lastEl}
+  </nav>`;
 }
 
 function writeHtmlFile(urlPath, html) {
@@ -1113,7 +1209,11 @@ function writeHtmlFile(urlPath, html) {
 function generateFeeds(lang, articles, config) {
   const baseUrl = (config.base_url || 'https://sdragonex.github.io/').replace(/\/$/, '');
   const title = (lang === config.default_language ? config.title : config.languages?.[lang]?.title) || config.title;
-  const updated = articles[0]?.dateObj ? articles[0].dateObj.toISOString() : new Date().toISOString();
+  const latestMs = articles.reduce((max, a) => {
+    const t = new Date(a.meta.updated || a.meta.date || 0).getTime();
+    return Number.isNaN(t) ? max : Math.max(max, t);
+  }, 0);
+  const updated = latestMs > 0 ? new Date(latestMs).toISOString() : new Date().toISOString();
 
   const atom = `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${escapeHtml(lang)}">
@@ -1126,7 +1226,8 @@ function generateFeeds(lang, articles, config) {
     <title>${escapeHtml(a.meta.title)}</title>
     <link rel="alternate" href="${baseUrl}${escapeHtml(a.urlPath)}"/>
     <id>${baseUrl}${escapeHtml(a.urlPath)}</id>
-    <updated>${toIsoDate(a.meta.date)}</updated>
+    <published>${toIsoDate(a.meta.date)}</published>
+    <updated>${toIsoDate(a.meta.updated || a.meta.date)}</updated>
     <summary>${escapeHtml(a.meta.description || '')}</summary>
   </entry>`).join('\n  ')}
 </feed>`;
@@ -1140,6 +1241,7 @@ function generateFeeds(lang, articles, config) {
     ${articles.map((a) => `<item>
       <title>${escapeHtml(a.meta.title)}</title>
       <link>${baseUrl}${escapeHtml(a.urlPath)}</link>
+      <guid isPermaLink="true">${baseUrl}${escapeHtml(a.urlPath)}</guid>
       <description>${escapeHtml(a.meta.description || '')}</description>
       <pubDate>${a.dateObj ? a.dateObj.toUTCString() : ''}</pubDate>
     </item>`).join('\n    ')}
@@ -1153,10 +1255,7 @@ function generateFeeds(lang, articles, config) {
 }
 
 function build() {
-  if (fs.existsSync(PUBLIC_DIR)) {
-    fs.rmSync(PUBLIC_DIR, { recursive: true, force: true });
-  }
-  ensureDir(PUBLIC_DIR);
+  cleanDir(PUBLIC_DIR);
 
   const config = loadTomlSafe(path.join(ROOT, 'config.toml'));
   const defaultLang = config.default_language || 'en';
@@ -1184,8 +1283,11 @@ function build() {
     }
   }
 
-  // 3. Parse content
-  const { sections, pages } = collectContent(config);
+  // 3. Parse content (exclude drafts in production builds unless BUILD_DRAFTS=true)
+  const { sections, pages: allParsedPages } = collectContent(config);
+  const pages = process.env.BUILD_DRAFTS === 'true'
+    ? allParsedPages
+    : allParsedPages.filter((p) => !p.meta.draft);
 
   // 4. Render sections and pages per language
   for (const lang of langs) {
@@ -1202,7 +1304,10 @@ function build() {
         childPages.sort((a, b) => (b.dateObj?.getTime() || 0) - (a.dateObj?.getTime() || 0));
       }
 
-      let mainHtml = '';
+      const translations = langs
+        .filter((l) => sections.has(`${l}:${section.relDir}`))
+        .map((l) => ({ lang: l, path: sections.get(`${l}:${section.relDir}`).urlPath }));
+
       if (section.relDir === '') {
         const latestPosts = langPages
           .filter((p) => p.sectionKey === 'blog')
@@ -1217,43 +1322,98 @@ function build() {
             <a class="home-latest-all" href="${escapeHtml(blogHref)}">${escapeHtml(allLinkLabel)}</a>
           </div>
           ${renderArticleListItems(latestPosts, lang, strings, config)}` : '';
-        mainHtml = `${section.html}\n${latestBlock}`;
+        const mainHtml = `${section.html}\n${latestBlock}`;
+        const html = buildPageHtml({
+          config,
+          lang,
+          strings,
+          allI18n,
+          currentPath: section.urlPath,
+          title: section.meta.title,
+          description: section.meta.description,
+          mainHtml,
+          translations,
+          sectionKey: section.relDir,
+          sectionTitle: section.meta.title,
+          wordCount: section.wordCount,
+        });
+        writeHtmlFile(section.urlPath, html);
       } else if (section.meta.template === 'article_list.html') {
         const countText = translate('posts', lang, strings, {
           number: childPages.length,
           def: '$NUMBER posts in total',
         });
-        mainHtml = `
-          <h1>${escapeHtml(section.meta.title || '')}</h1>
-          ${section.html}
-          <p><small>${escapeHtml(countText)}</small></p>
-          ${renderArticleListItems(childPages, lang, strings, config)}`;
+        const perPage = Number(section.meta.paginate_by) > 0 ? Math.floor(Number(section.meta.paginate_by)) : 0;
+        const totalPagers = perPage > 0 ? Math.max(1, Math.ceil(childPages.length / perPage)) : 1;
+
+        for (let pageIdx = 1; pageIdx <= totalPagers; pageIdx++) {
+          const pageItems = perPage > 0
+            ? childPages.slice((pageIdx - 1) * perPage, pageIdx * perPage)
+            : childPages;
+          const pagerUrl = pageIdx === 1 ? section.urlPath : `${section.urlPath}page/${pageIdx}/`;
+          const paginatorHtml = renderPaginatorHtml({
+            sectionUrl: section.urlPath,
+            pageIdx,
+            totalPagers,
+            lang,
+            strings,
+          });
+          const mainHtml = `
+            <h1>${escapeHtml(section.meta.title || '')}</h1>
+            ${pageIdx === 1 ? section.html : ''}
+            <p><small>${escapeHtml(countText)}</small></p>
+            ${renderArticleListItems(pageItems, lang, strings, config)}
+            ${paginatorHtml}`;
+
+          const pagerTranslations = langs
+            .filter((l) => sections.has(`${l}:${section.relDir}`))
+            .map((l) => {
+              const otherSection = sections.get(`${l}:${section.relDir}`);
+              const otherCount = pages.filter((p) => p.lang === l && p.sectionKey === section.relDir).length;
+              const otherPerPage = Number(otherSection.meta.paginate_by) > 0 ? Math.floor(Number(otherSection.meta.paginate_by)) : 0;
+              const otherTotal = otherPerPage > 0 ? Math.max(1, Math.ceil(otherCount / otherPerPage)) : 1;
+              const targetPath = pageIdx > 1 && pageIdx <= otherTotal
+                ? `${otherSection.urlPath}page/${pageIdx}/`
+                : otherSection.urlPath;
+              return { lang: l, path: targetPath };
+            });
+
+          const html = buildPageHtml({
+            config,
+            lang,
+            strings,
+            allI18n,
+            currentPath: pagerUrl,
+            title: section.meta.title,
+            description: section.meta.description,
+            mainHtml,
+            translations: pagerTranslations,
+            sectionKey: section.relDir,
+            sectionTitle: section.meta.title,
+            wordCount: section.wordCount,
+          });
+          writeHtmlFile(pagerUrl, html);
+        }
       } else {
-        mainHtml = `
+        const mainHtml = `
           <h1>${escapeHtml(section.meta.title || '')}</h1>
           ${section.html}`;
+        const html = buildPageHtml({
+          config,
+          lang,
+          strings,
+          allI18n,
+          currentPath: section.urlPath,
+          title: section.meta.title,
+          description: section.meta.description,
+          mainHtml,
+          translations,
+          sectionKey: section.relDir,
+          sectionTitle: section.meta.title,
+          wordCount: section.wordCount,
+        });
+        writeHtmlFile(section.urlPath, html);
       }
-
-      const translations = langs
-        .filter((l) => sections.has(`${l}:${section.relDir}`))
-        .map((l) => ({ lang: l, path: sections.get(`${l}:${section.relDir}`).urlPath }));
-
-      const html = buildPageHtml({
-        config,
-        lang,
-        strings,
-        allI18n,
-        currentPath: section.urlPath,
-        title: section.meta.title,
-        description: section.meta.description,
-        mainHtml,
-        translations,
-        sectionKey: section.relDir,
-        sectionTitle: section.meta.title,
-        wordCount: section.wordCount,
-      });
-
-      writeHtmlFile(section.urlPath, html);
 
       const secMeta = getSearchSectionMeta(section.relDir, lang, section.meta.title, false);
       searchDocs.push({
@@ -1322,11 +1482,11 @@ function build() {
       }
     }
 
-    // Feeds
-    const blogPosts = langPages
-      .filter((p) => p.sectionKey === 'blog')
+    // Feeds (published blog posts + dated project write-ups)
+    const feedItems = langPages
+      .filter((p) => (p.sectionKey === 'blog' || p.sectionKey === 'projects') && p.dateObj)
       .sort((a, b) => (b.dateObj?.getTime() || 0) - (a.dateObj?.getTime() || 0));
-    generateFeeds(lang, blogPosts, config);
+    generateFeeds(lang, feedItems, config);
   }
 
   // 5. Generate sitemap.xml (with hreflang alternates) and llms.txt / llms-full.txt
@@ -1407,7 +1567,7 @@ ${u.alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${escapeHtml(a.la
 - Education: Information Technology (18-20-M/01), SŠTE Brno (Olomoucká)
 - Primary Stack: C# (.NET), Python, Flutter, Dart, JavaScript, HTML5, CSS3, Sass, React, Tailwind CSS, PostgreSQL, Supabase, Linux/WSL
 - Certifications: Cisco JavaScript Essentials 1, CSS Essentials, HTML Essentials, IT Essentials, Python Essentials 1 & 2
-- Socials: GitHub (https://github.com/sdragonex), LinkedIn (https://linkedin.com/in/danychaker), X (https://x.com/sdragonex), Instagram (https://instagram.com/chaker.dany)
+- Socials: GitHub (https://github.com/SDragonex), LinkedIn (https://linkedin.com/in/danychaker), X (https://x.com/sdragonex), Instagram (https://instagram.com/chaker.dany)
 
 ## Featured Projects (EN)
 ${enProjects.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}): ${p.meta.description || ''}`).join('\n')}
@@ -1435,29 +1595,44 @@ ${csBlogs.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}) (${p.meta.
   }).join('\n\n');
   fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFullTxt, 'utf-8');
 
-  // 6. Generate 404.html
-  const defaultStrings = allI18n[defaultLang];
-  const notFoundMain = `
-    <picture>
-      <source srcset="/404.png" media="(prefers-reduced-motion: reduce)" />
-      <img id="not-found" class="pixels transparent no-hover" alt="404" decoding="async" loading="lazy" src="/404.gif" />
-    </picture>
-    <h1>Page Not Found</h1>
-    <p>The requested page could not be found.</p>
-    <div class="buttons">
-      <a href="/">Go Home</a>
-    </div>`;
-  const notFoundHtml = buildPageHtml({
-    config,
-    lang: defaultLang,
-    strings: defaultStrings,
-    allI18n,
-    currentPath: '/404.html',
-    title: '404',
-    description: config.description,
-    mainHtml: notFoundMain,
-  });
-  fs.writeFileSync(path.join(PUBLIC_DIR, '404.html'), notFoundHtml, 'utf-8');
+  // 6. Generate localized 404.html pages
+  const notFoundTranslations = langs.map((l) => ({
+    lang: l,
+    path: l === defaultLang ? '/404.html' : `/${l}/404.html`,
+  }));
+  for (const l of langs) {
+    const isCs = l === 'cs';
+    const lStrings = allI18n[l];
+    const lCfg = l === defaultLang ? config : { ...config, ...(config.languages?.[l] || {}) };
+    const currentPath = l === defaultLang ? '/404.html' : `/${l}/404.html`;
+    const homeHref = l === defaultLang ? '/' : `/${l}/`;
+    const notFoundMain = `
+      <picture>
+        <source srcset="/404.png" media="(prefers-reduced-motion: reduce)" />
+        <img id="not-found" class="pixels transparent no-hover" alt="404" decoding="async" loading="lazy" src="/404.gif" />
+      </picture>
+      <h1>${isCs ? 'Stránka nenalezena' : 'Page Not Found'}</h1>
+      <p>${isCs ? 'Požadovaná stránka nebyla nalezena.' : 'The requested page could not be found.'}</p>
+      <div class="buttons">
+        <a href="${escapeHtml(homeHref)}">${isCs ? 'Zpět na úvod' : 'Go Home'}</a>
+      </div>`;
+    const notFoundHtml = buildPageHtml({
+      config,
+      lang: l,
+      strings: lStrings,
+      allI18n,
+      currentPath,
+      title: '404',
+      description: lCfg.description || config.description,
+      mainHtml: notFoundMain,
+      translations: notFoundTranslations,
+    });
+    const outFile = l === defaultLang
+      ? path.join(PUBLIC_DIR, '404.html')
+      : path.join(PUBLIC_DIR, l, '404.html');
+    ensureDir(path.dirname(outFile));
+    fs.writeFileSync(outFile, notFoundHtml, 'utf-8');
+  }
 
   console.log(`Built static site into ${PUBLIC_DIR}`);
 }

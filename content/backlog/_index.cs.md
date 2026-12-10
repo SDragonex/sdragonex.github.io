@@ -10,7 +10,7 @@ Místo pro uchování jiskry, než se vytratí... Plánovaná témata z oblasti 
 ## Psychologie, duševní zdraví & Hope-core
 
 ### 1. [Architektura vnitřního klidu: O soběstačnosti, naději a víře v sebe samého](/cs/blog/the-architecture-of-inner-peace/)
-`Koncept připraven k náhledu` &bull; [Přejít na článek &rarr;](/cs/blog/the-architecture-of-inner-peace/)
+`Publikováno` &bull; [Přejít na článek &rarr;](/cs/blog/the-architecture-of-inner-peace/)
 - O duševním zdraví, kognitivní hygieně a digitálním tichu v době nekonečných feedů.
 - Proč je **hope-core** a optimismus radikálním rozhodnutím a disciplínou, nikoliv naivitou.
 - Návrat k vnitřnímu klidu a vědomému bytí bez neustálého informačního přetížení.

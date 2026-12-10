@@ -38,7 +38,7 @@ Rozhodl jsem se z toho udělat normální, otevřený studijní web pro **maturi
 
 ---
 
-## Co na webu zatím najdete (169 studijních stránek)
+## Co na webu zatím najdete (přes 160 studijních stránek)
 
 Vedle samotných otázek jsem tam přidal i praktické rozcestníky — jak vlastně maturita funguje, společný týdenní studijní plán a metodiku pro literární rozbor i maturitní práci:
 

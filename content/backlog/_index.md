@@ -10,7 +10,7 @@ The place to store the spark before it fades away... Planned topics spanning sof
 ## Psychology, Mental Health & Hope-Core
 
 ### 1. [The Architecture of Inner Peace: On Self-Reliance, Radical Hope, and Self-Belief](/blog/the-architecture-of-inner-peace/)
-`Draft Ready for Preview` &bull; [Read Draft &rarr;](/blog/the-architecture-of-inner-peace/)
+`Published` &bull; [Read Article &rarr;](/blog/the-architecture-of-inner-peace/)
 - Cognitive hygiene, digital silence, and reclaiming attention in an era of infinite feeds.
 - Why **hope-core** and intentional optimism represent radical courage and discipline, not naivety.
 - Reclaiming internal stillness without chronic information overload.

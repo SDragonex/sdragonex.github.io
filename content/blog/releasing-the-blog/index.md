@@ -2,7 +2,7 @@
 title = "The challenge to be viewed"
 authors = ["Dany Chaker"]
 date = 2025-10-21
-description = "Why I finally decided to publish my personal engineering website and blog, overcoming the endless refactoring loop and shipping."
+description = "Why I finally stopped tweaking templates, stopped recreating my GitHub Pages repo, and put a personal site online."
 +++
 
 
@@ -20,26 +20,12 @@ description = "Why I finally decided to publish my personal engineering website 
 {% end %}
 
 
-It has been a while since I started thinking on building a website, a blog, a form of digital presence that is
-out of social media or the closed internet. Since the release of _GitHub Pages_ this desire exists and since this day
-I involved myself in the development of multiple prototypes of _websites_ with countless different frameworks:
-jekyll, hugo, react and svelte, using Vercel, Netlify... and now Zola. I can't remember how many times I deleted and
-recreated my `sdragonex.github.io` repository.
+I honestly can't count how many times I deleted and recreated my `sdragonex.github.io` repository. For a long time I kept wanting a quiet corner of the internet outside social media — a place for my projects and notes that I actually control.
 
-Many of these attempts didn't come to life for various reasons, I didn't like the themes,
-I wished multilanguage support, katex, having nothing to say or just the embarrassment of exposing yourself.
-After much internal thinking, noting that newer frameworks enable a much simpler and practical website and
-letting go of an aesthetic ideal this website comes to the world.
+Each previous attempt died for pretty simple reasons: I'd try Jekyll, Hugo, React, or Svelte, spend a weekend tweaking themes and bilingual routing, get annoyed with how bloated it felt, or second-guess whether anything I had to write was worth putting out in public. Eventually I realized I was just using refactoring as an excuse not to hit publish.
 
-It is built with [Zola](https://www.getzola.org/) and the [Duckquill](https://duckquill.daudix.one/) theme,
-it has an interesting aesthetics and support for multiple languages.
+So I settled on the [Duckquill](https://duckquill.daudix.one/) aesthetic on top of a lightweight static setup and stopped chasing perfection. It stays readable in both Czech and English, loads fast, and doesn't get in the way.
 
-Today, my necessity to have a space to speak is greater than never and I believe to be able to say things
-that matter to other people. The modern times required, also, a constant showcase and personal brand, a professional
-aesthetics, that emulates the form of producing content for social media. This website intends to be all these things
-besides also being a big index to all stuff I do.
-
-Without artificial intelligence, I hope that here becomes a place of authenticity, learning and discussion.
-See you there!
+Right now I mostly just want a straightforward place where my projects, half-formed ideas, and technical notes live in one spot — written by me, without AI-generated fluff or trying to impress an algorithm.
 
 [_Flowers_](https://loveascii.com/flowershtm.html)

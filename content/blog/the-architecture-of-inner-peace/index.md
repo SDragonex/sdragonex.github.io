@@ -2,7 +2,7 @@
 title = "The Architecture of Inner Peace: On Self-Reliance, Radical Hope, and Self-Belief"
 authors = ["Dany Chaker"]
 date = 2026-03-25
-draft = true
+draft = false
 insert_anchor_links = "heading"
 description = "Some personal notes on getting tired of endless feeds, what hands-on physical work teaches me compared to screens, and why quiet, stubborn hope still beats cynicism."
 +++

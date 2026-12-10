@@ -2,7 +2,7 @@
 title = "Výzva být vidět"
 authors = ["Dany Chaker"]
 date = 2025-10-21
-description = "Proč jsem se rozhodl spustit osobní web a inženýrský blog, reflexe tvorby a překonávání potřeby nekonečného refaktorování."
+description = "Proč jsem přestal pořád dokola předělávat šablony, přestal mazat repozitář a konečně pustil vlastní web ven."
 +++
 
 {% crt() %}
@@ -18,15 +18,12 @@ description = "Proč jsem se rozhodl spustit osobní web a inženýrský blog, r
 ```
 {% end %}
 
-Nepamatuji si, kolikrát jsem smazal a znovu vytvořil svůj repozitář `sdragonex.github.io`.
+Ani nespočítám, kolikrát jsem smazal a znovu založil repozitář `sdragonex.github.io`. Už dlouho jsem chtěl mít kousek internetu mimo sociální sítě — místo pro svoje projekty a poznámky, nad kterým mám kontrolu.
 
-Mnoho těchto pokusů nedošlo k životu z různých důvodů, nelíbila se mi témata, přál jsem si podporu více jazyků, katex, nemít co říct nebo jen stud se vystavit. Po mnoha vnitřních úvahách, s poznáním, že novější frameworky umožňují mnohem jednodušší a praktický web a pouštění se estetického ideálu, tento web vychází na svět.
+Předchozí pokusy vždycky ztroskotaly na stejných věcech: zkoušel jsem Jekyll, Hugo, React i Svelte, víkendy jsem ladil vzhled a dvojjazyčnost, pak mě to přestalo bavit nebo jsem si řekl, že vlastně stejně nemám nic dost chytrého, co bych pustil ven. Časem mi došlo, že nekonečné přepisování šablon je jen výmluva, proč nic nevydat.
 
-Je postavený s [Zolou](https://www.getzola.org/) a tématem [Duckquill](https://duckquill.daudix.one/), má zajímavou estetiku a podporu více jazyků.
+Nakonec jsem to nechal na jednoduchém statickém buildu se vzhledem tématu [Duckquill](https://duckquill.daudix.one/) a přestal řešit dokonalost. Funguje to v češtině i angličtině, načítá se to hned a zbytečně mě to nebrzdí.
 
-Dnes je moje potřeba mít prostor k promluvě větší než kdy dřív a věřím, že budu schopen říkat věci, které mají pro ostatní význam. Moderní doby vyžadují také neustálou vitrínu a osobní značku, profesionální estetiku, která napodobuje formu tvorby obsahu pro sociální sítě. Tento web chce být vším tímto a navíc velkým indexem všech věcí, které dělám.
-
-Bez umělé inteligence doufám, že zde se stane místem autenticity, učení a diskuse.
-Uvidíme se tam!
+Chci tu mít hlavně normální místo, kde mám pohromadě věci, na kterých dělám, rozdělané nápady a poznámky k tomu, co řeším — psané normálně po svém, bez umělých frází a honění algoritmů.
 
 [_Květiny_](https://loveascii.com/flowershtm.html)
