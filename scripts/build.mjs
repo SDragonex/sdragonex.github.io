@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import toml from '@iarna/toml';
 import * as yaml from 'js-yaml';
@@ -658,6 +659,23 @@ function generateOgCardPng({ page = null, section = null, lang, strings, config 
   <text x="1116" y="556" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="18" font-weight="700" fill="#ED2100">${escapeHtml(bottomRightLabel)}</text>
 </svg>`;
 
+  const ogHash = crypto.createHash('sha256').update(svg).digest('hex').slice(0, 16);
+  const cacheDir = path.join(ROOT, '.cache', 'og-cards');
+  const cacheName = isSection ? `${lang}-section-${slug}` : `${lang}-${item.sectionKey}-${slug}`;
+  const cachedPngPath = path.join(cacheDir, `${cacheName}.png`);
+  const cachedHashPath = path.join(cacheDir, `${cacheName}.hash`);
+  const publicOut = path.join(PUBLIC_DIR, relPath);
+  ensureDir(path.dirname(publicOut));
+
+  if (
+    fs.existsSync(cachedPngPath) &&
+    fs.existsSync(cachedHashPath) &&
+    fs.readFileSync(cachedHashPath, 'utf-8') === ogHash
+  ) {
+    fs.copyFileSync(cachedPngPath, publicOut);
+    return `/${relPath}`;
+  }
+
   const resvg = new Resvg(svg, {
     fitTo: { mode: 'width', value: 1200 },
     font: {
@@ -668,8 +686,9 @@ function generateOgCardPng({ page = null, section = null, lang, strings, config 
   const pngData = resvg.render();
   const pngBuffer = pngData.asPng();
 
-  const publicOut = path.join(PUBLIC_DIR, relPath);
-  ensureDir(path.dirname(publicOut));
+  ensureDir(cacheDir);
+  fs.writeFileSync(cachedPngPath, pngBuffer);
+  fs.writeFileSync(cachedHashPath, ogHash, 'utf-8');
   fs.writeFileSync(publicOut, pngBuffer);
 
   return `/${relPath}`;
