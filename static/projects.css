@@ -911,6 +911,19 @@ pre::-webkit-scrollbar-thumb:hover {
   border-style: dashed;
 }
 
+.project-preview.project-preview-code {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 25%, rgba(237, 33, 0, 0.11), rgba(14, 14, 18, 0.94));
+  border: 1px solid var(--fg-muted-2);
+}
+
 .project-preview-offline-badge {
   font-family: var(--font-monospace, monospace);
   font-size: 0.72rem;

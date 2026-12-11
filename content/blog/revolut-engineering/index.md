@@ -125,6 +125,13 @@ That's where all the horror stories come from: your card stops working, support 
 
 ## Why This Stuck With Me
 
-Going through all of this reinforced something I've noticed even on much smaller projects (like working on check-in logic and database rules for 4Fit): **architecture isn't just backend trivia — it directly dictates the user experience**. What feels like "instant magic" on the phone screen is really the downstream effect of how the data is modeled underneath.
+Going through all of this reinforced something I've noticed even on much smaller projects (like working on check-in logic and database rules for [4Fit](/projects/4fit/)): **architecture isn't just backend trivia — it directly dictates the user experience**. What feels like "instant magic" on the phone screen is really the downstream effect of how the data is modeled underneath.
 
 At the same time, it's a sobering reminder of what happens when we automate away the human fallback. Processing 99.5% of global payments in 80 ms is incredible engineering. But that remaining 0.5% — when a regular person gets locked out of their rent money by a statistical threshold — is where you see whether a system was designed with empathy for failure modes or not.
+
+---
+
+## Related
+
+- [4Fit: Mobile Fitness App](/projects/4fit/) — how I handled offline check-in queues and PostgreSQL Row Level Security in practice.
+- [Interesting Finds](/interesting/) — *CMU Database Group* lectures and other systems and database resources.

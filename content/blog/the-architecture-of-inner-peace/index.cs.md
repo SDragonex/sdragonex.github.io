@@ -31,13 +31,13 @@ Naděje pro mě není naivní čekání, že všechno dopadne samo od sebe dobř
 
 ## Co mi připomíná práce mimo obrazovku
 
-Hodně nad tím přemýšlím hlavně v létě nebo o víkendech, když místo sezení u kódu dělám venku terénní úpravy a kamenické věci. U počítače se dá spousta chyb schovat, přepsat, obejít dalším balíčkem nebo opravit rychlým commitem. Na zahradě nebo u zídky to nejde – když odflákneš podklad nebo spád, voda ti to při prvním dešti okamžitě vrátí.
+Hodně nad tím přemýšlím hlavně v létě nebo o víkendech, když místo sezení u kódu dělám venku terénní úpravy a kamenické věci pro [VAPO zahrady](/cs/projects/vapo-zahrady/). U počítače se dá spousta chyb schovat, přepsat, obejít dalším balíčkem nebo opravit rychlým commitem. Na zahradě nebo u zídky to nejde – když odflákneš podklad nebo spád, voda ti to při prvním dešti okamžitě vrátí.
 
 Možná i proto mě pořád víc baví myšlenka **soběstačnosti** – trochu v tom duchu, jak o ní psal Ralph Waldo Emerson, jen přenesená do dnešní doby plné algoritmů:
 
 - **Vydržet chvíli v tichu bez telefonu:** Zjistil jsem, jak těžké někdy je jen tak sedět v pokoji a nesáhnout reflexivně po kapse pokaždé, když je deset vteřin nuda.
-- **Rozumět vlastním nástrojům:** V programování nechci jen lepit cizí černé skříňky, kterým nerozumím. Proto mě baví psát věci co nejjednodušeji – bez zbytečných závislostí, ať už jde o čistý JavaScript u SuppleZ nebo statický web, nad kterým mám kontrolu.
-- **Vlastní měřítko:** Nesledovat pořád lajky a čísla. Když něco dává smysl mně nebo lidem kolem mě (třeba maturitní zápisky pro spolužáky), stačí to.
+- **Rozumět vlastním nástrojům:** V programování nechci jen lepit cizí černé skříňky, kterým nerozumím. Proto mě baví psát věci co nejjednodušeji – bez zbytečných závislostí, ať už jde o čistý JavaScript u [SuppleZ](/cs/projects/supplez/) nebo statický web, nad kterým mám kontrolu.
+- **Vlastní měřítko:** Nesledovat pořád lajky a čísla. Když něco dává smysl mně nebo lidem kolem mě (třeba [maturitní zápisky](/cs/projects/maturita/) pro spolužáky), stačí to.
 
 {% alert(note=true) %}
 Věřit si neznamená myslet si, že se ti nikdy nic nepovede pokazit. Znamená to vědět, že když něco spadne, nerozsypeš se z toho a nějak to opravíš.
@@ -62,3 +62,11 @@ Nemám na to žádný zázračný návod, ale pár obyčejných věcí mi reáln
 Když člověk na chvíli zavře zprávy a sociální sítě, zjistí, že mimo hlavní titulky se pořád děje spousta dobrých, tichých věcí. Lidé po večerech píšou open-source nástroje zadarmo pro ostatní. Kamarádi si udělají čas na normální rozhovor bez koukání do mobilu. Někdo se učí hrát na nástroj nebo skládá logickou hádanku čistě pro radost z toho, že na to přijde.
 
 Svět není dokonalý a každý si občas projde obdobím, kdy má chuť všechno zabalit. Ale cynismus ještě nikdy nic nepostavil. Radši budu tvořit věci, které mají hlavu a patu – i kdyby to měl být jen jeden řádek kódu, povedený obrázek nebo krátká poznámka sem na blog.
+
+---
+
+## Související
+
+- [Výzva být vidět](/cs/blog/releasing-the-blog/) — proč jsem přestal předělávat šablony a spustil vlastní web mimo sociální sítě.
+- [Co mě baví](/cs/interests/) — víc o práci rukama venku, tréninku i hrách mimo monitor.
+- [Zajímavé věci, které jsem našel](/cs/interesting/) — odkazy ze „malého webu“, ke kterým se rád vracím.

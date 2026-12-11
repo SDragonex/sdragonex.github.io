@@ -31,13 +31,13 @@ Hope isn't sitting around assuming things will magically work out. It's the quie
 
 ## What Working Outside Reminds Me Of
 
-This hits me hardest during summers and weekends when I step away from the keyboard and work outdoors doing landscaping and stonework. In software, it's easy to hide sloppy thinking behind another dependency, a quick workaround, or a hotfix ten minutes later. Outside, when you rush a base layer or mess up a slope, the first heavy rain exposes it immediately.
+This hits me hardest during summers and weekends when I step away from the keyboard and work outdoors doing landscaping and stonework for [VAPO Gardens](/projects/vapo-zahrady/). In software, it's easy to hide sloppy thinking behind another dependency, a quick workaround, or a hotfix ten minutes later. Outside, when you rush a base layer or mess up a slope, the first heavy rain exposes it immediately.
 
 Maybe that's why I keep coming back to the idea of **self-reliance** — a bit like Emerson wrote about it, just translated to an era of recommendation feeds and cloud lock-in:
 
 - **Being okay in a quiet room:** I've noticed how surprisingly hard it can be to sit for ten minutes without reflexively reaching for my phone the second boredom kicks in.
-- **Actually owning your tools:** In programming, I hate gluing together black boxes I don't understand. That's why I enjoy keeping things lean — plain JavaScript on SuppleZ, or a static site like this one that I actually control.
-- **Keeping an internal compass:** Not measuring your day by likes or metrics. If something I built genuinely helps me or a few classmates (like the Maturita study notes), that's already enough.
+- **Actually owning your tools:** In programming, I hate gluing together black boxes I don't understand. That's why I enjoy keeping things lean — plain JavaScript on [SuppleZ](/projects/supplez/), or a static site like this one that I actually control.
+- **Keeping an internal compass:** Not measuring your day by likes or metrics. If something I built genuinely helps me or a few classmates (like the [Maturita study notes](/projects/maturita/)), that's already enough.
 
 {% alert(note=true) %}
 Believing in yourself doesn't mean pretending you won't mess up. It means trusting that when you do stumble, you'll figure out how to pick yourself back up and fix it.
@@ -62,3 +62,11 @@ I don't have some grand productivity system for it, just a few simple habits tha
 Whenever you step away from the headlines for a bit, you notice how much decency and craft is still happening quietly behind the scenes. Engineers maintaining open-source tools for free in their spare time. Friends actually listening over coffee without checking their phones. Someone spending an evening figuring out a tough puzzle or writing a few lines of code just for the satisfaction of making it click.
 
 The world is messy, and everyone hits rough patches where quitting looks tempting. But cynicism has never built anything worth keeping. I'd rather keep making small, honest things — even if it's just one clean function, a good afternoon of physical work, or a short note written down here.
+
+---
+
+## Related
+
+- [The challenge to be viewed](/blog/releasing-the-blog/) — why I stopped refactoring templates and put a personal site online.
+- [What I'm Into](/interests/) — more on hands-on outdoor work, training, and life off-screen.
+- [Interesting Finds](/interesting/) — small-web links, talks, and reads I keep coming back to.

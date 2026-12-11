@@ -125,6 +125,13 @@ Pak nastává scénář, na který si lidé na internetu stěžují nejčastěji
 
 ## Co jsem si z toho odnesl já
 
-Celé tohle zkoumání mi připomnělo jednoduchou věc, kterou ostatně řeším i u mnohem menších projektů (třeba když jsem dělal check-iny a databázová pravidla pro 4Fit): **architektura není jen o tom, co uživatel vidí na obrazovce**. Skoro všechno, co nám na aplikaci připadá jako „magie“ nebo „rychlé UX“, je ve skutečnosti důsledek toho, jak jsou pod tím poskládaná data.
+Celé tohle zkoumání mi připomnělo jednoduchou věc, kterou ostatně řeším i u mnohem menších projektů (třeba když jsem dělal check-iny a databázová pravidla pro [4Fit](/cs/projects/4fit/)): **architektura není jen o tom, co uživatel vidí na obrazovce**. Skoro všechno, co nám na aplikaci připadá jako „magie“ nebo „rychlé UX“, je ve skutečnosti důsledek toho, jak jsou pod tím poskládaná data.
 
 A zároveň je na tom krásně vidět i limit čisté automatizace. Postavit systém, který v 99,5 % případů odpoví za 80 ms po celé planetě, je neuvěřitelné inženýrství. Ale teprve to zbývající půlprocento – kdy se něco pokazí a na druhé straně sedí skutečný člověk se zablokovanými penězi – ukazuje, jestli jsme při navrhování nezapomněli, pro koho ten software vlastně píšeme.
+
+---
+
+## Související
+
+- [4Fit: Mobilní fitness aplikace](/cs/projects/4fit/) — jak jsem řešil offline frontu a přístupová pravidla přímo v PostgreSQL (RLS).
+- [Zajímavé věci, které jsem našel](/cs/interesting/) — přednášky *CMU Database Group* a další zdroje o databázích a systémech.
