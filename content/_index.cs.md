@@ -49,7 +49,7 @@ Tady si ukládám svoje projekty, rozdělané nápady a poznámky k věcem, kter
 
   <!-- Maturita -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — náhled studijního portálu" role="button" tabindex="0" aria-label="Zvětšit náhled Maturita">
+    <div class="project-preview">
       <img src="/images/projects/maturita.jpg" alt="Maturita — náhled studijního portálu" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">Maturita</h3>
@@ -75,7 +75,7 @@ Tady si ukládám svoje projekty, rozdělané nápady a poznámky k věcem, kter
 
   <!-- SuppleZ -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — náhled databáze suplementů" role="button" tabindex="0" aria-label="Zvětšit náhled SuppleZ">
+    <div class="project-preview">
       <img src="/images/projects/supplez.jpg" alt="SuppleZ — náhled databáze suplementů" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">SuppleZ</h3>
@@ -101,7 +101,7 @@ Tady si ukládám svoje projekty, rozdělané nápady a poznámky k věcem, kter
 
   <!-- Impostor -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — náhled párty hry" role="button" tabindex="0" aria-label="Zvětšit náhled Impostor">
+    <div class="project-preview">
       <img src="/images/projects/impostor.jpg" alt="Impostor — náhled párty hry" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">Impostor</h3>

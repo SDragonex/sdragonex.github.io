@@ -49,7 +49,7 @@ This is where I keep my projects, works in progress, and notes on things I'm cur
 
   <!-- Maturita -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — study portal preview" role="button" tabindex="0" aria-label="Zoom Maturita preview">
+    <div class="project-preview">
       <img src="/images/projects/maturita.jpg" alt="Maturita — study portal preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">Maturita</h3>
@@ -75,7 +75,7 @@ This is where I keep my projects, works in progress, and notes on things I'm cur
 
   <!-- SuppleZ -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — supplement database preview" role="button" tabindex="0" aria-label="Zoom SuppleZ preview">
+    <div class="project-preview">
       <img src="/images/projects/supplez.jpg" alt="SuppleZ — supplement database preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">SuppleZ</h3>
@@ -101,7 +101,7 @@ This is where I keep my projects, works in progress, and notes on things I'm cur
 
   <!-- Impostor -->
   <div class="project-card">
-    <div class="project-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — party game preview" role="button" tabindex="0" aria-label="Zoom Impostor preview">
+    <div class="project-preview">
       <img src="/images/projects/impostor.jpg" alt="Impostor — party game preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     </div>
     <h3 class="project-title">Impostor</h3>

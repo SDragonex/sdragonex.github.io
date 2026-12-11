@@ -23,7 +23,7 @@ weight: 60
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/img-scraper.jpg" data-lightbox-alt="IMG-Scraper — náhled fotokatalogu Matchbox Inbrima & Roly Toys" role="button" tabindex="0" aria-label="Zvětšit náhled IMG-Scraper">
+<figure class="project-doc-preview">
   <img src="/images/projects/img-scraper.jpg" alt="IMG-Scraper — náhled fotokatalogu Matchbox Inbrima & Roly Toys" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 

@@ -23,7 +23,7 @@ weight: 70
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/vapo-zahrady.jpg" data-lightbox-alt="VAPO Gardens — website preview" role="button" tabindex="0" aria-label="Zoom VAPO Gardens preview">
+<figure class="project-doc-preview">
   <img src="/images/projects/vapo-zahrady.jpg" alt="VAPO Gardens — website preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 

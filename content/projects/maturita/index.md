@@ -26,7 +26,7 @@ weight: 20
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — study portal preview" role="button" tabindex="0" aria-label="Zoom Maturita preview">
+<figure class="project-doc-preview">
   <img src="/images/projects/maturita.jpg" alt="Maturita — study portal preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 

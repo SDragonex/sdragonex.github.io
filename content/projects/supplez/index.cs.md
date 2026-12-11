@@ -26,7 +26,7 @@ weight: 30
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — náhled databáze suplementů" role="button" tabindex="0" aria-label="Zvětšit náhled SuppleZ">
+<figure class="project-doc-preview">
   <img src="/images/projects/supplez.jpg" alt="SuppleZ — náhled databáze suplementů" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 

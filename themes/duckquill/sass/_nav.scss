@@ -161,7 +161,8 @@
 			text-decoration: none;
 		}
 
-		a.active {
+		a.active,
+		summary.active {
 			box-shadow: var(--edge-highlight);
 			background-color: var(--accent-color-alpha);
 			color: var(--accent-color);

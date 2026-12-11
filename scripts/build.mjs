@@ -287,36 +287,53 @@ function getUrl(rawPath, lang, defaultLang) {
   return clean;
 }
 
+function isLinkActive(normHref, normCurrent, normHome) {
+  if (!normHref || normHref === normHome) {
+    return normCurrent === normHome;
+  }
+  return normCurrent === normHref || normCurrent.startsWith(`${normHref}/`);
+}
+
 function buildNavHtml({ config, lang, currentPath, strings, allI18n }) {
   const defaultLang = config.default_language || 'en';
   const nav = config.extra?.nav || {};
   const links = nav.links || [];
   const normCurrent = currentPath.replace(/\/$/, '') || '/';
+  const homeUrl = getUrl('/', lang, defaultLang);
+  const normHome = homeUrl.replace(/\/$/, '') || '/';
 
   const renderNavLink = (link) => {
     const label = escapeHtml(translate(link.name, lang, strings, { def: link.name }));
     if (link.menu && link.menu.length > 0) {
+      let hasActiveChild = false;
       const items = link.menu.map((sub) => {
         const subLabel = escapeHtml(translate(sub.name, lang, strings, { def: sub.name }));
         if (/^https?:\/\//.test(sub.url)) {
           return `<li><a href="${escapeHtml(sub.url)}" rel="noopener noreferrer" class="external">${subLabel}</a></li>`;
         }
         const href = getUrl(sub.url, lang, defaultLang);
-        const active = (href.replace(/\/$/, '') || '/') === normCurrent ? ' class="active"' : '';
-        return `<li><a href="${escapeHtml(href)}"${active}>${subLabel}</a></li>`;
+        const normHref = href.replace(/\/$/, '') || '/';
+        const active = isLinkActive(normHref, normCurrent, normHome);
+        if (active) hasActiveChild = true;
+        const activeAttr = active ? ' class="active"' : '';
+        const currentAttr = normHref === normCurrent ? ' aria-current="page"' : '';
+        return `<li><a href="${escapeHtml(href)}"${activeAttr}${currentAttr}>${subLabel}</a></li>`;
       }).join('');
-      return `<li class="nav-link-item"><details class="closable"><summary>${label}</summary><ul>${items}</ul></details></li>`;
+      const summaryClass = hasActiveChild ? ' class="active"' : '';
+      return `<li class="nav-link-item"><details class="closable"><summary${summaryClass}>${label}</summary><ul>${items}</ul></details></li>`;
     }
     if (/^https?:\/\//.test(link.url)) {
       return `<li class="nav-link-item"><a href="${escapeHtml(link.url)}" rel="noopener noreferrer" class="external">${label}</a></li>`;
     }
     const href = getUrl(link.url, lang, defaultLang);
-    const active = (href.replace(/\/$/, '') || '/') === normCurrent ? ' class="active"' : '';
-    return `<li class="nav-link-item"><a href="${escapeHtml(href)}"${active}>${label}</a></li>`;
+    const normHref = href.replace(/\/$/, '') || '/';
+    const active = isLinkActive(normHref, normCurrent, normHome);
+    const activeAttr = active ? ' class="active"' : '';
+    const currentAttr = normHref === normCurrent ? ' aria-current="page"' : '';
+    return `<li class="nav-link-item"><a href="${escapeHtml(href)}"${activeAttr}${currentAttr}>${label}</a></li>`;
   };
 
-  const homeUrl = getUrl('/', lang, defaultLang);
-  const homeActive = (homeUrl.replace(/\/$/, '') || '/') === normCurrent ? ' class="active"' : '';
+  const homeActive = normHome === normCurrent ? ' class="active" aria-current="page"' : '';
 
   const langCodes = [defaultLang, ...Object.keys(config.languages || {})];
   const uniqueLangs = [...new Set(langCodes)];
@@ -435,6 +452,7 @@ function buildFooterHtml({ config, lang, currentPath, strings }) {
   const footer = config.extra?.footer || {};
   const links = footer.links || [];
   const normCurrent = currentPath.replace(/\/$/, '') || '/';
+  const normHome = getUrl('/', lang, defaultLang).replace(/\/$/, '') || '/';
 
   const footerLinks = links.length > 0 ? `
     <nav>
@@ -445,7 +463,8 @@ function buildFooterHtml({ config, lang, currentPath, strings }) {
             return `<li><a href="${escapeHtml(link.url)}" rel="noopener noreferrer" class="external">${label}</a></li>`;
           }
           const href = getUrl(link.url, lang, defaultLang);
-          const active = (href.replace(/\/$/, '') || '/') === normCurrent ? ' class="active"' : '';
+          const normHref = href.replace(/\/$/, '') || '/';
+          const active = isLinkActive(normHref, normCurrent, normHome) ? ' class="active"' : '';
           return `<li><a href="${escapeHtml(href)}"${active}>${label}</a></li>`;
         }).join('')}
       </ul>
@@ -547,23 +566,43 @@ function wrapTextLines(text, maxCharsPerLine, maxLines) {
   return lines.slice(0, maxLines);
 }
 
-function generateOgCardPng({ page, lang, strings }) {
-  const slug = page.relDir.split('/').pop() || 'post';
-  const relPath = `og/${lang}/${page.sectionKey}-${slug}.png`;
-  const titleText = String(page.meta.title || 'Dany Chaker').trim();
-  const descText = String(page.meta.description || '').trim();
-  const dateLabel = page.meta.date ? formatDate(page.meta.date, lang) : '';
-  const readTimeLabel = translate('minutes_read', lang, strings, {
-    number: page.readingTime,
-    def: '$NUMBER minute read',
-  });
-  const secLabel = page.sectionKey === 'projects'
-    ? (lang === 'cs' ? 'Projekty' : 'Projects')
-    : 'Blog';
+function generateOgCardPng({ page = null, section = null, lang, strings, config }) {
+  const item = page || section;
+  const isSection = !page;
+  const slug = isSection
+    ? (item.relDir || 'home')
+    : (item.relDir.split('/').pop() || 'post');
+  const relPath = isSection
+    ? `og/${lang}/section-${slug}.png`
+    : `og/${lang}/${item.sectionKey}-${slug}.png`;
+
+  const defaultLang = config?.default_language || 'en';
+  const langCfg = lang === defaultLang ? config : { ...config, ...(config?.languages?.[lang] || {}) };
+  const rawTitle = String(item.meta.title || 'Dany Chaker').trim();
+  const titleText = isSection && item.relDir === ''
+    ? (lang === 'cs' ? 'Dany Chaker — Softwarový vývojář' : 'Dany Chaker — Software Engineer')
+    : rawTitle;
+  const descText = String(item.meta.description || langCfg?.description || '').trim();
+  const dateLabel = !isSection && item.meta.date ? formatDate(item.meta.date, lang) : '';
+
+  const secMeta = getSearchSectionMeta(
+    isSection ? item.relDir : item.sectionKey,
+    lang,
+    rawTitle,
+    !isSection
+  );
+  const secLabel = secMeta.sectionLabel;
   const roleTag = lang === 'cs'
     ? 'Softwarové inženýrství a systémová architektura'
     : 'Software Engineering & Systems Architecture';
-  const urlPreview = `sdragonex.github.io${page.urlPath}`;
+  const urlPreview = `sdragonex.github.io${item.urlPath}`;
+
+  const bottomRightLabel = isSection
+    ? (lang === 'cs' ? 'Osobní web' : 'Personal Site')
+    : translate('minutes_read', lang, strings, {
+        number: item.readingTime,
+        def: '$NUMBER minute read',
+      });
 
   const longTitle = titleText.length > 52;
   const titleFontSize = longTitle ? 42 : 48;
@@ -616,7 +655,7 @@ function generateOgCardPng({ page, lang, strings }) {
   <!-- Footer -->
   <line x1="76" y1="518" x2="1124" y2="518" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
   <text x="78" y="556" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="18" font-weight="700" fill="#FAFAFA">Dany Chaker <tspan fill="#71717A" font-weight="400"> ·  ${escapeHtml(roleTag)}</tspan></text>
-  <text x="1116" y="556" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="18" font-weight="700" fill="#ED2100">${escapeHtml(readTimeLabel)}</text>
+  <text x="1116" y="556" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="18" font-weight="700" fill="#ED2100">${escapeHtml(bottomRightLabel)}</text>
 </svg>`;
 
   const resvg = new Resvg(svg, {
@@ -629,11 +668,8 @@ function generateOgCardPng({ page, lang, strings }) {
   const pngData = resvg.render();
   const pngBuffer = pngData.asPng();
 
-  const staticOut = path.join(STATIC_DIR, relPath);
   const publicOut = path.join(PUBLIC_DIR, relPath);
-  ensureDir(path.dirname(staticOut));
   ensureDir(path.dirname(publicOut));
-  fs.writeFileSync(staticOut, pngBuffer);
   fs.writeFileSync(publicOut, pngBuffer);
 
   return `/${relPath}`;
@@ -1007,6 +1043,8 @@ function collectContent(config) {
             ? relDir ? `/${relDir}/` : '/'
             : relDir ? `/${lang}/${relDir}/` : `/${lang}/`;
 
+        const fileMtime = fs.statSync(fullPath).mtime;
+
         const item = {
           kind,
           lang,
@@ -1020,6 +1058,8 @@ function collectContent(config) {
           headings,
           readingTime,
           dateObj: meta.date ? new Date(meta.date) : null,
+          updatedObj: meta.updated ? new Date(meta.updated) : (meta.date ? new Date(meta.date) : null),
+          fileMtime,
           weight: typeof meta.weight === 'number' ? meta.weight : Number.MAX_SAFE_INTEGER,
         };
 
@@ -1308,6 +1348,8 @@ function build() {
         .filter((l) => sections.has(`${l}:${section.relDir}`))
         .map((l) => ({ lang: l, path: sections.get(`${l}:${section.relDir}`).urlPath }));
 
+      const sectionOgPath = generateOgCardPng({ section, lang, strings, config });
+
       if (section.relDir === '') {
         const latestPosts = langPages
           .filter((p) => p.sectionKey === 'blog')
@@ -1336,6 +1378,7 @@ function build() {
           sectionKey: section.relDir,
           sectionTitle: section.meta.title,
           wordCount: section.wordCount,
+          ogImagePath: sectionOgPath,
         });
         writeHtmlFile(section.urlPath, html);
       } else if (section.meta.template === 'article_list.html') {
@@ -1391,6 +1434,7 @@ function build() {
             sectionKey: section.relDir,
             sectionTitle: section.meta.title,
             wordCount: section.wordCount,
+            ogImagePath: sectionOgPath,
           });
           writeHtmlFile(pagerUrl, html);
         }
@@ -1411,6 +1455,7 @@ function build() {
           sectionKey: section.relDir,
           sectionTitle: section.meta.title,
           wordCount: section.wordCount,
+          ogImagePath: sectionOgPath,
         });
         writeHtmlFile(section.urlPath, html);
       }
@@ -1432,8 +1477,8 @@ function build() {
         const pageMain = renderArticlePage(page, lang, strings, config, higher, lower);
 
         const ogImagePath = (page.sectionKey === 'blog' || page.sectionKey === 'projects')
-          ? generateOgCardPng({ page, lang, strings })
-          : '/card.png';
+          ? generateOgCardPng({ page, lang, strings, config })
+          : sectionOgPath;
 
         const pageTranslations = langs
           .map((l) => pages.find((p) => p.lang === l && p.relDir === page.relDir))
@@ -1499,9 +1544,22 @@ function build() {
     if (sections.has(`${defaultLang}:${section.relDir}`)) {
       alts.push({ lang: 'x-default', href: `${siteBaseUrl}${sections.get(`${defaultLang}:${section.relDir}`).urlPath}` });
     }
+
+    const relevantPages = section.relDir === ''
+      ? pages.filter((p) => p.lang === section.lang)
+      : pages.filter((p) => p.lang === section.lang && p.sectionKey === section.relDir);
+    const candidateDates = [
+      section.updatedObj,
+      ...relevantPages.map((p) => p.updatedObj),
+    ].filter((d) => d instanceof Date && !Number.isNaN(d.getTime()));
+    const latestMs = candidateDates.reduce((max, d) => Math.max(max, d.getTime()), 0);
+    const sectionLastMod = latestMs > 0
+      ? new Date(latestMs).toISOString().split('T')[0]
+      : section.fileMtime.toISOString().split('T')[0];
+
     sitemapEntries.push({
       loc: `${siteBaseUrl}${section.urlPath}`,
-      lastmod: new Date().toISOString().split('T')[0],
+      lastmod: sectionLastMod,
       changefreq: section.relDir === '' || section.relDir === 'blog' ? 'weekly' : 'monthly',
       priority: section.relDir === '' ? '1.0' : section.relDir === 'about' || section.relDir === 'blog' ? '0.9' : '0.8',
       alts,
@@ -1519,7 +1577,7 @@ function build() {
     const modDate = page.meta.updated || page.meta.date;
     sitemapEntries.push({
       loc: `${siteBaseUrl}${page.urlPath}`,
-      lastmod: modDate ? toIsoDate(modDate).split('T')[0] : new Date().toISOString().split('T')[0],
+      lastmod: modDate ? toIsoDate(modDate).split('T')[0] : page.fileMtime.toISOString().split('T')[0],
       changefreq: 'monthly',
       priority: page.sectionKey === 'blog' ? '0.8' : '0.7',
       alts,
@@ -1548,6 +1606,10 @@ ${u.alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${escapeHtml(a.la
     .sort((a, b) => a.weight - b.weight);
   const csProjects = pages.filter((p) => p.lang === 'cs' && p.sectionKey === 'projects')
     .sort((a, b) => a.weight - b.weight);
+  const enInterests = sections.get('en:interests');
+  const csInterests = sections.get('cs:interests');
+  const enInteresting = sections.get('en:interesting');
+  const csInteresting = sections.get('cs:interesting');
 
   const llmsTxt = `# Dany Chaker
 
@@ -1557,6 +1619,10 @@ ${u.alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${escapeHtml(a.la
 - Website (CS): ${siteBaseUrl}/cs/
 - About / Profile (EN): ${siteBaseUrl}/about/
 - O mně / Profil (CS): ${siteBaseUrl}/cs/about/
+- Projects (EN / CS): ${siteBaseUrl}/projects/ | ${siteBaseUrl}/cs/projects/
+- Blog (EN / CS): ${siteBaseUrl}/blog/ | ${siteBaseUrl}/cs/blog/
+- What I'm Into / Co mě baví (EN / CS): ${siteBaseUrl}/interests/ | ${siteBaseUrl}/cs/interests/
+- Interesting / Zajímavosti (EN / CS): ${siteBaseUrl}/interesting/ | ${siteBaseUrl}/cs/interesting/
 - Full LLM Digest: ${siteBaseUrl}/llms-full.txt
 - Sitemap: ${siteBaseUrl}/sitemap.xml
 - Atom Feed (EN / CS): ${siteBaseUrl}/atom.xml | ${siteBaseUrl}/cs/atom.xml
@@ -1567,7 +1633,7 @@ ${u.alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${escapeHtml(a.la
 - Education: Information Technology (18-20-M/01), SŠTE Brno (Olomoucká)
 - Primary Stack: C# (.NET), Python, Flutter, Dart, JavaScript, HTML5, CSS3, Sass, React, Tailwind CSS, PostgreSQL, Supabase, Linux/WSL
 - Certifications: Cisco JavaScript Essentials 1, CSS Essentials, HTML Essentials, IT Essentials, Python Essentials 1 & 2
-- Socials: GitHub (https://github.com/SDragonex), LinkedIn (https://linkedin.com/in/danychaker), X (https://x.com/sdragonex), Instagram (https://instagram.com/chaker.dany)
+- Socials: GitHub (https://github.com/SDragonex), LinkedIn (https://linkedin.com/in/danychaker), X (https://x.com/sdragonex), Instagram (https://instagram.com/chaker.dany), Steam (https://steamcommunity.com/id/dragonexcz/)
 
 ## Featured Projects (EN)
 ${enProjects.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}): ${p.meta.description || ''}`).join('\n')}
@@ -1575,11 +1641,19 @@ ${enProjects.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}): ${p.me
 ## Blog Posts (EN)
 ${enBlogs.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}) (${p.meta.date ? toIsoDate(p.meta.date).split('T')[0] : ''}): ${p.meta.description || ''}`).join('\n')}
 
+## Interests & Curated Links (EN)
+- [${enInterests?.meta.title || "What I'm Into"}](${siteBaseUrl}/interests/): ${enInterests?.meta.description || ''}
+- [${enInteresting?.meta.title || 'Interesting'}](${siteBaseUrl}/interesting/): ${enInteresting?.meta.description || ''}
+
 ## Projekty (CS)
 ${csProjects.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}): ${p.meta.description || ''}`).join('\n')}
 
 ## Články na blogu (CS)
 ${csBlogs.map((p) => `- [${p.meta.title}](${siteBaseUrl}${p.urlPath}) (${p.meta.date ? toIsoDate(p.meta.date).split('T')[0] : ''}): ${p.meta.description || ''}`).join('\n')}
+
+## Co mě baví & Zajímavosti (CS)
+- [${csInterests?.meta.title || 'Co mě baví'}](${siteBaseUrl}/cs/interests/): ${csInterests?.meta.description || ''}
+- [${csInteresting?.meta.title || 'Zajímavosti'}](${siteBaseUrl}/cs/interesting/): ${csInteresting?.meta.description || ''}
 `;
   fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf-8');
 

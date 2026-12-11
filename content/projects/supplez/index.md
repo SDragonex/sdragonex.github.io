@@ -26,7 +26,7 @@ weight: 30
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/supplez.jpg" data-lightbox-alt="SuppleZ — supplement database preview" role="button" tabindex="0" aria-label="Zoom SuppleZ preview">
+<figure class="project-doc-preview">
   <img src="/images/projects/supplez.jpg" alt="SuppleZ — supplement database preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 

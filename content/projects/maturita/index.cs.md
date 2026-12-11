@@ -26,7 +26,7 @@ weight: 20
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/maturita.jpg" data-lightbox-alt="Maturita — náhled studijního portálu" role="button" tabindex="0" aria-label="Zvětšit náhled Maturita">
+<figure class="project-doc-preview">
   <img src="/images/projects/maturita.jpg" alt="Maturita — náhled studijního portálu" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 

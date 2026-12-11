@@ -26,7 +26,7 @@ weight: 40
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/impostor.jpg" data-lightbox-alt="Impostor — party game preview" role="button" tabindex="0" aria-label="Zoom Impostor preview">
+<figure class="project-doc-preview">
   <img src="/images/projects/impostor.jpg" alt="Impostor — party game preview" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 

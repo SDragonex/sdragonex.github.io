@@ -23,7 +23,7 @@ weight: 70
   </div>
 </div>
 
-<figure class="project-doc-preview" data-lightbox-src="/images/projects/vapo-zahrady.jpg" data-lightbox-alt="VAPO Zahrady — náhled webové prezentace" role="button" tabindex="0" aria-label="Zvětšit náhled VAPO Zahrady">
+<figure class="project-doc-preview">
   <img src="/images/projects/vapo-zahrady.jpg" alt="VAPO Zahrady — náhled webové prezentace" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
 </figure>
 

@@ -25,3 +25,19 @@ document.addEventListener("click", function (event) {
 		});
 	}
 });
+
+document.addEventListener("keydown", function (event) {
+	if (event.key !== "Escape") return;
+	closable.forEach((detail) => {
+		if (!detail.open) return;
+		const hadFocus = detail.contains(document.activeElement);
+		detail.open = false;
+		if (hadFocus) {
+			const summary = detail.querySelector("summary");
+			if (summary && typeof summary.focus === "function") {
+				summary.focus();
+			}
+		}
+	});
+});
+
