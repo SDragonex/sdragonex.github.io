@@ -2,8 +2,6 @@
 	{%- set pages = paginator.pages -%}
 {%- elif section.pages -%}
 	{%- set pages = section.pages -%}
-{%- elif term.pages -%}
-	{%- set pages = term.pages -%}
 {%- else -%}
 	{%- set pages = [] -%}
 {%- endif -%}
@@ -51,18 +49,6 @@
 							<span> {{ config.extra.separator | default(value="•") }} {% include "partials/authors.html" -%}</span>
 						{%- endif -%}
 					</small>
-					{%- if page.taxonomies -%}
-						{%- for name, taxon in page.taxonomies %}
-							<small>
-								<ul class="tags">
-									<a class="tag" href="{{- get_url(path=name, lang=lang) | lower -}}">{{ macros_translate::translate(key=name, default=name, language_strings=language_strings) }}:</a>
-									{%- for item in taxon -%}
-										<li><a class="tag" href="{{ get_taxonomy_url(kind=name, name=item, lang=lang) }}">{{ item }}</a></li>
-									{%- endfor %}
-								</ul>
-							</small>
-						{%- endfor -%}
-					{%- endif %}
 				</div>
 			{%- endif -%}
 		</article>

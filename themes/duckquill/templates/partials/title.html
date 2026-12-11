@@ -25,12 +25,6 @@
 	{%- set prefix = section.title -%}
 {% elif page.title %}
 	{%- set prefix = page.title -%}
-{% elif term.name %}
-	{#- Individual tags -#}
-	{%- set prefix = term.name -%}
-{% elif taxonomy.name %}
-	{#- List of tags -#}
-	{%- set prefix = macros_translate::translate(key=taxonomy.name, language_strings=language_strings) | capitalize -%}
 {% else %}
 	{%- set prefix = "404" %}
 {%- endif -%}

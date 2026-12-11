@@ -26,7 +26,6 @@ alert_note = "Poznámka"
 alert_tip = "Tip"
 alert_warning = "Varování"
 
-all_tags = "Zobrazit všechny tagy"
 archived = "Archivováno"
 author = "Autor"
 author_conjunction = " a "
@@ -50,7 +49,6 @@ faves_from = "Oblíbené z $INSTANCE"
 featured = "Doporučené"
 feed = "RSS kanál"
 file_an_issue = "Nahlásit problém"
-filter_by_tag = "Filtrovat podle tagu"
 
 first = "První"
 go_to_top = "Zpět nahoru"
@@ -63,7 +61,6 @@ loading = "Načítání..."
 
 many_minutes_read = "$NUMBER minut čtení"
 many_posts = "$NUMBER článků celkem"
-many_tags = "$NUMBER tagů celkem"
 
 minutes_read = "$NUMBER minuta čtení"
 more_matches = "$MATCHES dalších výsledků"
@@ -71,13 +68,11 @@ more_matches = "$MATCHES dalších výsledků"
 next = "Další"
 no_comments = "Zatím žádné komentáře :/"
 one_posts = "$NUMBER článek celkem"
-one_tags = "$NUMBER tag celkem"
 
 open_post = "Otevřít článek"
 poor = "Slabé"
 
 posts = "$NUMBER článků celkem"
-posts_with_tag = "Články s tagem $TAG"
 
 powered_by = "Poháněno $ZOLA a $DUCKQUILL"
 
@@ -96,9 +91,6 @@ skip_to_content = "Přejít na obsah"
 source = "Zdroj webu"
 
 table_of_contents = "Obsah"
-
-tags = "tagy"
-tags_title = "Tagy"
 
 theme = "Téma"
 theme_dark = "Přepnout na tmavé téma"

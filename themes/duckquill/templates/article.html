@@ -51,25 +51,10 @@
 
 					{%- if config.extra.show_reading_time -%}
 						<span>{{ macros_translate::translate(key="minutes_read", number=page.reading_time, default="$NUMBER minute read", language_strings=language_strings) }}</span>
-						{%- if page.taxonomies -%}
-							<span> {{ config.extra.separator | default(value="•") }} </span>
-						{%- endif -%}
 					{%- endif -%}
 				</small>
 			</p>
 		{%- endif -%}
-
-		{%- if page.taxonomies -%}
-			{%- for name, taxon in page.taxonomies %}
-				<ul class="tags">
-					<a class="tag" href="{{- get_url(path=name, lang=lang) | lower -}}">{{ macros_translate::translate(key=name, default=name, language_strings=language_strings) }}:</a>
-					{%- for item in taxon -%}
-					    <li><a class="tag" href="{{ get_taxonomy_url(kind=name, name=item, lang=lang) }}">{{ item }}</a></li>
-					{%- endfor %}
-				</ul>
-				<br />
-			{%- endfor -%}
-		{%- endif %}
 	</div>
 
 	<div id="buttons-container">

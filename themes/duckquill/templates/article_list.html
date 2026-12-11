@@ -21,8 +21,6 @@
 		{%- set pages = paginator.pages -%}
 	{%- elif section.pages -%}
 		{%- set pages = section.pages -%}
-	{%- else -%}
-		{%- set pages = term.pages -%}
 	{%- endif -%}
 
 	{%- for month, pages in pages | group_by(attribute="month") -%}
@@ -34,15 +32,6 @@
 
 <p>
 	<small>
-		{%- if config.taxonomies | length > 0 -%}
-		    {%- for taxon in config.taxonomies -%}
-			    {%- set taxon_name = taxon.name -%}
-			    <a href="{{- get_url(path='$TAXON', lang=lang) | replace(from="$TAXON", to=taxon.name) | lower -}}">
-					{{ macros_translate::translate(key='filter_by_taxon', default='Filter by $TAXON', language_strings=language_strings) | replace(from="$TAXON", to=taxon.name) }}
-			    </a>
-			    <br />
-			{%- endfor %}
-		{%- endif %}
 		{{ macros_translate::translate(key='posts', number=number_of_posts, default='$NUMBER posts in total', language_strings=language_strings) }}
 	</small>
 </p>

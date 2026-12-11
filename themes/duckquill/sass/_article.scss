@@ -53,16 +53,6 @@
 			display: inline;
 		}
 	}
-
-	.tags {
-		display: inline-flex;
-		justify-content: center;
-		margin-block-start: 1rem;
-
-		@media only screen and (max-width: 680px) {
-			margin-block-start: 0.65rem;
-		}
-	}
 }
 
 #buttons-container {

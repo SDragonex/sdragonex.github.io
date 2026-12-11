@@ -31,7 +31,7 @@
 			}
 		}
 
-		&:active:not(:has(.tag:active)) {
+		&:active {
 			transform: var(--active);
 		}
 
@@ -81,23 +81,6 @@
 
 				:root[dir*="rtl"] & {
 					transform: scaleX(-1) translateX(-0.25rem);
-				}
-			}
-		}
-
-		.tags {
-			position: relative;
-			justify-content: flex-end;
-			z-index: 1;
-			margin: 0;
-
-			a {
-				background-color: var(--accent-color-alpha);
-				color: var(--accent-color);
-
-				&:hover {
-					background-color: var(--accent-color);
-					color: var(--contrast-color);
 				}
 			}
 		}
@@ -152,16 +135,6 @@
 					mask-image: var(--icon-pencil);
 				}
 			}
-
-			.tags a {
-				background-color: var(--fg-muted-1);
-				color: var(--fg-muted-5);
-
-				&:hover {
-					background-color: var(--fg-muted-5);
-					color: var(--fg-contrast);
-				}
-			}
 		}
 
 		&.archive {
@@ -184,16 +157,6 @@
 				.icon {
 					-webkit-mask-image: var(--icon-archive);
 					mask-image: var(--icon-archive);
-				}
-			}
-
-			.tags a {
-				background-color: var(--purple-bg);
-				color: var(--purple-fg);
-
-				&:hover {
-					background-color: var(--purple-fg);
-					color: var(--fg-contrast);
 				}
 			}
 		}
@@ -230,16 +193,6 @@
 					mask-image: var(--icon-star);
 				}
 			}
-
-			.tags a {
-				background-color: var(--yellow-bg);
-				color: var(--yellow-fg);
-
-				&:hover {
-					background-color: var(--yellow-fg);
-					color: var(--fg-contrast);
-				}
-			}
 		}
 
 		&.hot {
@@ -264,16 +217,6 @@
 					mask-image: var(--icon-fire);
 				}
 			}
-
-			.tags a {
-				background-color: var(--red-bg);
-				color: var(--red-fg);
-
-				&:hover {
-					background-color: var(--red-fg);
-					color: var(--fg-contrast);
-				}
-			}
 		}
 
 		&.poor {
@@ -296,16 +239,6 @@
 				.icon {
 					-webkit-mask-image: var(--icon-poop);
 					mask-image: var(--icon-poop);
-				}
-			}
-
-			.tags a {
-				background-color: var(--brown-bg);
-				color: var(--brown-fg);
-
-				&:hover {
-					background-color: var(--brown-fg);
-					color: var(--fg-contrast);
 				}
 			}
 		}
